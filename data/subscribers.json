@@ -664,6 +664,15 @@
       "confirmed_at": "2026-11-12T16:08:15.866807+00:00",
       "source": "seminar-list:niloofar vardian <niloofarvardian@gmail.com>",
       "welcome_sent": true
+    },
+    {
+      "email": "ahmad@ipm.ir",
+      "name": "",
+      "token": "19081468-098c-4979-bca4-a783a56c6cfd",
+      "status": "confirmed",
+      "created_at": "2026-11-28T16:19:56.049697+00:00",
+      "confirmed_at": "2026-11-28T16:19:56.049697+00:00",
+      "source": "seminar-list:niloofar vardian <niloofarvardian@gmail.com>"
     }
   ]
 }
