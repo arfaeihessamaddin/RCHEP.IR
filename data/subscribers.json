@@ -673,6 +673,16 @@
       "created_at": "2026-11-28T16:19:56.049697+00:00",
       "confirmed_at": "2026-11-28T16:19:56.049697+00:00",
       "source": "seminar-list:niloofar vardian <niloofarvardian@gmail.com>"
+    },
+    {
+      "email": "sima.ghassemi@gmail.com",
+      "name": "Sima Ghassemi",
+      "token": "d8f0c9a7-6e2b-4a31-9c54-8f2d7b1e6a03",
+      "status": "confirmed",
+      "created_at": "2026-11-29T00:00:00+00:00",
+      "confirmed_at": "2026-11-29T00:00:00+00:00",
+      "source": "owner-approved manual addition",
+      "welcome_sent": true
     }
   ]
 }
