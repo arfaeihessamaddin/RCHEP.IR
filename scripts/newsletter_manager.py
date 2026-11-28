@@ -568,6 +568,9 @@ def build_notice_html(kind, details, inline_poster=False, note=None):
             'style="width:100%;max-width:640px;border:1px solid #e2e8f0;border-radius:10px;margin:20px 0 2px;display:block;">'
         )
 
+    cta_url = "https://rchep.ir/notices.html#jafari-scholarship" if kind == "scholarship" else "https://rchep.ir/events.html"
+    cta_label = "\u0645\u0634\u0627\u0647\u062f\u0647\u0654 \u0641\u0631\u0627\u062e\u0648\u0627\u0646 \u062f\u0631 \u062a\u0627\u0631\u0646\u0645\u0627" if kind == "scholarship" else "\u0645\u0634\u0627\u0647\u062f\u0647 \u062f\u0631 \u062a\u0627\u0631\u0646\u0645\u0627"
+
     return f"""
     <div dir="rtl" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, Arial, sans-serif; line-height: 1.9; color: #1e293b; max-width: 640px; margin: auto; padding: 26px; border: 1px solid #e2e8f0; border-radius: 14px; background: #ffffff;">
       <div style="border-bottom: 2px solid #0284c7; padding-bottom: 10px; margin-bottom: 18px;">
@@ -581,7 +584,7 @@ def build_notice_html(kind, details, inline_poster=False, note=None):
       <table style="width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.95rem;">{rows_html}</table>
       {poster_html}
       <div style="text-align: center; margin: 24px 0 6px;">
-        <a href="{('https://rchep.ir/notices.html#jafari-scholarship' if kind == 'scholarship' else 'https://rchep.ir/events.html')}" style="background-color: #0284c7; color: #ffffff; padding: 11px 26px; text-decoration: none; border-radius: 8px; font-weight: bold; display: inline-block;">{("\u0645\u0634\u0627\u0647\u062f\u0647\u0654 \u0641\u0631\u0627\u062e\u0648\u0627\u0646 \u062f\u0631 \u062a\u0627\u0631\u0646\u0645\u0627" if kind == "scholarship" else "\u0645\u0634\u0627\u0647\u062f\u0647 \u062f\u0631 \u062a\u0627\u0631\u0646\u0645\u0627")}</a>
+        <a href="{cta_url}" style="background-color: #0284c7; color: #ffffff; padding: 11px 26px; text-decoration: none; border-radius: 8px; font-weight: bold; display: inline-block;">{cta_label}</a>
       </div>
       <div style="border-top: 1px solid #e2e8f0; padding-top: 14px; margin-top: 26px; font-size: 0.8rem; color: #94a3b8;">
         <div>\u0627\u06cc\u0646 \u067e\u06cc\u0627\u0645 \u0628\u0631\u0627\u06cc \u0627\u0639\u0636\u0627\u06cc \u062a\u0623\u06cc\u06cc\u062f\u0634\u062f\u0647\u0654 \u0645\u0631\u06a9\u0632 \u0641\u06cc\u0632\u06cc\u06a9 \u0627\u0646\u0631\u0698\u06cc \u0628\u0627\u0644\u0627 \u0627\u0631\u0633\u0627\u0644 \u0634\u062f\u0647 \u0627\u0633\u062a.</div>
