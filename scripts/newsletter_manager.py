@@ -523,7 +523,7 @@ def build_notice_html(kind, details, inline_poster=False, note=None):
     year = clean_field(details.get("year", ""))
     time_text = clean_field(details.get("time", ""))
     location = clean_field(details.get("location", ""))
-    if not location or "\u062c\u0646\u0627\u0628" in location:
+    if kind != "scholarship" and (not location or "\u062c\u0646\u0627\u0628" in location):
         location = DEFAULT_LOCATION
 
     date_display = clean_field(details.get("date_display", "")) or " ".join(
