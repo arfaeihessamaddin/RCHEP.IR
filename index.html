@@ -10,11 +10,11 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚛️</text></svg>">
 
   <style>
-    .jafari-home-scholarship { position: relative; z-index: 20; margin: -12px auto 28px; }
     .jafari-home-scholarship-link {
-      position: relative; display: flex; align-items: center; justify-content: space-between;
-      gap: 16px; flex-wrap: wrap; padding: 16px 20px; border-radius: var(--radius-lg);
-      border: 1px solid rgba(56, 189, 248, .42);
+      position: relative; z-index: 30; display: flex; flex: 1 1 100%; width: 100%; max-width: 680px;
+      align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      padding: 16px 20px; border-radius: var(--radius-lg);
+      border: 1px solid rgba(56, 189, 248, .52);
       background: linear-gradient(110deg, rgba(14, 116, 144, .17), var(--bg-surface));
       color: var(--text-main); text-decoration: none; box-shadow: 0 8px 26px rgba(0,0,0,.12);
       transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
@@ -42,7 +42,6 @@
     .jafari-home-scholarship-preview p { margin: 7px 0; color: var(--text-muted); line-height: 1.8; font-size: .9rem; }
     .jafari-home-scholarship-dates { color: var(--accent); font-size: .86rem; font-weight: 700; }
     @media (max-width: 640px) {
-      .jafari-home-scholarship { margin-top: 0; }
       .jafari-home-scholarship-preview { display: none; }
     }
   </style>
@@ -129,6 +128,18 @@
               </svg>
             </a>
             <a href="events.html" class="btn btn-outline" data-fa="سمینارهای هفتگی" data-en="Weekly Seminars">سمینارهای هفتگی</a>
+            <a class="jafari-home-scholarship-link" href="notices.html#jafari-scholarship" aria-label="مشاهده فراخوان کمک‌هزینه تحصیلی شادروان عبدالرحیم جعفری">
+              <span class="jafari-home-scholarship-heading">
+                <span class="jafari-home-scholarship-kicker" data-fa="📢 فراخوان جدید | ویژه یک دانشجوی دکتری" data-en="📢 New call | For one PhD student">📢 فراخوان جدید | ویژه یک دانشجوی دکتری</span>
+                <span class="jafari-home-scholarship-title" data-fa="کمک‌هزینه تحصیلی شادروان عبدالرحیم جعفری" data-en="Abdulrahim Jafari Memorial Scholarship">کمک‌هزینه تحصیلی شادروان عبدالرحیم جعفری</span>
+              </span>
+              <span class="jafari-home-scholarship-action" data-fa="مشاهده فراخوان ←" data-en="View the call →">مشاهده فراخوان ←</span>
+              <span class="jafari-home-scholarship-preview" aria-hidden="true">
+                <strong data-fa="کمک‌هزینه ماهانه ۱۵ میلیون تومان به مدت یک سال" data-en="IRR 15 million per month for one year">کمک‌هزینه ماهانه ۱۵ میلیون تومان به مدت یک سال</strong>
+                <p data-fa="برای یک دانشجوی دکتری دانشگاه صنعتی شریف که در زمینه کیهان‌شناسی پژوهش می‌کند. مدارک و شرایط درخواست در صفحه اطلاعیه‌ها آمده است." data-en="For one PhD student at Sharif University of Technology conducting research in cosmology. Eligibility and application materials are listed on the Notices page.">برای یک دانشجوی دکتری دانشگاه صنعتی شریف که در زمینه کیهان‌شناسی پژوهش می‌کند. مدارک و شرایط درخواست در صفحه اطلاعیه‌ها آمده است.</p>
+                <span class="jafari-home-scholarship-dates" data-fa="پایان مهلت درخواست: ۳۰ آذر ۱۴۰۵ | آغاز حمایت: ۱ دی ۱۴۰۵ | اعلام نتیجه: ۱۰ دی ۱۴۰۵" data-en="Deadline: 21 Dec 2026 | Support begins: 22 Dec 2026 | Results: 31 Dec 2026">پایان مهلت درخواست: ۳۰ آذر ۱۴۰۵ | آغاز حمایت: ۱ دی ۱۴۰۵ | اعلام نتیجه: ۱۰ دی ۱۴۰۵</span>
+              </span>
+            </a>
           </div>
         </div>
 
@@ -210,58 +221,7 @@
                 <div class="cal-event-indicator"></div>
                 <div class="cal-tooltip">
                   <div class="cal-tip-title" data-fa="چهارشنبه ۱۱ آذر" data-en="Wednesday, Dec 2">چهارشنبه ۱۱ آذر</div>
-                  <div class="cal-tip-desc" data-fa=    <!-- Jafari Memorial Scholarship: homepage teaser with hover preview and direct link -->
-    <div class="container jafari-home-scholarship">
-      <a class="jafari-home-scholarship-link" href="notices.html#jafari-scholarship" aria-label="مشاهده فراخوان کمک‌هزینه تحصیلی شادروان عبدالرحیم جعفری">
-        <span class="jafari-home-scholarship-heading">
-          <span class="jafari-home-scholarship-kicker" data-fa="📢 فراخوان جدید | ویژه یک دانشجوی دکتری" data-en="📢 New call | For one PhD student">📢 فراخوان جدید | ویژه یک دانشجوی دکتری</span>
-          <span class="jafari-home-scholarship-title" data-fa="کمک‌هزینه تحصیلی شادروان عبدالرحیم جعفری" data-en="Abdulrahim Jafari Memorial Scholarship">کمک‌هزینه تحصیلی شادروان عبدالرحیم جعفری</span>
-        </span>
-        <span class="jafari-home-scholarship-action" data-fa="مشاهده فراخوان ←" data-en="View the call →">مشاهده فراخوان ←</span>
-        <span class="jafari-home-scholarship-preview" aria-hidden="true">
-          <strong data-fa="کمک‌هزینه ماهانه ۱۵ میلیون تومان به مدت یک سال" data-en="IRR 15 million per month for one year">کمک‌هزینه ماهانه ۱۵ میلیون تومان به مدت یک سال</strong>
-          <p data-fa="برای یک دانشجوی دکتری دانشگاه صنعتی شریف که در زمینه کیهان‌شناسی پژوهش می‌کند. مدارک و شرایط درخواست در صفحه اطلاعیه‌ها آمده است." data-en="For one PhD student at Sharif University of Technology conducting research in cosmology. Eligibility and application materials are listed on the Notices page.">برای یک دانشجوی دکتری دانشگاه صنعتی شریف که در زمینه کیهان‌شناسی پژوهش می‌کند. مدارک و شرایط درخواست در صفحه اطلاعیه‌ها آمده است.</p>
-          <span class="jafari-home-scholarship-dates" data-fa="پایان مهلت درخواست: ۳۰ آذر ۱۴۰۵ | آغاز حمایت: ۱ دی ۱۴۰۵ | اعلام نتیجه: ۱۰ دی ۱۴۰۵" data-en="Deadline: 21 Dec 2026 | Support begins: 22 Dec 2026 | Results: 31 Dec 2026">پایان مهلت درخواست: ۳۰ آذر ۱۴۰۵ | آغاز حمایت: ۱ دی ۱۴۰۵ | اعلام نتیجه: ۱۰ دی ۱۴۰۵</span>
-        </span>
-      </a>
-    </div>
-
-"رویداد عمومی در تقویم اعلام نشده است" data-en="No public event is listed">رویداد عمومی در تقویم اعلام نشده است</div>
-                </div>
-              </div>
-              <!-- Thu 12 Azar / Dec 3 -->
-              <div class="cal-day-cell weekend">
-                <div class="cal-day-name" data-fa="پنجشنبه" data-en="Thu">پنجشنبه</div>
-                <div class="cal-shamsi-date" data-fa="۱۲" data-en="12">۱۲</div>
-                <div class="cal-greg-date">3 Dec</div>
-                <div class="cal-event-indicator"></div>
-                <div class="cal-tooltip">
-                  <div class="cal-tip-title" data-fa="پنجشنبه ۱۲ آذر" data-en="Thursday, Dec 3">پنجشنبه ۱۲ آذر</div>
-                  <div class="cal-tip-desc" data-fa="رویداد عمومی در تقویم اعلام نشده است" data-en="No public event is listed">رویداد عمومی در تقویم اعلام نشده است</div>
-                </div>
-              </div>
-              <!-- Fri 13 Azar / Dec 4 -->
-              <div class="cal-day-cell weekend">
-                <div class="cal-day-name" data-fa="جمعه" data-en="Fri">جمعه</div>
-                <div class="cal-shamsi-date" data-fa="۱۳" data-en="13">۱۳</div>
-                <div class="cal-greg-date">4 Dec</div>
-                <div class="cal-event-indicator"></div>
-                <div class="cal-tooltip">
-                  <div class="cal-tip-title" data-fa="جمعه ۱۳ آذر" data-en="Friday, Dec 4">جمعه ۱۳ آذر</div>
-                  <div class="cal-tip-desc" data-fa="تعطیل پایان هفته" data-en="Weekend">تعطیل پایان هفته</div>
-                </div>
-              </div>
-            </div>
-            <div style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border-color); display: flex; justify-content: space-between; align-items: center; font-size: 0.76rem; gap: 10px;">
-              <span style="color: var(--text-muted);" data-fa="📢 شنبه ۷ آذر: نشست هوشواره | دوشنبه ۹ آذر: سمینار احمد قدسی" data-en="📢 Sat Nov 28: Houshvareh session | Mon Nov 30: Ahmad Qodsi seminar">📢 شنبه ۷ آذر: نشست هوشواره | دوشنبه ۹ آذر: سمینار احمد قدسی</span>
-              <a href="events.html" style="color: var(--accent); font-weight: 600; text-decoration: none; white-space: nowrap;" data-fa="برنامه کامل ↗" data-en="Full schedule ↗">برنامه کامل ↗</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Stats Ribbon -->
+                  <div class="cal-tip-desc" data-fa=    <!-- Stats Ribbon -->
     <div class="container">
       <div class="stats-bar">
         <div class="stat-item">
