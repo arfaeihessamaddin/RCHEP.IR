@@ -15,14 +15,17 @@
 هرگز کوچک‌تر از ۳۶٪ بلندترین ضلع اصل نمی‌شود، چون بازرس پیش‌نمایش
 کوچک‌تر از ۳۰٪ اصل را هم ایراد می‌داند.
 
+پس از ساخت پیش‌نمایش‌ها، پیوند پیش‌بارگذاری هر صفحه هم به‌روز می‌شود.
 اجرا:  python3 scripts/make_poster_previews.py [--force]
 """
 import argparse
 import os
-import re
 import shutil
 import subprocess
 import sys
+from pathlib import Path
+
+from poster_assets import POSTER_SRC, preview_path, sync_preview_preload
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAX_DIM = 900                    # اندازهٔ نخستین پیش‌نمایش
@@ -32,7 +35,6 @@ MIN_QUALITY = 40                 # کم‌ترین کیفیت مجاز
 MAX_PREVIEW_BYTES = 160 * 1024   # سقف بازرس
 MIN_SHRINK = 1.5                 # بازرس: پیش‌نمایش دست‌کم ۱٫۵ برابر سبک‌تر از اصل
 MIN_SCALE = 0.36                 # کف مجاز نسبت به بلندترین ضلع اصل (بازرس: ۳۰٪)
-PATTERN = re.compile(r'data-poster="([^"]+)"')
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 try:
@@ -41,22 +43,9 @@ except Exception:                                # نبود ماژول، ساخ�
     image_dimensions = None
 
 
-def poster_paths():
+def poster_paths(pages):
     """همهٔ مسیرهای پوستر ارجاع‌شده در صفحات HTML (یکتا، به ترتیب)."""
-    found = []
-    for name in sorted(os.listdir(ROOT)):
-        if not name.endswith('.html'):
-            continue
-        with open(os.path.join(ROOT, name), encoding='utf-8') as fh:
-            for match in PATTERN.findall(fh.read()):
-                if match not in found:
-                    found.append(match)
-    return found
-
-
-def preview_path(src):
-    base, ext = os.path.splitext(src)
-    return f"{base}-preview.jpg"
+    return dict.fromkeys(src for html in pages for src in POSTER_SRC.findall(html))
 
 
 def render(src_abs, dst_abs, dim, quality):
@@ -130,8 +119,9 @@ def main():
                         help='حتی اگر پیش‌نمایش تازه باشد، بازش بساز')
     args = parser.parse_args()
 
+    pages = sorted(Path(ROOT).glob('*.html'))
     made, fresh, missing, unfit = 0, 0, [], []
-    for src in poster_paths():
+    for src in poster_paths(page.read_text(encoding='utf-8') for page in pages):
         src_abs = os.path.join(ROOT, src)
         if not os.path.isfile(src_abs):
             missing.append(src)
@@ -153,6 +143,13 @@ def main():
         print(f'preview {dst}: {size // 1024}KB ({dim}px، کیفیت {quality}) — {mark}')
         if not ok:
             unfit.append(dst)
+
+    for page in pages:
+        html = page.read_text(encoding='utf-8')
+        updated = sync_preview_preload(html, ROOT)
+        if updated != html:
+            page.write_text(updated, encoding='utf-8')
+            print(f'Updated poster preload: {page.name}')
 
     print(f'previews made={made} fresh={fresh} missing_sources={len(missing)} '
           f'over_budget={len(unfit)}')

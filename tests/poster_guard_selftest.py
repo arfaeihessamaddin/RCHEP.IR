@@ -10,7 +10,7 @@
 نادیده گرفته میشد؛ پس تنها تصویرِ باقیمانده در ایمیل (آرم مرکز) پوستر میشد.
 بخش «مسیر PDF» همین آزمون، تبدیل نخستین صفحهٔ PDF به تصویر را میسنجد.
 
-اجرا: python3 scripts/poster_guard_selftest.py
+اجرا: python3 tests/poster_guard_selftest.py
 """
 import os
 import shutil
@@ -18,7 +18,7 @@ import struct
 import sys
 import zlib
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts"))
 from email_fetcher import image_dimensions, is_poster_like, pdf_first_page_image  # noqa: E402
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

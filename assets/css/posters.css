@@ -1,0 +1,235 @@
+/* ==========================================================================
+   Poster Hover Preview & Click Lightbox Modal (خرامش و زنش پوستر سمینار)
+   ========================================================================== */
+.poster-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--primary-light);
+  color: var(--primary);
+  border: 1px solid var(--border-highlight);
+  border-radius: var(--radius-sm);
+  padding: 4px 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+  font-family: inherit;
+}
+
+[data-theme="dark"] .poster-btn {
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.1);
+  border-color: rgba(56, 189, 248, 0.3);
+}
+
+.poster-btn:hover {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+
+[data-theme="dark"] .poster-btn:hover {
+  background: #0284c7;
+  color: #ffffff;
+  border-color: #38bdf8;
+}
+
+.poster-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Floating Hover Preview (خرامش) */
+.poster-floating-preview {
+  position: fixed;
+  z-index: 99999;
+  pointer-events: none;
+  background: var(--bg-surface);
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 25px rgba(56, 189, 248, 0.25);
+  overflow: hidden;
+  width: min(440px, 42vw);
+  max-width: 90vw;
+  opacity: 0;
+  transform: scale(0.96);
+  transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.poster-floating-preview.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.poster-floating-preview img {
+  width: 100%;
+  height: auto;
+  max-height: min(600px, 68vh);
+  object-fit: contain;
+  display: block;
+  background: #0f172a;
+}
+
+.poster-floating-preview .preview-hint {
+  padding: 8px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--accent);
+  background: var(--bg-card);
+  border-top: 1px solid var(--border-color);
+}
+
+/* JS-free fallback preview (خرامش بیجاوااسکریپت):
+   renders from the button's own --poster variable, so the preview still appears on a
+   slow connection where main.js has not executed yet. Disabled once JS is live. */
+.poster-btn[style*="--poster"]:hover::after {
+  content: '';
+  position: fixed;
+  bottom: 18px;
+  left: 18px;
+  width: min(300px, 34vw);
+  aspect-ratio: 27 / 35;
+  background-color: var(--bg-surface);
+  background-image: var(--poster);
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5);
+  z-index: 99998;
+  pointer-events: none;
+}
+
+html.js-posters .poster-btn:hover::after {
+  content: none;
+}
+
+/* Fullscreen Lightbox Modal (زنش) */
+.poster-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  background: rgba(3, 7, 18, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.poster-modal.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.poster-modal-content {
+  position: relative;
+  max-width: 95vw;
+  max-height: 94vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: scale(0.94);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.poster-modal.active .poster-modal-content {
+  transform: scale(1);
+}
+
+.poster-modal-img-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0f172a;
+  border-radius: var(--radius-md);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+  border: 1px solid var(--border-highlight);
+  overflow: hidden;
+  max-height: 84vh;
+  max-width: 90vw;
+}
+
+.poster-modal-img-container img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 88vw;
+  max-height: 80vh;
+  object-fit: contain;
+}
+
+.poster-modal-header {
+  width: 100%;
+  max-width: 90vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  color: #f3f4f6;
+  gap: 16px;
+}
+
+.poster-modal-title {
+  font-size: 1rem;
+  font-weight: 700;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.poster-modal-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.poster-modal-btn {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: var(--transition);
+  text-decoration: none;
+}
+
+.poster-modal-btn:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.poster-modal-close {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: #ffffff;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  transition: var(--transition);
+}
+
+.poster-modal-close:hover {
+  background: #ef4444;
+  transform: rotate(90deg);
+}

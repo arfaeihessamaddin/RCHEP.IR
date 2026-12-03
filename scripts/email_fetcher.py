@@ -15,6 +15,8 @@ import tempfile
 from email.header import decode_header
 from datetime import datetime, timezone
 
+from poster_assets import preview_path
+
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EVENTS_PATH = os.path.join(REPO_ROOT, "events.html")
 EVENTS_IMG_DIR = os.path.join(REPO_ROOT, "assets", "images", "events")
@@ -624,7 +626,7 @@ def update_seminar_in_site(details, posters):
         # پوستر یک fallback ریشهنسبی `--poster:url(...)` میخواهد و نگهبان
         # پیشنمایش وجود فایل `*-preview.jpg` را؛ بدون این، کارتِ تازهساختهٔ همان
         # اجرا، اجرای بعدی را پیش از هر کاری میایستاند.
-        preview_href = "/" + os.path.splitext(href)[0] + "-preview.jpg"
+        preview_href = "/" + preview_path(href)
         # دکمهٔ تعاملی پوستر: خرامش ← پیشنمایش شناور، زنش ← مودال بزرگنمایی
         poster_links.append(
             f'<button class="poster-btn" data-poster="{href}" data-title="{modal_title}" '

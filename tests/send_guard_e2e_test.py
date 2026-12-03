@@ -8,7 +8,7 @@
   ۲. اطلاعیه برای هر شخص یک بار می‌رود و بازفرست همان اطلاعیه مسدود می‌شود.
   ۳. نشانی‌های هم‌هویت (نقطه‌های جیمیل، +tag) پیش از ارسال یکی می‌شوند.
 
-اجرا:  python3 scripts/send_guard_e2e_test.py       (کد خروج ۰ در صورت گذر)
+اجرا:  python3 tests/send_guard_e2e_test.py       (کد خروج ۰ در صورت گذر)
 """
 import email
 import json
@@ -18,7 +18,7 @@ import subprocess
 import sys
 import tempfile
 
-SCRIPTS = os.path.dirname(os.path.abspath(__file__))
+SCRIPTS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts")
 sys.path.insert(0, SCRIPTS)
 
 TMP = tempfile.mkdtemp(prefix="rchep-e2e-")

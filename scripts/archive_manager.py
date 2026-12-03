@@ -5,8 +5,12 @@ Executes automatically via GitHub Actions or local scheduler.
 Guaranteed to ONLY archive sessions that have ALREADY occurred.
 """
 
-import sys, os, re
-from datetime import datetime, date, timedelta
+import os
+import re
+import sys
+from datetime import date, datetime, timedelta
+
+from poster_assets import sync_preview_preload
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EVENTS_PATH = os.path.join(REPO_ROOT, "events.html")
@@ -85,7 +89,7 @@ def archive_hep_seminar():
         new_html = new_html[:arch_list] + '\n          ' + arch_event + '\n' + new_html[arch_list:]
 
     with open(EVENTS_PATH, "w", encoding="utf-8") as f:
-        f.write(new_html)
+        f.write(sync_preview_preload(new_html, REPO_ROOT))
 
     # Keep the weekly calendar tied to its own displayed week. Archiving this
     # seminar must not replace it with the next event in the upcoming list.

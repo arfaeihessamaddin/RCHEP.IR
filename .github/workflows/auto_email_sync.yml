@@ -27,7 +27,7 @@ name: Daily Email Seminar Sync
 #   ۵. سقف ارسال در هر اجرا (پیش‌فرض ۵۰۰) به‌عنوان محافظ حلقه ناخواسته.
 #   ۶. آزمون خشک (RCHEP_DRY_RUN=1) هیچ چیزی را «فرستاده‌شده» علامت نمی‌زند.
 # بازفرست عمدی فقط با ورودی resend_dates (اطلاعیه سمینار) یا force_send=1.
-# پیش از گام ارسال، آزمون scripts/send_guard_selftest.py اجرا می‌شود؛ اگر
+# پیش از گام ارسال، آزمون tests/send_guard_selftest.py اجرا می‌شود؛ اگر
 # گاردریل‌ها خراب باشند، اجرا پیش از هر ارسالی متوقف می‌شود.
 # ────────────────────────────────────────────────────────
 # ────────────────────────────────────────────────────────────────────
@@ -105,12 +105,7 @@ jobs:
       #   ۲. آزمون سرتاسری روی کد واقعی: یک ایمیل خوش‌آمد در هفت پیمایش پیاپی،
       #      بازفرست اطلاعیه مسدود، شکست SMTP جبران، یک‌رونوشت‌سازی پیش از ارسال
       - name: Guardrail tests (no network, fail before any send)
-        run: |
-          python3 scripts/send_guard_selftest.py
-          python3 scripts/send_guard_e2e_test.py
-          python3 scripts/poster_guard_selftest.py
-          python3 scripts/poster_preview_selftest.py
-          python3 scripts/load_order_selftest.py
+        run: python3 tests/run.py
 
       - name: Run Email Fetcher and Newsletter Processor
         if: ${{ inputs.welcome_once != '1' }}

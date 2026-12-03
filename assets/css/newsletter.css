@@ -1,0 +1,122 @@
+.newsletter {
+  background: linear-gradient(180deg, rgba(2, 132, 199, 0.05) 0%, rgba(15, 23, 42, 0.2) 100%);
+  border-block: 1px solid var(--border-color);
+}
+
+.newsletter-after-events {
+  margin-top: 40px;
+}
+
+.newsletter-container {
+  max-width: 720px;
+  text-align: center;
+}
+
+.newsletter-header {
+  margin-bottom: 20px;
+}
+
+.newsletter-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.newsletter-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.newsletter-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.newsletter-form input {
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-color);
+  font-family: inherit;
+  font-size: 0.92rem;
+}
+
+.newsletter-form input[type="text"] {
+  flex: 1;
+  min-width: 200px;
+}
+
+.newsletter-form input[type="email"] {
+  flex: 1.5;
+  min-width: 240px;
+}
+
+.newsletter-subscribe {
+  flex: 2;
+  padding: 12px 24px;
+  font-weight: bold;
+  justify-content: center;
+}
+
+.newsletter-unsubscribe,
+.newsletter-unsubscribe:hover {
+  flex: 1;
+  min-width: 140px;
+  padding: 12px 16px;
+  font-weight: bold;
+  justify-content: center;
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #ef4444;
+}
+
+.newsletter-message {
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-color);
+  background: rgba(2, 132, 199, 0.15);
+  border: 1px solid rgba(2, 132, 199, 0.4);
+}
+
+.newsletter-message[data-action="unsubscribe"] {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.newsletter-mailto {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 18px;
+  font-size: 0.9rem;
+}
+
+.newsletter-message[data-action="unsubscribe"] .newsletter-mailto {
+  background-color: #ef4444;
+  color: white;
+}
+
+.newsletter-instructions {
+  margin-top: 10px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+[lang="en"] .newsletter-instructions {
+  margin-top: 8px;
+  font-size: 0.8rem;
+  line-height: inherit;
+}
+
+.newsletter-note {
+  margin: 15px 0 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}

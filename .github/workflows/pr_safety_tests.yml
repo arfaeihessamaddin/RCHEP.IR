@@ -5,6 +5,10 @@ on:
     branches: [main]
     paths:
       - "scripts/**"
+      - "tests/**"
+      - "templates/**"
+      - "assets/css/**"
+      - "assets/js/**"
       - ".github/workflows/**"
       - "data/**"
       - "*.html"
@@ -24,14 +28,6 @@ jobs:
         with:
           python-version: "3.11"
       - name: Compile Python scripts
-        run: |
-          python3 -m py_compile scripts/mail_probe.py scripts/email_fetcher.py scripts/newsletter_manager.py
-          python3 -m py_compile scripts/send_guard.py scripts/send_guard_selftest.py scripts/send_guard_e2e_test.py
-          python3 -m py_compile scripts/poster_guard_selftest.py scripts/poster_preview_selftest.py scripts/load_order_selftest.py
+        run: python3 -m compileall -q scripts tests
       - name: Run offline guardrail tests
-        run: |
-          python3 scripts/send_guard_selftest.py
-          python3 scripts/send_guard_e2e_test.py
-          python3 scripts/poster_guard_selftest.py
-          python3 scripts/poster_preview_selftest.py
-          python3 scripts/load_order_selftest.py
+        run: python3 tests/run.py

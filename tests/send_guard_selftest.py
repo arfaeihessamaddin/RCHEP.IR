@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 آزمون خودکار گاردریل‌های ارسال (scripts/send_guard.py).
-اجرا:  python3 scripts/send_guard_selftest.py     (بدون هیچ تماس شبکه‌ای)
+اجرا:  python3 tests/send_guard_selftest.py     (بدون هیچ تماس شبکه‌ای)
 با کد خروج ۰ در صورت گذر همهٔ آزمون‌ها.
 """
 
@@ -11,7 +11,7 @@ import json
 import tempfile
 from datetime import datetime, timedelta, timezone
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts"))
 
 tmpdir = tempfile.mkdtemp(prefix="rchep-guard-")
 os.environ["RCHEP_SEND_LEDGER"] = os.path.join(tmpdir, "send_log.jsonl")

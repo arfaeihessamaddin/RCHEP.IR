@@ -1,5 +1,5 @@
-/* Critical controls run inline in every HTML page.
- * Keep this small: it must work even when an external JavaScript request stalls. */
+/* Generated from assets/js/critical-controls-inline.js.
+ * Kept inline so the controls work when external scripts are unavailable. */
 (function () {
   'use strict';
   if (window.__rchepCriticalControls) return;
@@ -10,11 +10,19 @@
   const languageButton = document.getElementById('lang-toggle');
 
   function readPreference(key, fallback) {
-    try { return localStorage.getItem(key) || fallback; } catch (_) { return fallback; }
+    try {
+      return localStorage.getItem(key) || fallback;
+    } catch (_) {
+      return fallback;
+    }
   }
 
   function savePreference(key, value) {
-    try { localStorage.setItem(key, value); } catch (_) { /* Current page still works. */ }
+    try {
+      localStorage.setItem(key, value);
+    } catch (_) {
+      // The preference still applies to the current page.
+    }
   }
 
   function themeIcon(theme) {
@@ -41,26 +49,32 @@
     });
   }
 
-  const titles = {
-    'مرکز پژوهشی فیزیک انرژی بالا | دانشگاه صنعتی شریف': 'Research Center for High Energy Physics | Sharif University of Technology',
-    'درباره مرکز | مرکز پژوهشی فیزیک انرژی بالا (RCHEP)': 'About | Research Center for High Energy Physics (RCHEP)',
-    'محورهای پژوهشی | مرکز پژوهشی فیزیک انرژی بالا (RCHEP)': 'Research Areas | Research Center for High Energy Physics (RCHEP)',
-    'اعضای مرکز | مرکز پژوهشی فیزیک انرژی بالا (RCHEP)': 'People | Research Center for High Energy Physics (RCHEP)',
-    'رویدادها و سمینارها | مرکز پژوهشی فیزیک انرژی بالا (RCHEP)': 'Events & Seminars | Research Center for High Energy Physics (RCHEP)',
-    'فهرست مقالات | مرکز پژوهشی فیزیک انرژی بالا (RCHEP)': 'Publications | Research Center for High Energy Physics (RCHEP)',
-    'حامیان مرکز | مرکز پژوهشی فیزیک انرژی بالا (RCHEP)': 'Sponsors | Research Center for High Energy Physics (RCHEP)',
-    'اطلاعیه‌ها | مرکز پژوهشی فیزیک انرژی بالا (RCHEP)': 'Notices | Research Center for High Energy Physics (RCHEP)',
-    'ارتباط با مرکز | مرکز پژوهشی فیزیک انرژی بالا (RCHEP)': 'Contact | Research Center for High Energy Physics (RCHEP)'
-  };
-  const originalTitle = document.title;
-
   function activeLanguage() {
-    try {
-      const query = new URLSearchParams(location.search).get('lang');
-      if (query === 'en' || query === 'fa') return query;
-    } catch (_) { /* Fall back to storage. */ }
+    const query = new URLSearchParams(location.search).get('lang');
+    if (query === 'en' || query === 'fa') return query;
     const stored = readPreference('rchep_lang', 'fa');
     return stored === 'en' ? 'en' : 'fa';
+  }
+
+  function updatePageLinks(english) {
+    document.querySelectorAll('a[href]').forEach(function (anchor) {
+      const href = anchor.getAttribute('href');
+      if (!href || /^(?:[a-z][a-z\d+.-]*:|\/\/|#)/i.test(href)) return;
+      const fragmentStart = href.indexOf('#');
+      const fragment = fragmentStart < 0 ? '' : href.slice(fragmentStart);
+      const destination = fragment ? href.slice(0, fragmentStart) : href;
+      const queryStart = destination.indexOf('?');
+      const path = queryStart < 0 ? destination : destination.slice(0, queryStart);
+      if (!path.endsWith('.html')) return;
+
+      const params = new URLSearchParams(queryStart < 0 ? '' : destination.slice(queryStart + 1));
+      if (english) params.set('lang', 'en');
+      else if (params.get('lang') === 'en') params.delete('lang');
+      else return;
+
+      const search = params.toString();
+      anchor.setAttribute('href', path + (search ? '?' + search : '') + fragment);
+    });
   }
 
   function applyLanguage(language) {
@@ -69,7 +83,6 @@
     root.lang = lang;
     root.dir = english ? 'ltr' : 'rtl';
     document.body.dir = root.dir;
-    document.title = english && titles[originalTitle] ? titles[originalTitle] : originalTitle;
 
     if (languageButton) {
       languageButton.textContent = english ? 'فارسی' : 'English';
@@ -88,21 +101,15 @@
         : 'جستجو بر اساس عنوان مقاله، نام پژوهشگر یا شناسه arXiv...';
     }
 
-    document.querySelectorAll('a[href]').forEach(function (anchor) {
-      const href = anchor.getAttribute('href');
-      if (!href || /^(?:https?:|mailto:|#)/.test(href) || !href.includes('.html')) return;
-      const pieces = href.split('#');
-      const path = pieces[0].split('?')[0];
-      anchor.setAttribute('href', path + (english ? '?lang=en' : '') + (pieces[1] ? '#' + pieces[1] : ''));
-    });
-
+    updatePageLinks(english);
     savePreference('rchep_lang', lang);
     try {
       const url = new URL(location.href);
       if (english) url.searchParams.set('lang', 'en');
       else url.searchParams.delete('lang');
-      history.replaceState({}, '', url);
+      if (url.href !== location.href) history.replaceState(history.state, '', url);
     } catch (_) { /* Language still changes without History API. */ }
+    document.dispatchEvent(new Event('rchep:languagechange'));
   }
 
   window.rchepApplyLanguage = applyLanguage;

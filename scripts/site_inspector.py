@@ -228,7 +228,7 @@ def main() -> int:
         if not STYLE_PATTERN.search(text):
             rep.fail(f'!! {page}: ارجاع به assets/css/style.css?v=… پیدا نشد')
 
-        # ترتیب و حالت اسکریپت‌ها: main.js باید defer و پیش از lucide باشد
+        # main.js پس از HTML و بستهٔ نمایه‌ها مستقل بارگذاری می‌شوند.
         tags = re.findall(r'<script[^>]*src="[^"]*"[^>]*>', text)
         idx_main = next((i for i, t in enumerate(tags) if 'main.js' in t), None)
         idx_lucide = next((i for i, t in enumerate(tags) if 'lucide' in t), None)
@@ -236,9 +236,8 @@ def main() -> int:
             pass
         elif 'defer' not in tags[idx_main]:
             rep.fail(f'!! {page}: main.js بدون defer — بارگذاری صفحه را می‌بندد')
-        elif idx_lucide is not None and idx_main > idx_lucide:
-            rep.fail(f'!! {page}: main.js بعد از lucide.min.js می‌آید — '
-                     'خرامش پوستر دیر فعال می‌شود')
+        elif idx_lucide is not None and 'async' not in tags[idx_lucide]:
+            rep.fail(f'!! {page}: lucide.min.js بدون async بارگذاری می‌شود')
         else:
             rep.ok()
 
@@ -363,29 +362,27 @@ def main() -> int:
                 else:
                     rep.ok()
 
-    # --- پشتیبان CSS خرامش و منطق گرم‌کردن
-    try:
-        _, _, css = net.get(f'{base}/assets/css/style.css?v=0')
-        css_text = css.decode('utf-8', 'replace')
-        if '--poster' not in css_text or ':hover::after' not in css_text:
-            rep.fail('!! style.css: قاعدهٔ پشتیبان خرامش پوستر (--poster/:hover::after) نیست')
-        else:
-            rep.ok()
-    except RuntimeError as exc:
-        rep.fail(f'!! style.css دریافت نشد — {exc}')
-
-    try:
-        _, _, js = net.get(f'{base}/assets/js/main.js?v=0')
-        js_text = js.decode('utf-8', 'replace')
-        for needle, why in (('warmPosters', 'گرم‌کردن پیش‌نمایش'),
-                            ('preloadPoster(previewPath(', 'گرم‌کردن تنها فایل پیش‌نمایش'),
-                            ('rchepBooted', 'گارد بوت یک‌بارهٔ رویدادها')):
-            if needle not in js_text:
-                rep.fail(f'!! main.js: «{needle}» ({why}) نیست — منطق خرامش پوستر ناقص است')
-            else:
+    # --- پشتیبان CSS خرامش و منطق پیش‌بارگذاری
+    asset_markers = {
+        'css/posters.css': ('--poster', ':hover::after'),
+        'js/posters.js': ('warmPosters', 'preloadPoster(previewFor('),
+        'js/main.js': ('rchepBooted',),
+    }
+    for asset, markers in asset_markers.items():
+        try:
+            status, _, payload = net.get(f'{base}/assets/{asset}?v=0')
+        except RuntimeError as exc:
+            rep.fail(f'!! {asset} دریافت نشد — {exc}')
+            continue
+        if status != 200:
+            rep.fail(f'!! {asset}: کد پاسخ {status}')
+            continue
+        source = payload.decode('utf-8', 'replace')
+        for marker in markers:
+            if marker in source:
                 rep.ok()
-    except RuntimeError as exc:
-        rep.fail(f'!! main.js دریافت نشد — {exc}')
+            else:
+                rep.fail(f'!! {asset}: «{marker}» یافت نشد')
 
     # --- پیوندهای لنگر درون‌سایتی
     anchors: set[tuple[str, str]] = set()

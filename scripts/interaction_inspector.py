@@ -121,9 +121,7 @@ def main() -> int:
         cdp = CDP(target['webSocketDebuggerUrl'])
         cdp.call('Page.enable')
         cdp.call('Network.enable')
-        cdp.call('Network.setBlockedURLs', urls=[
-            '*assets/js/translations.js*', '*assets/js/main.js*', '*assets/js/lucide.min.js*'
-        ])
+        cdp.call('Network.setBlockedURLs', urls=['*assets/js/*'])
 
         url = args.base.rstrip('/') + '/index.html?inspector=controls'
         cdp.call('Page.navigate', url=url)
