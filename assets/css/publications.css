@@ -91,8 +91,6 @@
   font-variant-numeric: tabular-nums;
 }
 .publication-body { min-width: 0; flex: 1; }
-.publication-body .pub-title,
-.publication-body .pub-authors { text-align: start; }
 
 @media (min-width: 641px) {
   .publication-filters summary { display: none; }

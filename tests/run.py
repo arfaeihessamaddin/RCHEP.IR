@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CHECKS = (
-    ("scripts/sync_page_assets.py", "--check"),
+    ("scripts/build_site.py", "--check"),
     ("tests/load_order_selftest.py",),
     ("tests/poster_guard_selftest.py",),
     ("tests/poster_preview_selftest.py",),

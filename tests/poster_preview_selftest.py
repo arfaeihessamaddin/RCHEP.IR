@@ -10,17 +10,32 @@
 بازگشت ۰ یعنی سالم. هر پیام `!!` یک ایراد است.
 """
 import os
+import struct
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
-from poster_assets import POSTER_SRC, expected_preload, preview_path, sync_preview_preload  # noqa: E402
+from inspect_site_posters import inspect_posters  # noqa: E402
+from poster_assets import MAX_PREVIEW_BYTES, MIN_SHRINK, POSTER_SRC, expected_preload, preview_path  # noqa: E402
+from site_inspector import Report  # noqa: E402
 
 HTML = [f for f in sorted(os.listdir(ROOT)) if f.endswith('.html')]
-# A hover preview that has to be downloaded first is only useful if it is small:
-# on a slow link a 1 MB poster means the preview shows up a minute later.
-MAX_PREVIEW_BYTES = 160 * 1024
-MIN_SHRINK = 1.5  # the preview must be at least 1.5x smaller than the original
+
+
+def inspect_preview_with_local_responses():
+    class LocalPosters:
+        def get(self, url):
+            preview = url.endswith('-preview.jpg')
+            dimensions = (800, 900) if preview else (1600, 1800)
+            header = b'\x89PNG\r\n\x1a\n\0\0\0\rIHDR' + struct.pack('>II', *dimensions)
+            return 200, {'content-type': 'image/png'}, header.ljust(1024 if preview else 41000, b'\0')
+
+    html = '<button class="poster-btn" data-poster="poster.jpg" style="--poster:url(/poster-preview.jpg)">'
+    report = Report()
+    inspect_posters({'events.html': html}, 'https://local.test', LocalPosters(), report)
+    if report.checks != 2 or report.problems:
+        return ['!! local poster inspection did not validate both image responses', *report.problems]
+    return []
 
 
 def referenced_posters():
@@ -32,7 +47,7 @@ def referenced_posters():
 
 
 def main():
-    problems = []
+    problems = inspect_preview_with_local_responses()
     refs = referenced_posters()
     if not refs:
         problems.append('!! هیچ پوستری در صفحات ارجاع نشده است (انتظار میرفت حداقل یکی باشد)')
@@ -52,11 +67,6 @@ def main():
             continue
         if not os.path.isfile(os.path.join(ROOT, want)):
             problems.append(f'!! پیشنمایش preloadشده وجود ندارد: {want}')
-            continue
-
-        stale = html.replace(link, '<link rel="preload" as="image" href="/assets/images/events/stale-preview.jpg">')
-        if sync_preview_preload(stale, ROOT) != html:
-            problems.append(f'!! {page}: پیوند پیش‌بارگذاری قدیمی به‌روزرسانی نشد')
 
     for page, src in refs:
         src_abs = os.path.join(ROOT, src)

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Verify that event automation preserves complete, independent cards."""
+"""Verify calendar edits and archive moves operate on seminar sources."""
 
+import json
 import re
 import sys
 import tempfile
@@ -11,32 +12,20 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-import archive_manager  # noqa: E402
-import email_fetcher  # noqa: E402
+from archive_manager import archive_hep_seminar  # noqa: E402
 from event_cards import div_end  # noqa: E402
+from seminar_sources import card_path, read_schedule, schedule_path, seminar_sections  # noqa: E402
+from seminar_updates import update_seminar_in_site  # noqa: E402
 
-FIXTURE = '''<html><head></head><body>
-<!-- Column 1: High Energy Physics Seminars -->
-<div id="hep-upcoming"><div class="events-list">
-  <!-- 16 Azar 1405 -->
-  <div class="event-item" title="Title with > and < characters">
-    <div class="event-date-box"><div class="day">16</div><div class="month">آذر ۱۴۰۵</div></div>
-    <div class="event-info"><h5>First seminar</h5><div class="event-meta"><span>Speaker</span></div></div>
-    <span class="badge badge-blue">Research topic</span>
-  </div>
-  <!-- 23 Azar 1405 -->
-  <div class="event-item">
-    <div class="event-date-box"><div class="day">23</div><div class="month">آذر ۱۴۰۵</div></div>
-    <div class="event-info"><h5>Second seminar</h5></div>
-  </div>
-</div></div>
-<div id="hep-archive"><div class="events-list"></div></div>
-</body></html>'''
-
-
-def section(html, anchor):
-    start = html.index(f'<div id="{anchor}"')
-    return html[start:div_end(html, start)]
+FIRST = '''<!-- 16 Azar 1405 -->
+<div class="event-item" title="Title with > and < characters">
+  <div class="event-date-box"><div class="day">16</div><div class="month">آذر ۱۴۰۵</div></div>
+  <div class="event-info"><h5>First seminar</h5><div class="event-meta"><span>Speaker</span></div></div>
+  <span class="badge badge-blue">Research topic</span>
+</div>
+'''
+SECOND = FIRST.replace("16", "23").replace("First seminar", "Second seminar")
+SCHEDULE = {"upcoming": ["1405-09-16", "1405-09-23"], "archive": []}
 
 
 def main():
@@ -48,34 +37,35 @@ def main():
         assert card_end is not None, "Event card is missing its closing tag"
 
     with tempfile.TemporaryDirectory() as directory:
-        page = Path(directory) / "events.html"
-        page.write_text(FIXTURE, encoding="utf-8")
-        with patch.object(archive_manager, "EVENTS_PATH", str(page)):
-            with patch.object(archive_manager, "to_gregorian", return_value=date.max):
-                assert not archive_manager.archive_hep_seminar()
-            assert page.read_text(encoding="utf-8") == FIXTURE
-            with patch.object(archive_manager, "to_gregorian", return_value=date.min):
-                assert archive_manager.archive_hep_seminar()
+        root = Path(directory)
+        schedule_path(root).parent.mkdir(parents=True)
+        schedule_path(root).write_text(json.dumps(SCHEDULE), encoding="utf-8")
+        first = card_path(root, SCHEDULE["upcoming"][0])
+        second = card_path(root, SCHEDULE["upcoming"][1])
+        first.write_text(FIRST, encoding="utf-8")
+        second.write_text(SECOND, encoding="utf-8")
 
-        updated = page.read_text(encoding="utf-8")
-        remaining = section(updated, "hep-upcoming")
-        archived = section(updated, "hep-archive")
-        assert "<!-- 16 Azar 1405 -->" not in remaining
-        assert "<!-- 23 Azar 1405 -->" in remaining
+        with patch("archive_manager.to_gregorian", return_value=date.max):
+            assert not archive_hep_seminar(root)
+        assert read_schedule(root) == SCHEDULE
+        with patch("archive_manager.to_gregorian", return_value=date.min):
+            assert archive_hep_seminar(root)
+        assert read_schedule(root) == {"upcoming": ["1405-09-23"], "archive": ["1405-09-16"]}
+        assert first.read_text(encoding="utf-8") == FIRST
+
+        sections = seminar_sections(root)
+        archived = sections["seminars-archive"]
+        assert "Speaker" in archived and "Research topic" in archived
+        assert "<h4>First seminar</h4>" in archived
         assert "<!-- 16 Azar 1405 -->" in archived
-        start = archived.index('<div class="event-item"')
-        card = archived[start:div_end(archived, start)]
-        assert "Speaker" in card and "Research topic" in card
-        assert card.count('<div class="event-item"') == 1
+        assert sections["seminars-upcoming"] == SECOND.strip()
 
         details = {"day": 16, "month": "آذر", "year": 1405, "title": "Updated seminar title"}
-        with patch.object(email_fetcher, "EVENTS_PATH", str(page)):
-            assert email_fetcher.update_seminar_in_site(details, {})
-        edited = page.read_text(encoding="utf-8")
-        assert section(edited, "hep-upcoming") == remaining
-        assert "Updated seminar title" in section(edited, "hep-archive")
+        assert update_seminar_in_site(details, {}, root)
+        assert second.read_text(encoding="utf-8") == SECOND
+        assert "Updated seminar title" in seminar_sections(root)["seminars-archive"]
 
-    print("Event archive moves complete cards and email updates stay within the dated card.")
+    print("Archive moves preserve source cards and email edits affect only the targeted card.")
 
 
 if __name__ == "__main__":

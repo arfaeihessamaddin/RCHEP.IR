@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-آزمون گاردریل «پوستر در برابر آرم» در scripts/email_fetcher.py
+آزمون گاردریل «پوستر در برابر آرم» در scripts/poster_media.py
 
 ریشهٔ خطا: تصویر کوچک و مربعشکل آرم دانشگاه که در پیکرهٔ ایمیل اعلام سمینار
 هست، بهجای پوستر ذخیره میشد؛ در نتیجه خرامش پیشنمایش بیربط میداد و
@@ -19,7 +19,7 @@ import sys
 import zlib
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts"))
-from email_fetcher import image_dimensions, is_poster_like, pdf_first_page_image  # noqa: E402
+from poster_media import image_dimensions, is_poster_like, pdf_first_page_image  # noqa: E402
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 

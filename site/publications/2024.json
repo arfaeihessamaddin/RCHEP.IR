@@ -1,0 +1,72 @@
+[
+  {
+    "id": 4,
+    "title": "Crypto-Fiat exchange rates network as indicator of macroeconomic dynamics",
+    "authors": "S. Rouhani, Y. Shahmari, H. Zare, H. Hatami",
+    "journal": "Trans. Theor. Math. Phys. 2, 37 (2024)",
+    "category": "theory"
+  },
+  {
+    "id": 10,
+    "title": "Confinement from distance in metric space and its relation to cosmological constant",
+    "authors": "A. Mohseni, M. Torabian",
+    "journal": "JHEP 03, 043 (2024)",
+    "category": "gravity",
+    "arxiv": "2310.17000"
+  },
+  {
+    "id": 11,
+    "title": "Clustering of dark matter in the cosmic web as a probe of massive neutrinos",
+    "authors": "M. Khoshtinat, M. Ansarifard, F. Hassani, S. Baghram",
+    "journal": "MNRAS 531, 575 (2024)",
+    "category": "cosmology",
+    "arxiv": "2312.14117"
+  },
+  {
+    "id": 13,
+    "title": "Cross-Matching of OGLE, GAIA, and Hubble catalogs: Evaluating the probability of resolving lens stars in microlensing events",
+    "authors": "S. Mozaheb, S. Rahvar",
+    "category": "cosmology",
+    "arxiv": "2405.16454"
+  },
+  {
+    "id": 14,
+    "title": "McVittie-Plummer spacetime: Plummer sphere immersed in the FLRW Universe",
+    "authors": "J. Tabatabaei, S. Baghram, B. Mashhoon",
+    "journal": "Astrophys. J. 975, 240 (2024)",
+    "category": "cosmology",
+    "arxiv": "2406.10990"
+  },
+  {
+    "id": 16,
+    "title": "One-point Statistics in various cosmic environments in the presence of massive neutrinos",
+    "authors": "M. Khoshtinat, H. Hatamnia, S. Baghram",
+    "journal": "MNRAS 534, 1166 (2024)",
+    "category": "cosmology",
+    "arxiv": "2407.18233"
+  },
+  {
+    "id": 17,
+    "title": "Quantum complexity of $T\\bar{T}$-deformation and its implications",
+    "authors": "A. Faraji Astaneh",
+    "journal": "JHEP 10, 059 (2024)",
+    "category": "theory",
+    "arxiv": "2408.06055",
+    "keywords": "TTbar T-bar T̄T̄ TT̄"
+  },
+  {
+    "id": 18,
+    "title": "Frequency shift in binary microlensing",
+    "authors": "S. Sarbaz, S. Rahvar",
+    "journal": "MNRAS 533, 1618 (2024)",
+    "category": "cosmology",
+    "arxiv": "2408.07134"
+  },
+  {
+    "id": 21,
+    "title": "Left-Right relative entropy",
+    "authors": "M. Ghasemi",
+    "category": "theory",
+    "arxiv": "2411.09406"
+  }
+]

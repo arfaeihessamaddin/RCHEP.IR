@@ -1,0 +1,58 @@
+/* Seminar / Event Card */
+.event-item {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  transition: var(--transition);
+  gap: 20px;
+}
+
+.event-item:hover {
+  border-color: var(--border-highlight);
+  background: var(--bg-card-hover);
+}
+
+.event-date-box {
+  min-width: 85px;
+  text-align: center;
+  padding: 10px;
+  background: var(--primary-light);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-highlight);
+}
+
+.event-date-box .day {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.event-date-box .month {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.event-info {
+  flex-grow: 1;
+}
+
+.event-info h4 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.event-meta {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}

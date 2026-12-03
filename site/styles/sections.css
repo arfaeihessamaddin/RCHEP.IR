@@ -1,0 +1,83 @@
+/* Internal page introductions */
+.page-hero {
+  padding-block: clamp(2rem, 4.5vw, 4rem);
+  margin-block-end: clamp(1rem, 3vw, 2rem);
+  background: var(--bg-tinted);
+  border-block-end: 1px solid var(--border-color);
+}
+
+.page-hero-layout {
+  display: grid;
+  gap: 24px;
+  align-items: center;
+}
+
+.page-hero-with-photo .page-hero-layout {
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 5vw, 5rem);
+}
+
+.page-title {
+  max-width: 22ch;
+  font-size: clamp(1.875rem, 4.5vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.18;
+  text-wrap: balance;
+  margin-block-end: 12px;
+}
+[lang="fa"] .page-title { letter-spacing: normal; line-height: 1.32; }
+
+.page-hero .section-desc {
+  max-width: 65ch;
+  text-wrap: pretty;
+}
+
+.page-portrait img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  object-position: center 70%;
+  border-radius: var(--radius-md);
+}
+
+.page-portrait figcaption {
+  margin-block-start: 8px;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 680px) {
+  .page-hero-with-photo .page-hero-layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Section Common */
+.section {
+  padding-block: clamp(2.5rem, 6vw, 4rem);
+}
+
+.section-header {
+  margin-bottom: 40px;
+}
+
+.section-tag {
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.section-title {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.35;
+  text-wrap: balance;
+  margin-bottom: 12px;
+}
+
+.section-desc {
+  color: var(--text-muted);
+  font-size: 1rem;
+  max-width: 650px;
+}

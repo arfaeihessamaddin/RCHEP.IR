@@ -35,11 +35,14 @@ os.environ.pop("RCHEP_DRY_RUN", None)
 os.environ.pop("RCHEP_FORCE_SEND", None)
 subprocess.run = lambda *a, **k: None  # save_json نباید sync_sharif_cloud را صدا بزند
 
+import mail_delivery  # noqa: E402
 import newsletter_manager as nm  # noqa: E402
+import newsletter_state as storage  # noqa: E402
+import newsletter_subscriptions  # noqa: E402
 
-nm.SUBSCRIBERS_FILE = os.path.join(DATA, "subscribers.json")
-nm.PROCESSED_EMAILS_FILE = os.path.join(DATA, "processed_emails.json")
-nm.NOTICE_QUEUE_FILE = os.path.join(DATA, "notice_queue.json")
+storage.SUBSCRIBERS_FILE = os.path.join(DATA, "subscribers.json")
+storage.PROCESSED_EMAILS_FILE = os.path.join(DATA, "processed_emails.json")
+storage.NOTICE_QUEUE_FILE = os.path.join(DATA, "notice_queue.json")
 
 failures = []
 
@@ -53,7 +56,7 @@ def check(name, condition, detail=""):
 TOKEN = "1111aaaa-2222-bbbb-3333-cccc4444dddd"
 MEMBER = "member.one@example.org"
 
-with open(nm.SUBSCRIBERS_FILE, "w", encoding="utf-8") as handle:
+with open(storage.SUBSCRIBERS_FILE, "w", encoding="utf-8") as handle:
     json.dump({"list": [{"email": MEMBER, "name": "", "token": TOKEN, "status": "pending",
                          "created_at": "2026-11-01T00:00:00+00:00", "confirmed_at": None}]},
               handle, ensure_ascii=False, indent=2)
@@ -90,7 +93,7 @@ class FakeSMTP:
         pass
 
     def send_message(self, msg):
-        SENT.append({"to": msg["To"], "subject": msg["Subject"], "at": len(SENT)})
+        SENT.append({"to": msg["To"], "subject": msg["Subject"], "at": len(SENT), "message": msg})
 
 
 class FakeIMAP:
@@ -122,18 +125,24 @@ class FakeIMAP:
         pass
 
 
-nm.smtplib.SMTP = FakeSMTP
-nm.imaplib.IMAP4_SSL = FakeIMAP
+mail_delivery.smtplib.SMTP = FakeSMTP
+newsletter_subscriptions.imaplib.IMAP4_SSL = FakeIMAP
+
+newsletter_subscriptions.send_verification_email("Member One", MEMBER, TOKEN)
+verification = SENT.pop()
+verification_html = verification["message"].get_payload()[0].get_payload(decode=True).decode("utf-8")
+check("verification: rendered confirmation link and recipient name",
+      f"CONFIRM_{TOKEN}" in verification_html and "Member One" in verification_html)
 
 # ۱) هفت پیمایش پیاپی صندوق پستی (همان وضعیتی که ایمیل تکراری می‌ساخت)
 for run in range(1, 8):
     nm.process_mailbox()
     if run == 1:
-        with open(nm.SUBSCRIBERS_FILE, encoding="utf-8") as handle:
+        with open(storage.SUBSCRIBERS_FILE, encoding="utf-8") as handle:
             entry = json.load(handle)["list"][0]
         check("process: welcome_sent claimed in subscribers.json after run 1", entry.get("welcome_sent") is True)
     # بدترین حالت: دفترچهٔ پردازش نامه‌ها پاک شود تا همان نامه دوباره پردازش شود
-    with open(nm.PROCESSED_EMAILS_FILE, "w", encoding="utf-8") as handle:
+    with open(storage.PROCESSED_EMAILS_FILE, "w", encoding="utf-8") as handle:
         json.dump({"processed": []}, handle)
 
 welcome_sends = [m for m in SENT if "تأیید شد" in m["subject"]]

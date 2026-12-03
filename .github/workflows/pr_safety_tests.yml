@@ -7,6 +7,8 @@ on:
       - "scripts/**"
       - "tests/**"
       - "templates/**"
+      - "site/**"
+      - "papers.json"
       - "assets/css/**"
       - "assets/js/**"
       - ".github/workflows/**"

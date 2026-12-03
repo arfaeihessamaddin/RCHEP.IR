@@ -2,13 +2,12 @@
 
 import os
 import re
+from html import escape
 from pathlib import Path
 
+MAX_PREVIEW_BYTES = 160 * 1024
+MIN_SHRINK = 1.5
 POSTER_SRC = re.compile(r'data-poster="([^"]+)"')
-POSTER_PRELOAD = re.compile(
-    r'^  <link rel="preload" as="image" href="/assets/images/events/[^"]+-preview\.jpg">\n',
-    re.M,
-)
 
 
 def preview_path(src):
@@ -24,13 +23,8 @@ def expected_preload(html):
     return preview_path(first_poster[1]) if first_poster else None
 
 
-def sync_preview_preload(html, root):
-    preview = expected_preload(html)
-    if not preview:
-        return POSTER_PRELOAD.sub('', html)
-    if not (Path(root) / preview).is_file():
-        return html
-
-    link = f'  <link rel="preload" as="image" href="/{preview}">\n'
-    updated, count = POSTER_PRELOAD.subn(lambda _: link, html, count=1)
-    return updated if count else html.replace('</head>', f'{link}</head>', 1)
+def preload_link(html, root, override=None):
+    preview = override or expected_preload(html)
+    if preview and (Path(root) / preview).is_file():
+        return f'  <link rel="preload" as="image" href="/{escape(preview)}">\n'
+    return ""

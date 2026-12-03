@@ -1,0 +1,41 @@
+[
+  {
+    "id": 5,
+    "title": "Primordial black hole collision with neutron stars and astrophysical black holes and the observational signatures",
+    "authors": "S. Rahvar",
+    "journal": "Int. J. Mod. Phys. D 32, 2350103 (2023)",
+    "category": "cosmology",
+    "arxiv": "2304.00348"
+  },
+  {
+    "id": 6,
+    "title": "Locality outside extremal black holes",
+    "authors": "H. Arfaei, A. Bedroya, M. Torabian",
+    "category": "gravity",
+    "arxiv": "2304.07315"
+  },
+  {
+    "id": 7,
+    "title": "On torsion contribution to chiral anomaly via Nieh-Yan term",
+    "authors": "I. M. Rasulian, M. Torabian",
+    "journal": "Eur. Phys. J. C 83, 1165 (2023)",
+    "category": "theory",
+    "arxiv": "2308.00578"
+  },
+  {
+    "id": 8,
+    "title": "Fermions, boundaries and conformal and chiral anomalies in d = 3, 4 and 5 dimensions",
+    "authors": "A. Faraji Astaneh, S. N. Solodukhin",
+    "journal": "Phys. Rev. D 108, 085015 (2023)",
+    "category": "theory",
+    "arxiv": "2308.10351"
+  },
+  {
+    "id": 9,
+    "title": "MOG as symmetry breaking in scalar–vector–tensor gravity",
+    "authors": "S. Rouhani, S. Rahvar",
+    "journal": "MNRAS 527, 2831-2834 (2023)",
+    "category": "gravity",
+    "arxiv": "2308.13511"
+  }
+]

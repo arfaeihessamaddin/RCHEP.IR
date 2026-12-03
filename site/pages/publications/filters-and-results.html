@@ -1,0 +1,47 @@
+    <div class="container section" style="padding-top: 10px;">
+      <div class="publication-tools">
+        <div class="publication-search" role="search">
+          <label for="pub-search" data-fa="جست‌وجوی مقالات" data-en="Search publications">جست‌وجوی مقالات</label>
+          <input type="search" id="pub-search"
+                 placeholder="عنوان، نویسنده یا شناسه arXiv"
+                 data-fa-placeholder="عنوان، نویسنده یا شناسه arXiv"
+                 data-en-placeholder="Title, author or arXiv ID">
+        </div>
+
+        <details class="publication-filters" open>
+          <summary data-fa="فیلترهای مقاله" data-en="Publication filters">فیلترهای مقاله</summary>
+          <fieldset class="publication-filter">
+            <legend data-fa="سال انتشار" data-en="Publication year">سال انتشار</legend>
+            <div class="filter-tabs" id="year-filters">
+              <button class="tab-btn active" data-year="all" data-fa="همه سال‌ها ({{total-fa}})" data-en="All Years ({{total}})">همه سال‌ها ({{total-fa}})</button>
+              <!-- content: publication-years -->
+            </div>
+          </fieldset>
+
+          <fieldset class="publication-filter">
+            <legend data-fa="موضوع" data-en="Subject">موضوع</legend>
+            <div class="filter-tabs" id="topic-filters">
+              <button class="tab-btn active" data-filter="all" data-fa="همه موضوعات" data-en="All Topics">همه موضوعات</button>
+              <button class="tab-btn" data-filter="theory" data-fa="نظری، ریسمان و پیچیدگی کوانتومی" data-en="Theory & Strings">نظری، ریسمان و پیچیدگی کوانتومی</button>
+              <button class="tab-btn" data-filter="cosmology" data-fa="کیهان‌شناسی، نوترینو و اخترفیزیک" data-en="Cosmology & Astro">کیهان‌شناسی، نوترینو و اخترفیزیک</button>
+              <button class="tab-btn" data-filter="gravity" data-fa="سیاهچاله‌ها و گرانش" data-en="Gravity & Black Holes">سیاهچاله‌ها و گرانش</button>
+            </div>
+          </fieldset>
+        </details>
+      </div>
+
+      <p class="publication-result-count" role="status">
+        <span data-fa="نمایش" data-en="Showing">نمایش</span>
+        <strong id="pub-count" data-fa="{{total-fa}}" data-en="{{total}}">{{total-fa}}</strong>
+        <span data-fa="از {{total-fa}} مقاله" data-en="of {{total}} papers">از {{total-fa}} مقاله</span>
+      </p>
+      <div id="pub-empty" class="publication-empty" hidden>
+        <p data-fa="مقاله‌ای با این جست‌وجو پیدا نشد." data-en="No papers matched your search.">مقاله‌ای با این جست‌وجو پیدا نشد.</p>
+        <button id="pub-reset" class="btn btn-outline" type="button" data-fa="پاک کردن جست‌وجو و فیلترها" data-en="Clear search and filters">پاک کردن جست‌وجو و فیلترها</button>
+      </div>
+
+      <!-- Papers Container -->
+      <div class="pub-list">
+        <!-- content: publications -->
+      </div>
+    </div>

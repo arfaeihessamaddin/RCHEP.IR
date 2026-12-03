@@ -1,0 +1,109 @@
+[
+  {
+    "title": "Reconstruction of Black Hole Islands from Hawking Radiation via the Algebraic Petz Map",
+    "authors": "N. Vardian",
+    "journal": "Preprint (2026)",
+    "id": 1,
+    "category": "theory",
+    "arxiv": "2610.10769",
+    "hide_journal": true
+  },
+  {
+    "title": "Entanglement Wedge Reconstruction Beyond the Large N Limit via the Twirled Petz Map",
+    "authors": "A. Alipour Shahmiri, M. Sharifian, N. Vardian",
+    "journal": "Preprint (2026)",
+    "id": 2,
+    "category": "theory",
+    "arxiv": "2609.07866",
+    "hide_journal": true
+  },
+  {
+    "title": "Modular Krylov Complexity as a Boundary Probe of Area Operator and Entanglement Islands",
+    "authors": "N. Vardian",
+    "journal": "Preprint (2026)",
+    "id": 3,
+    "category": "theory",
+    "arxiv": "2602.02675",
+    "hide_journal": true
+  },
+  {
+    "id": 32,
+    "title": "Addressing dipole tension via clustering in ΛCDM and beyond",
+    "authors": "A. Daei Rasouli, H. S. Tadayyoni, S. Baghram, S. Rahvar",
+    "journal": "Astrophys. J. 998, 207 (2026)",
+    "category": "cosmology",
+    "arxiv": "2508.18259"
+  },
+  {
+    "id": 35,
+    "title": "Microlensing signatures of Dyson sphere-like structures around primordial black holes as technosignatures of extraterrestrial advanced civilizations",
+    "authors": "S. Baghram",
+    "journal": "Astrophys. J. 997, 104 (2026)",
+    "category": "cosmology",
+    "arxiv": "2512.07924"
+  },
+  {
+    "id": 37,
+    "title": "Modular Krylov complexity as a boundary probe of area operator and entanglement islands",
+    "authors": "N. Vardian",
+    "category": "theory",
+    "arxiv": "2602.02675"
+  },
+  {
+    "id": 38,
+    "title": "Constraints on the lifespan of intelligent technological civilizations in the Galaxy",
+    "authors": "S. Rahvar, S. Rouhani",
+    "journal": "MNRAS 548, stag405 (2026)",
+    "category": "cosmology",
+    "arxiv": "2602.22252"
+  },
+  {
+    "id": 39,
+    "title": "Gravitational scattering of Oort cloud objects by dark matter: Constraints on the primordial black hole fraction",
+    "authors": "S. Rahvar",
+    "category": "cosmology",
+    "arxiv": "2604.22961"
+  },
+  {
+    "id": 40,
+    "title": "BMS3-like algebras via the ZN-graded u(1)2 Kac-Moody algebra",
+    "authors": "A. Ghazi, A. Moradpouri",
+    "category": "theory",
+    "arxiv": "2606.29323"
+  },
+  {
+    "id": 41,
+    "title": "Krylov complexity for time-dependent Hamiltonians",
+    "authors": "A. Faraji Astaneh, P. Kafashi",
+    "category": "theory",
+    "arxiv": "2607.10454"
+  },
+  {
+    "id": 42,
+    "title": "Freezing swampland: A Krylov complexity criterion for the weak gravity conjecture",
+    "authors": "A. Faraji Astaneh, R. G. Shurkaie",
+    "category": "gravity",
+    "arxiv": "2607.23747"
+  },
+  {
+    "id": 43,
+    "title": "Weak Bose-Einstein condensation in a rigidly rotating magnetized charged Bose gas",
+    "authors": "E. Siri, N. Sadooghi",
+    "category": "theory",
+    "arxiv": "2607.29297"
+  },
+  {
+    "id": 44,
+    "title": "Entanglement wedge reconstruction beyond the large N Limit via the twirled Petz map",
+    "authors": "A. A. Shahmiri, M. Sharifian, N. Vardian",
+    "category": "theory",
+    "arxiv": "2609.07866"
+  },
+  {
+    "id": 45,
+    "title": "Frequency shift in gravitational lensing by Kerr metric",
+    "authors": "S. Sarbaz, S. Rahvar",
+    "category": "cosmology",
+    "arxiv": "2609.13775"
+  }
+]

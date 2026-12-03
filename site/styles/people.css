@@ -1,0 +1,64 @@
+/* Person Profile Card */
+.person-card {
+  text-align: center;
+  padding: 24px;
+}
+
+.avatar {
+  width: 120px;
+  height: 140px;
+  border-radius: var(--radius-md);
+  margin: 0 auto 16px;
+  overflow: hidden;
+  background: var(--bg-surface);
+  border: 2px solid var(--border-highlight);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.person-card:hover .avatar {
+  border-color: var(--accent);
+  box-shadow: 0 8px 24px var(--accent-glow);
+}
+
+.person-card:hover .avatar img {
+  transform: scale(1.08);
+}
+
+.person-name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.person-role {
+  font-size: 0.85rem;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.person-interests {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 16px;
+  min-height: 38px;
+}
+
+.person-links {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}

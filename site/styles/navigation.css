@@ -1,0 +1,180 @@
+/* Shared navigation */
+.navbar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 100;
+  background: var(--bg-header);
+  border-block-end: 1px solid var(--border-color);
+}
+
+.nav-container {
+  min-height: var(--header-height);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "brand navigation actions";
+  align-items: center;
+  gap: 16px;
+}
+
+.brand {
+  grid-area: brand;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: start;
+}
+
+.brand-logo {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  background: #19374e;
+  border-radius: 50%;
+}
+
+.brand-logo img {
+  width: 34px;
+  height: 34px;
+}
+
+.brand-text {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+  line-height: 1.35;
+}
+.brand-text strong { font-size: 0.9375rem; }
+.brand-text > span { color: var(--text-muted); font-size: 0.75rem; }
+
+#primary-navigation { grid-area: navigation; }
+
+.nav-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  list-style: none;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 8px;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  border-radius: var(--radius-md);
+}
+
+.nav-link:hover,
+.nav-link[aria-current="page"] {
+  color: var(--accent);
+  background: var(--primary-light);
+}
+.nav-link[aria-current="page"] { font-weight: 700; }
+
+.nav-actions {
+  grid-area: actions;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-icon,
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--text-main);
+  background: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-icon:hover,
+.lang-switch:hover { background: var(--primary-light); color: var(--accent); }
+
+.lang-switch {
+  font: 600 0.875rem var(--font-en);
+  padding-inline: 10px;
+}
+.lang-switch[lang="fa"] { font-family: var(--font-fa); }
+
+.mobile-toggle,
+.menu-close-icon,
+.mobile-toggle[aria-expanded="true"] .menu-open-icon { display: none; }
+.mobile-toggle[aria-expanded="true"] .menu-close-icon { display: block; }
+
+.skip-link {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-start: var(--gutter);
+  padding: 8px 16px;
+  color: var(--bg-surface);
+  background: var(--text-main);
+  border-radius: var(--radius-md);
+  z-index: 2;
+  transform: translateY(calc(-100% - 12px));
+}
+.skip-link:focus { transform: none; }
+
+@media (max-width: 1060px) {
+  .nav-container {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "brand actions" "navigation navigation";
+    gap: 0 10px;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: start;
+    padding-block-end: 8px;
+  }
+
+  .nav-ready .nav-container { grid-template-areas: "brand actions"; }
+  .nav-ready .mobile-toggle { display: inline-flex; }
+  .nav-ready #primary-navigation { display: none; }
+  .nav-ready #primary-navigation.menu-visible {
+    display: block;
+    position: absolute;
+    inset: 100% 0 auto;
+    background: var(--bg-surface);
+    border-block-end: 1px solid var(--border-color);
+    box-shadow: var(--shadow-lg);
+    max-height: calc(100dvh - var(--header-height));
+    overflow: auto;
+  }
+  .nav-ready .nav-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+    gap: 6px;
+    padding: 16px var(--gutter);
+  }
+  .nav-ready .nav-link {
+    min-height: 48px;
+    padding-inline: 12px;
+  }
+}
+
+@media (max-width: 400px) {
+  :root { --header-height: 64px; }
+  .brand { gap: 7px; }
+  .brand-logo { width: 36px; height: 36px; }
+  .brand-logo img { width: 28px; height: 28px; }
+  .brand-text strong { font-size: 0.875rem; }
+  .brand-text > span { font-size: 0.6875rem; }
+  .nav-actions { gap: 4px; }
+}
+
+@media (max-width: 350px) {
+  .brand-text > span { display: none; }
+}

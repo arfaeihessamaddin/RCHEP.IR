@@ -25,23 +25,16 @@ import subprocess
 import sys
 from pathlib import Path
 
-from poster_assets import POSTER_SRC, preview_path, sync_preview_preload
+from build_site import build
+from poster_assets import MAX_PREVIEW_BYTES, MIN_SHRINK, POSTER_SRC, preview_path
+from poster_media import image_dimensions
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAX_DIM = 900                    # اندازهٔ نخستین پیش‌نمایش
 QUALITY = 72                     # کیفیت نخستین پیش‌نمایش
 MIN_DIM = 320                    # کوچک‌ترین اندازهٔ مجاز پیش‌نمایش
 MIN_QUALITY = 40                 # کم‌ترین کیفیت مجاز
-MAX_PREVIEW_BYTES = 160 * 1024   # سقف بازرس
-MIN_SHRINK = 1.5                 # بازرس: پیش‌نمایش دست‌کم ۱٫۵ برابر سبک‌تر از اصل
 MIN_SCALE = 0.36                 # کف مجاز نسبت به بلندترین ضلع اصل (بازرس: ۳۰٪)
-
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-try:
-    from email_fetcher import image_dimensions   # خواندن ابعاد بدون کتابخانهٔ بیرونی
-except Exception:                                # نبود ماژول، ساخت پیش‌نمایش را نمی‌ایستاند
-    image_dimensions = None
-
 
 def poster_paths(pages):
     """همهٔ مسیرهای پوستر ارجاع‌شده در صفحات HTML (یکتا، به ترتیب)."""
@@ -76,8 +69,6 @@ def source_longest_side(src_abs):
             return max(int(img.size[0]), int(img.size[1]))
     except Exception:
         pass
-    if image_dimensions is None:
-        return None
     try:
         with open(src_abs, 'rb') as fh:
             dims = image_dimensions(fh.read(4 * 1024 * 1024))
@@ -119,7 +110,9 @@ def main():
                         help='حتی اگر پیش‌نمایش تازه باشد، بازش بساز')
     args = parser.parse_args()
 
-    pages = sorted(Path(ROOT).glob('*.html'))
+    root = Path(ROOT)
+    build(root)
+    pages = sorted(root.glob('*.html'))
     made, fresh, missing, unfit = 0, 0, [], []
     for src in poster_paths(page.read_text(encoding='utf-8') for page in pages):
         src_abs = os.path.join(ROOT, src)
@@ -144,12 +137,7 @@ def main():
         if not ok:
             unfit.append(dst)
 
-    for page in pages:
-        html = page.read_text(encoding='utf-8')
-        updated = sync_preview_preload(html, ROOT)
-        if updated != html:
-            page.write_text(updated, encoding='utf-8')
-            print(f'Updated poster preload: {page.name}')
+    build(root)
 
     print(f'previews made={made} fresh={fresh} missing_sources={len(missing)} '
           f'over_budget={len(unfit)}')

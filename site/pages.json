@@ -1,0 +1,71 @@
+{
+  "about": {
+    "title_fa": "درباره مرکز | مرکز پژوهشی فیزیک انرژی بالا (RCHEP)",
+    "title_en": "About | Research Center for High Energy Physics (RCHEP)",
+    "description": "About Research Center for High Energy Physics at Sharif University of Technology",
+    "features": []
+  },
+  "contact": {
+    "title_fa": "ارتباط با مرکز | مرکز پژوهشی فیزیک انرژی بالا (RCHEP)",
+    "title_en": "Contact | Research Center for High Energy Physics (RCHEP)",
+    "description": "Contact RCHEP Sharif University of Technology, directions, and joining opportunities",
+    "features": []
+  },
+  "events": {
+    "title_fa": "رویدادها و سمینارها | مرکز پژوهشی فیزیک انرژی بالا (RCHEP)",
+    "title_en": "Events & Seminars | Research Center for High Energy Physics (RCHEP)",
+    "description": "Weekly Seminars, Workshops, and Academic Events at RCHEP Sharif",
+    "features": [
+      "posters",
+      "newsletter",
+      "math"
+    ]
+  },
+  "index": {
+    "title_fa": "مرکز پژوهشی فیزیک انرژی بالا | دانشگاه صنعتی شریف",
+    "title_en": "Research Center for High Energy Physics | Sharif University of Technology",
+    "description": "Research Center for High Energy Physics (RCHEP) - Sharif University of Technology",
+    "features": [
+      "home",
+      "posters",
+      "newsletter",
+      "math"
+    ]
+  },
+  "notices": {
+    "title_fa": "اطلاعیه‌ها | مرکز پژوهشی فیزیک انرژی بالا (RCHEP)",
+    "title_en": "Notices | Research Center for High Energy Physics (RCHEP)",
+    "description": "Official Announcements and Research Opportunities at RCHEP Sharif",
+    "features": [],
+    "preload": "assets/images/events/11_aban-preview.jpg"
+  },
+  "people": {
+    "title_fa": "اعضای مرکز | مرکز پژوهشی فیزیک انرژی بالا (RCHEP)",
+    "title_en": "People | Research Center for High Energy Physics (RCHEP)",
+    "description": "Faculty, Postdoctoral Researchers, and Members at RCHEP Sharif University of Technology",
+    "features": []
+  },
+  "publications": {
+    "title_fa": "فهرست مقالات | مرکز پژوهشی فیزیک انرژی بالا (RCHEP)",
+    "title_en": "Publications | Research Center for High Energy Physics (RCHEP)",
+    "description": "List of all research papers published by RCHEP researchers at Sharif University of Technology",
+    "features": [
+      "publications",
+      "math"
+    ]
+  },
+  "research": {
+    "title_fa": "محورهای پژوهشی | مرکز پژوهشی فیزیک انرژی بالا (RCHEP)",
+    "title_en": "Research Areas | Research Center for High Energy Physics (RCHEP)",
+    "description": "Research Groups and Core Areas at RCHEP Sharif",
+    "features": [
+      "math"
+    ]
+  },
+  "sponsors": {
+    "title_fa": "حامیان مرکز | مرکز پژوهشی فیزیک انرژی بالا (RCHEP)",
+    "title_en": "Sponsors | Research Center for High Energy Physics (RCHEP)",
+    "description": "Sponsors, Benefactors and Partner Organizations of RCHEP Sharif",
+    "features": []
+  }
+}

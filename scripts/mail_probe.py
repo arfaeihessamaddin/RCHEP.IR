@@ -21,7 +21,7 @@ import imaplib
 import json
 import os
 import re
-from email.header import decode_header
+from mail_text import decode_mime, normalize_text
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(REPO_ROOT, "data")
@@ -63,33 +63,6 @@ MONTH_SLUG = {
     "\u0628\u0647\u0645\u0646": "bahman",
     "\u0627\u0633\u0641\u0646\u062f": "esfand",
 }
-
-
-def decode_mime(value):
-    if not value:
-        return ""
-    output = []
-    for part, encoding in decode_header(value):
-        if isinstance(part, bytes):
-            output.append(part.decode(encoding or "utf-8", errors="replace"))
-        else:
-            output.append(str(part))
-    return "".join(output)
-
-
-def normalize_text(value):
-    value = value or ""
-    return (
-        value.replace("\u200c", "")
-        .replace("\u200f", "")
-        .replace("\u064a", "\u06cc")
-        .replace("\u0643", "\u06a9")
-        .replace("\xa0", " ")
-        .strip()
-    )
-
-
-ADDRESS_PATTERN = re.compile(r"([\w.+-]+)@([\w.-]+\.[A-Za-z]{2,})")
 
 
 def mask_text(value):

@@ -1,0 +1,134 @@
+[
+  {
+    "id": 12,
+    "title": "A study of cosmological models based on the long gamma-ray burst duration histogram",
+    "authors": "Z. Kalantari, S. Rahvar",
+    "journal": "Astrophys. J. 980, 184 (2025)",
+    "category": "cosmology",
+    "arxiv": "2405.16110"
+  },
+  {
+    "id": 15,
+    "title": "Holographic action principle for $T\\bar{T}$-deformation",
+    "authors": "A. Faraji Astaneh",
+    "journal": "Phys. Lett. B 860, 139227 (2025)",
+    "category": "theory",
+    "arxiv": "2407.16391",
+    "keywords": "TTbar T-bar T̄T̄ TT̄"
+  },
+  {
+    "id": 19,
+    "title": "Local peculiar motions in McVittie and LTB spacetimes",
+    "authors": "M. Molaei, S. Baghram, B. Mashhoon",
+    "journal": "Eur. Phys. J. C 85, 44 (2025)",
+    "category": "cosmology",
+    "arxiv": "2410.01758"
+  },
+  {
+    "id": 20,
+    "title": "Symmetry-resolved relative entropy of random states",
+    "authors": "M. Ghasemi",
+    "journal": "JHEP 04, 090 (2025)",
+    "category": "theory",
+    "arxiv": "2411.01491"
+  },
+  {
+    "id": 22,
+    "title": "In search of extraterrestrial artificial intelligence through Dyson sphere-like structures around primordial black holes",
+    "authors": "S. Baghram",
+    "journal": "Astrophys. J. 978, 132 (2025)",
+    "category": "cosmology",
+    "arxiv": "2412.02671"
+  },
+  {
+    "id": 23,
+    "title": "Renormalized volume, Polyakov anomaly, and orbifold Riemann surfaces",
+    "authors": "H. Mohammadi, A. Naseh, B. Taghavi",
+    "journal": "Phys. Rev. D 111, 086005 (2025)",
+    "category": "theory",
+    "arxiv": "2412.19137"
+  },
+  {
+    "id": 24,
+    "title": "Elliptically polarized plane gravitational waves",
+    "authors": "M. Molaei, S. Baghram, B. Mashhoon",
+    "journal": "Phys. Rev. D 111, 104035 (2025)",
+    "category": "gravity",
+    "arxiv": "2501.11503"
+  },
+  {
+    "id": 25,
+    "title": "Quantum regular black holes and complete monotonicity",
+    "authors": "A. Almasi, A. Moradpouri, M. Shahbazi",
+    "journal": "JHEP 09, 208 (2025)",
+    "category": "gravity",
+    "arxiv": "2503.17880"
+  },
+  {
+    "id": 26,
+    "title": "Average spread complexity and the higher-order level spacing",
+    "authors": "A. Faraji Astaneh, N. Vardian",
+    "journal": "JHEP 12, 128 (2025)",
+    "category": "theory",
+    "arxiv": "2504.14362"
+  },
+  {
+    "id": 27,
+    "title": "Machine learning identification of gravitationally microlensed gamma-ray bursts",
+    "authors": "M. H. Zhoolideh Haghighi, Z. Kalantari, S. Rahvar, A. Ibrahim",
+    "journal": "Astrophys. J. 992, 189 (2025)",
+    "category": "cosmology",
+    "arxiv": "2504.19958"
+  },
+  {
+    "id": 28,
+    "title": "Addressing the too-big-to-fail problem and the void phenomenon through a modified initial power spectrum",
+    "authors": "H. Kameli, S. Baghram",
+    "journal": "MNRAS 542, 3331 (2025)",
+    "category": "theory",
+    "arxiv": "2505.02475"
+  },
+  {
+    "id": 29,
+    "title": "Equivalence principle violations in the dark sector: A pathway to Hubble tension resolution",
+    "authors": "M. H. Zhoolideh Haghighi, A. Talebian, N. Riazi",
+    "category": "cosmology",
+    "arxiv": "2506.01234"
+  },
+  {
+    "id": 30,
+    "title": "Cosmic web analysis of modified gravity models in large scale structures",
+    "authors": "A. Rostami, S. Baghram",
+    "journal": "JCAP 07, 045 (2025)",
+    "category": "cosmology",
+    "arxiv": "2507.09876"
+  },
+  {
+    "id": 31,
+    "title": "Thermal corrections to entanglement entropy in holographic superconductor models",
+    "authors": "S. M. Hosseini, M. Torabian",
+    "category": "theory",
+    "arxiv": "2508.17055"
+  },
+  {
+    "id": 33,
+    "title": "Schwarzschild spacetime and the local limit of nonlocal gravity",
+    "authors": "Y. Mohammadi, J. Tabatabaei, S. Baghram, B. Mashhoon",
+    "category": "gravity",
+    "arxiv": "2509.20089"
+  },
+  {
+    "id": 34,
+    "title": "The ZN equivariant Virasoro algebra via alternative Sugawara constructions",
+    "authors": "A. Ghazi, A. Moradpouri",
+    "category": "theory",
+    "arxiv": "2512.00588"
+  },
+  {
+    "id": 36,
+    "title": "The species scale and the refined TCC bound in time-dependent backgrounds of string theory",
+    "authors": "A. Moradpouri",
+    "category": "theory",
+    "arxiv": "2512.22694"
+  }
+]

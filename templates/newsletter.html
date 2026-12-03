@@ -1,0 +1,32 @@
+    <section class="section newsletter$modifier">
+      <div class="container newsletter-container">
+        <div class="section-header newsletter-header">
+$tag
+          <h3 class="section-title" data-fa="عضویت در حلقه مخاطبان سمینارهای مرکز" data-en="Subscribe to RCHEP Seminar Announcements">عضویت در حلقه مخاطبان سمینارهای مرکز</h3>
+          <p class="section-desc" data-fa="با عضویت در این فهرست، اطلاعیه سمینارهای هفتگی و رویدادهای علمی مرکز بلافاصله پس از اعلام، به رایانامه شما فرستاده می‌شود." data-en="Receive weekly seminar announcements and academic events directly in your inbox.">
+            با عضویت در این فهرست، اطلاعیه سمینارهای هفتگی و رویدادهای علمی مرکز بلافاصله پس از اعلام، به رایانامه شما فرستاده می‌شود.
+          </p>
+        </div>
+
+        <div class="newsletter-card">
+          <form id="${prefix}subscribe-form" class="newsletter-form">
+            <div class="newsletter-row">
+              <input type="text" id="${prefix}sub-name" placeholder="نام و نام خانوادگی (اختیاری)">
+              <input type="email" id="${prefix}sub-email" required placeholder="نشانی رایانامه (Email)*">
+            </div>
+            <div class="newsletter-row">
+              <button type="submit" class="btn btn-primary newsletter-subscribe" data-fa="درخواست عضویت و دریافت رایانامه تأیید" data-en="Subscribe & Receive Confirmation Email">
+                درخواست عضویت و دریافت رایانامه تأیید
+              </button>
+              <button type="button" class="btn btn-outline newsletter-unsubscribe" data-fa="لغو عضویت" data-en="Unsubscribe">
+                لغو عضویت
+              </button>
+            </div>
+          </form>
+          <div id="${prefix}sub-msg" class="newsletter-message" role="status" hidden></div>
+          <p class="newsletter-note" data-fa="🛡️ برای اطمینان از صحت نشانی، پس از ارسال درخواست یک رایانامه تأیید برای شما فرستاده خواهد شد و عضویت تنها پس از پاسخ شما نهایی می‌گردد." data-en="🛡️ Double Opt-In: A confirmation email will be sent to verify your address before activating notifications.">
+            🛡️ برای اطمینان از صحت نشانی، پس از ثبت درخواست یک رایانامه تأیید برای شما فرستاده خواهد شد و عضویت تنها پس از پاسخ شما نهایی می‌گردد.
+          </p>
+        </div>
+      </div>
+    </section>
