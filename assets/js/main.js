@@ -28,7 +28,9 @@
       items.forEach(item => {
         const matchesTopic = activeTopic === 'all' || item.dataset.category === activeTopic;
         const matchesYear = activeYear === 'all' || item.dataset.year === activeYear;
-        const matchesQuery = !query || item.textContent.toLowerCase().includes(query);
+        const matchesQuery = !query ||
+          item.textContent.toLowerCase().includes(query) ||
+          item.dataset.keywords?.toLowerCase().includes(query);
         const shown = matchesTopic && matchesYear && matchesQuery;
 
         item.classList.toggle('is-hidden', !shown);
@@ -109,32 +111,6 @@
     updateVisibility();
   }
 
-  function renderMathTypography() {
-    const mathReplacements = [
-      // NOTE: patterns must match the real page text: $T\bar{T}$ (single backslash before bar).
-      [/\$T\\bar\{T\}\$/g, '<span class="math-tex"><span class="math-var">T</span><span class="math-bar">T̄</span></span>'],
-      [/\$\\bar\{T\}T\$/g, '<span class="math-tex"><span class="math-bar">T̄</span><span class="math-var">T</span></span>'],
-      [/T̄T̄/g, '<span class="math-tex"><span class="math-var">T</span><span class="math-bar">T̄</span></span>'],
-      [/\$\\text\{AdS\}_3\/\\text\{CFT\}_2\$/g, '<span class="math-tex">AdS<sub>3</sub>/CFT<sub>2</sub></span>'],
-      [/\$\\text\{AdS\}_3\$/g, '<span class="math-tex">AdS<sub>3</sub></span>'],
-      [/\$\\text\{CFT\}_2\$/g, '<span class="math-tex">CFT<sub>2</sub></span>'],
-      [/\$\\sqrt\{s\}\s*=\s*13\.6\s*\\text\{\s*TeV\}\$/g, '<span class="math-tex">&radic;s = 13.6 TeV</span>'],
-      [/\$\\sqrt\{s\}\s*=\s*13\s*\\text\{\s*TeV\}\$/g, '<span class="math-tex">&radic;s = 13 TeV</span>'],
-      [/\$\\sqrt\{s\}\s*=\s*13\s*TeV\$/g, '<span class="math-tex">&radic;s = 13 TeV</span>']
-    ];
-
-    document.querySelectorAll('.pub-title, .event-info h4, .event-info h5, .card-title, .card-body li').forEach(el => {
-      const original = el.innerHTML;
-      let html = original;
-      for (const [re, rep] of mathReplacements) {
-        html = html.replace(re, rep);
-      }
-      if (html !== original) {
-        el.innerHTML = html;
-      }
-    });
-  }
-
   function renderIcons() {
     window.lucide?.createIcons();
   }
@@ -144,8 +120,6 @@
     if (root.dataset.rchepBooted === '1') return;
     root.dataset.rchepBooted = '1';
 
-    renderMathTypography();
-    document.addEventListener('rchep:languagechange', renderMathTypography);
     initFilters();
     initCalendar();
     initBackToTop();

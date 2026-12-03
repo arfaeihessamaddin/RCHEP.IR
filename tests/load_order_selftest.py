@@ -50,6 +50,10 @@ for page in HTML:
     if 'class="newsletter-form"' in txt:
         if 'newsletter.js' not in names or 'assets/css/newsletter.css' not in txt:
             failures.append(f'{page.name}: missing newsletter assets')
+    if re.search(r'<main\b[^>]*\bdata-math\b', txt):
+        math_scripts = [name for name in names if name.startswith('vendor/katex-') or name == 'math.js']
+        if [name.rsplit('/', 1)[-1] for name in math_scripts] != ['katex.min.js', 'auto-render.min.js', 'math.js']:
+            failures.append(f'{page.name}: math renderer and its dependencies are missing or out of order')
 
     for btn in BTN_RE.findall(txt):
         dm = POSTER_RE.search(btn)

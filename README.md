@@ -62,6 +62,7 @@
 - سربرگ در `templates/header.html`، پیوندهای منو در `templates/navigation.html` و کنترل‌های زبان، پوسته و منوی موبایل در `assets/js/critical-controls-inline.js` هستند. پس از ویرایش هرکدام، `python3 scripts/sync_page_assets.py` را اجرا کنید تا صفحات به‌روز شوند.
 - رفتارهای عمومی در `assets/js/main.js` و استایل‌های عمومی در `assets/css/style.css` هستند. صفحهٔ اصلی و رویدادها فایل‌های جداگانهٔ `posters.js` و `posters.css` برای نمایش پوستر و `newsletter.js` و `newsletter.css` برای فرم عضویت دارند.
 - چیدمان صفحهٔ اصلی در `assets/css/home.css` و چیدمان جست‌وجو و نتایج مقالات در `assets/css/publications.css` است.
+- در صفحهٔ اصلی، پژوهش، مقالات و رویدادها، فرمول درون متن را مانند `$T\bar{T}$` و فرمول سطری را مانند `\[\frac{a}{b}\]` بنویسید. در متن‌های دوزبانه، فرمول را در هر دو ویژگی `data-fa` و `data-en` قرار دهید. نمایشگر محلی KaTeX در این صفحه‌ها محتوای `data-math` را به MathML تبدیل می‌کند. [راهنمای KaTeX](https://katex.org/docs/autorender)
 - اسکریپت‌های اجرایی در `scripts/` و آزمون‌های بدون شبکه در `tests/` هستند. برای پیش‌نمایش محلی، `python3 -m http.server 8000` و برای اجرای آزمون‌های CI، `python3 tests/run.py` را اجرا کنید.
 
 ---

@@ -121,32 +121,16 @@
   display: none !important;
 }
 
-/* Mathematical Typography (LaTeX-like) */
-.math-tex {
-  font-family: 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif;
-  font-style: italic;
-  letter-spacing: 0.04em;
-  padding: 0 2px;
+/* Keep mathematical notation left to right inside either page language. */
+.katex math {
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 
-.math-tex sub, .math-tex sup {
-  font-size: 0.75em;
-  line-height: 0;
-  position: relative;
-  vertical-align: baseline;
-  font-style: normal;
-}
-
-.math-tex sub {
-  bottom: -0.25em;
-}
-
-.math-tex sup {
-  top: -0.45em;
-}
-
-.math-bar {
-  text-decoration: overline;
+.katex math[display="block"] {
+  max-inline-size: 100%;
+  overflow-x: auto;
+  margin-block: 0.75em;
 }
 
 /* Floating Back-to-Top Button */
