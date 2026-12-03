@@ -8,6 +8,8 @@
   const root = document.documentElement;
   const themeButton = document.getElementById('theme-toggle');
   const languageButton = document.getElementById('lang-toggle');
+  const menuButton = document.getElementById('mobile-toggle');
+  const navigation = document.getElementById('primary-navigation');
 
   function readPreference(key, fallback) {
     try {
@@ -32,20 +34,69 @@
   }
 
   function applyTheme(theme) {
-    const safeTheme = theme === 'light' ? 'light' : 'dark';
+    const safeTheme = theme === 'dark' ? 'dark' : 'light';
     root.setAttribute('data-theme', safeTheme);
     if (themeButton) {
       themeButton.innerHTML = themeIcon(safeTheme);
-      themeButton.setAttribute('aria-label', safeTheme === 'dark'
-        ? 'تغییر نمایش به حالت روز' : 'تغییر نمایش به حالت شب');
     }
+    updateControlLabels();
     savePreference('theme', safeTheme);
   }
 
-  applyTheme(readPreference('theme', 'dark'));
+  function updateControlLabels() {
+    const english = root.lang === 'en';
+    const dark = root.dataset.theme === 'dark';
+    if (themeButton) {
+      const label = dark
+        ? (english ? 'Switch to light mode' : 'تغییر نمایش به حالت روشن')
+        : (english ? 'Switch to dark mode' : 'تغییر نمایش به حالت تیره');
+      themeButton.setAttribute('aria-label', label);
+    }
+
+    if (menuButton && navigation) {
+      const open = menuButton.getAttribute('aria-expanded') === 'true';
+      const label = open
+        ? (english ? 'Close menu' : 'بستن منو')
+        : (english ? 'Open menu' : 'باز کردن منو');
+      menuButton.setAttribute('aria-label', label);
+      navigation.setAttribute('aria-label', english ? 'Main navigation' : 'منوی اصلی');
+    }
+  }
+
+  applyTheme(readPreference('theme', 'light'));
   if (themeButton) {
     themeButton.addEventListener('click', function () {
       applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+  }
+
+  if (menuButton && navigation) {
+    root.classList.add('nav-ready');
+
+    function setMenu(open) {
+      navigation.classList.toggle('menu-visible', open);
+      menuButton.setAttribute('aria-expanded', String(open));
+      updateControlLabels();
+    }
+
+    menuButton.addEventListener('click', function (event) {
+      const open = menuButton.getAttribute('aria-expanded') === 'false';
+      setMenu(open);
+      if (open && event.detail === 0) navigation.querySelector('a')?.focus();
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && navigation.classList.contains('menu-visible')) {
+        setMenu(false);
+        menuButton.focus();
+      }
+    });
+
+    document.addEventListener('click', function (event) {
+      if (navigation.classList.contains('menu-visible') &&
+          !menuButton.contains(event.target) && !navigation.contains(event.target)) {
+        setMenu(false);
+      }
     });
   }
 
@@ -87,6 +138,7 @@
     if (languageButton) {
       languageButton.textContent = english ? 'فارسی' : 'English';
       languageButton.title = english ? 'تغییر زبان به فارسی' : 'Switch to English';
+      languageButton.lang = english ? 'fa' : 'en';
     }
 
     document.querySelectorAll('[data-fa]').forEach(function (element) {
@@ -94,13 +146,10 @@
       if (value !== null) element.textContent = value;
     });
 
-    const search = document.getElementById('pub-search');
-    if (search) {
-      search.placeholder = english
-        ? 'Search papers by title, author, or arXiv ID...'
-        : 'جستجو بر اساس عنوان مقاله، نام پژوهشگر یا شناسه arXiv...';
-    }
-
+    document.querySelectorAll('[data-fa-placeholder]').forEach(function (element) {
+      element.placeholder = english ? element.dataset.enPlaceholder : element.dataset.faPlaceholder;
+    });
+    updateControlLabels();
     updatePageLinks(english);
     savePreference('rchep_lang', lang);
     try {

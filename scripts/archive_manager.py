@@ -10,6 +10,7 @@ import re
 import sys
 from datetime import date, datetime, timedelta
 
+from event_cards import div_end
 from poster_assets import sync_preview_preload
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -42,38 +43,54 @@ def archive_hep_seminar():
         print("Column 1 not found!")
         return False
 
-    list_start = html.find('<div class="events-list">', c1_pos) + len('<div class="events-list">')
-    item_start = html.find('<div class="event-item"', list_start)
+    list_tag = '<div class="events-list">'
+    list_start = html.find(list_tag, c1_pos)
+    list_end = div_end(html, list_start) if list_start >= 0 else None
+    if list_end is None:
+        print("Upcoming seminar list not found!")
+        return False
+
+    content_start = list_start + len(list_tag)
+    item_start = html.find('<div class="event-item"', content_start, list_end)
     if item_start == -1:
         print("No upcoming seminar to archive!")
         return False
 
-    item_end = html.find('</div>\n              </div>', item_start)
-    if item_end == -1:
-        item_end = html.find('</div>\n            </div>', item_start)
-    item_end += len('</div>\n              </div>')
+    item_end = div_end(html, item_start)
+    if item_end is None or item_end >= list_end:
+        print("Could not isolate a complete seminar card.")
+        return False
 
     event_block = html[item_start:item_end].strip()
 
     day_m = re.search(r'<div class="day"[^>]*>(\d+)</div>', event_block)
     month_m = re.search(r'<div class="month"[^>]*>(.*?)</div>', event_block)
-    title_m = re.search(r'<h5[^>]*>(.*?)</h5>', event_block)
+    title_m = re.search(r'<h([45])\b[^>]*>(.*?)</h\1>', event_block, re.S)
 
     day = int(day_m.group(1)) if day_m else 0
     month = month_m.group(1) if month_m else ""
-    title = title_m.group(1) if title_m else ""
+    title = title_m.group(2).strip() if title_m else ""
 
     # Strict Date Verification: Only archive if the seminar date has actually passed
     seminar_date = to_gregorian(day, month)
     today = date.today()
 
-    if seminar_date and seminar_date > today:
+    if not day or seminar_date is None:
+        print(f"Review required: invalid seminar date for '{title}'.")
+        return False
+    if seminar_date > today:
         print(f"Skipping: Seminar '{title}' ({day} {month} = {seminar_date}) is in the future (today is {today}).")
         return False
 
     print(f"Archiving completed HEP seminar: {day} {month} — {title}")
 
-    # Remove from upcoming
+    # Move the date comment with the card so the email importer can still find it.
+    prefix = html[content_start:item_start]
+    date_comment = re.search(r'(?m)^\s*(<!-- \d{1,2} [A-Za-z]+ 14\d{2} -->)\s*\Z', prefix)
+    if date_comment:
+        item_start = content_start + date_comment.start()
+        event_block = date_comment[1] + '\n          ' + event_block
+
     new_html = html[:item_start] + html[item_end:]
 
     # Clean up styling for archive display
@@ -81,12 +98,15 @@ def archive_hep_seminar():
     arch_event = re.sub(r'<span class="badge badge-green"[^>]*>.*?</span>', '', arch_event)
     arch_event = arch_event.replace('<h5', '<h4').replace('</h5>', '</h4>')
 
-    # Insert at top of Current Year Archive
-    arch_marker = '<!-- Current Academic Year Archive 1405-1406 (سخنرانی‌های انجام‌شده سال جاری) -->'
-    arch_pos = new_html.find(arch_marker)
-    if arch_pos != -1:
-        arch_list = new_html.find('<div class="events-list">', arch_pos) + len('<div class="events-list">')
-        new_html = new_html[:arch_list] + '\n          ' + arch_event + '\n' + new_html[arch_list:]
+    # Insert at the top of the High Energy Physics archive.
+    arch_pos = new_html.find('<div id="hep-archive"')
+    arch_end = div_end(new_html, arch_pos) if arch_pos >= 0 else None
+    arch_list = new_html.find(list_tag, arch_pos, arch_end) if arch_end is not None else -1
+    if arch_list < 0:
+        print("Archive list not found; no cards moved.")
+        return False
+    arch_list += len(list_tag)
+    new_html = new_html[:arch_list] + '\n          ' + arch_event + '\n' + new_html[arch_list:]
 
     with open(EVENTS_PATH, "w", encoding="utf-8") as f:
         f.write(sync_preview_preload(new_html, REPO_ROOT))

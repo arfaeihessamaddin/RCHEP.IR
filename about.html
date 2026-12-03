@@ -5,82 +5,69 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title data-fa="درباره مرکز | مرکز پژوهشی فیزیک انرژی بالا (RCHEP)" data-en="About | Research Center for High Energy Physics (RCHEP)">درباره مرکز | مرکز پژوهشی فیزیک انرژی بالا (RCHEP)</title>
   <meta name="description" content="About Research Center for High Energy Physics at Sharif University of Technology">
-  <link rel="stylesheet" href="assets/css/style.css?v=4">
+  <link rel="stylesheet" href="assets/css/style.css?v=5">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚛️</text></svg>">
 </head>
 <body>
-  <div class="cosmic-bg"></div>
-
   <!-- Header -->
   <header class="navbar">
+    <a class="skip-link" href="#main-content" data-fa="رفتن به محتوای اصلی" data-en="Skip to main content">رفتن به محتوای اصلی</a>
     <div class="container nav-container">
       <a href="index.html" class="brand">
-        <div class="brand-logo">
-          <img src="assets/images/sharif-logo.png" alt="آرم دانشگاه صنعتی شریف" class="sharif-logo">
-        </div>
-        <div class="brand-text">
-          <h1 data-fa="مرکز پژوهشی فیزیک انرژی بالا" data-en="RCHEP">مرکز پژوهشی فیزیک انرژی بالا</h1>
+        <span class="brand-logo">
+          <img src="assets/images/sharif-logo.png" alt="" width="34" height="34">
+        </span>
+        <span class="brand-text">
+          <strong data-fa="مرکز فیزیک انرژی بالا" data-en="RCHEP">مرکز فیزیک انرژی بالا</strong>
           <span data-fa="دانشگاه صنعتی شریف" data-en="Sharif University of Technology">دانشگاه صنعتی شریف</span>
-        </div>
+        </span>
       </a>
 
-      <nav>
+      <nav id="primary-navigation" aria-label="منوی اصلی">
         <ul class="nav-links">
-          <li><a href="index.html" class="nav-link" data-fa="صفحه اصلی" data-en="Home">صفحه اصلی</a></li>
+          <li><a href="index.html" class="nav-link" data-fa="خانه" data-en="Home">خانه</a></li>
           <li><a href="about.html" class="nav-link active" aria-current="page" data-fa="درباره مرکز" data-en="About">درباره مرکز</a></li>
-          <li><a href="research.html" class="nav-link" data-fa="محورهای پژوهشی" data-en="Research">محورهای پژوهشی</a></li>
-          <li><a href="people.html" class="nav-link" data-fa="اعضای مرکز" data-en="People">اعضای مرکز</a></li>
-          <li><a href="events.html" class="nav-link" data-fa="رویدادها و سمینارها" data-en="Events">رویدادها و سمینارها</a></li>
+          <li><a href="research.html" class="nav-link" data-fa="پژوهش" data-en="Research">پژوهش</a></li>
+          <li><a href="people.html" class="nav-link" data-fa="اعضا" data-en="People">اعضا</a></li>
+          <li><a href="events.html" class="nav-link" data-fa="رویدادها" data-en="Events">رویدادها</a></li>
           <li><a href="publications.html" class="nav-link" data-fa="مقالات" data-en="Publications">مقالات</a></li>
-          <li><a href="sponsors.html" class="nav-link" data-fa="حامیان مرکز" data-en="Sponsors">حامیان مرکز</a></li>
+          <li><a href="sponsors.html" class="nav-link" data-fa="حامیان" data-en="Sponsors">حامیان</a></li>
           <li><a href="notices.html" class="nav-link" data-fa="اطلاعیه‌ها" data-en="Notices">اطلاعیه‌ها</a></li>
-          <li><a href="contact.html" class="nav-link" data-fa="ارتباط با ما" data-en="Contact">ارتباط با ما</a></li>
+          <li><a href="contact.html" class="nav-link" data-fa="تماس" data-en="Contact">تماس</a></li>
         </ul>
       </nav>
 
       <div class="nav-actions">
-        <button id="theme-toggle" class="btn-icon" aria-label="Toggle theme">
-          <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+        <button id="theme-toggle" class="btn-icon" type="button" aria-label="تغییر پوسته">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
           </svg>
         </button>
-        <button id="lang-toggle" class="lang-switch">English</button>
+        <button id="lang-toggle" class="lang-switch" type="button" lang="en">English</button>
+        <button id="mobile-toggle" class="btn-icon mobile-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="باز کردن منو">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+            <path class="menu-open-icon" stroke-linecap="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/>
+            <path class="menu-close-icon" stroke-linecap="round" stroke-width="1.8" d="m6 6 12 12M18 6 6 18"/>
+          </svg>
+        </button>
       </div>
+
     </div>
   </header>
 
-  <main>
-    <!-- Institutional Branding Header -->
-    <div class="container">
-      <div class="institutional-header">
-        <a href="https://sharif.edu" target="_blank" rel="noopener" class="institutional-logo-link" title="دانشگاه صنعتی شریف">
-          <img src="assets/images/sharif-logo.png" alt="آرم دانشگاه صنعتی شریف" class="inst-logo-sharif">
-        </a>
-        <div class="inst-title-box">
-          <h1 data-fa="مرکز پژوهشی فیزیک انرژی بالا" data-en="Research Center for High Energy Physics">مرکز پژوهشی فیزیک انرژی بالا</h1>
-          <span data-fa="دانشگاه صنعتی شریف — Research Center for High Energy Physics (RCHEP)" data-en="Sharif University of Technology">دانشگاه صنعتی شریف — RCHEP</span>
-        </div>
-        <div class="institutional-logo-link" title="نشان مرکز پژوهشی فیزیک انرژی بالا">
-          <img src="assets/images/rchep-sign.jpg" alt="تابلو و نماد مرکز پژوهشی فیزیک انرژی بالا" class="inst-plaque-rchep">
-        </div>
-      </div>
-    </div>
-
-    <!-- Subpage Hero -->
-    <section class="subpage-hero">
-      <div class="container subpage-hero-grid">
-        <div class="subpage-hero-content">
-          <h2 class="section-title" data-fa="درباره مرکز پژوهشی فیزیک انرژی بالا" data-en="About RCHEP">درباره مرکز پژوهشی فیزیک انرژی بالا</h2>
+  <main id="main-content" tabindex="-1">
+    <section class="page-hero page-hero-with-photo">
+      <div class="container page-hero-layout">
+        <div>
+          <h1 class="page-title" data-fa="درباره مرکز پژوهشی فیزیک انرژی بالا" data-en="About RCHEP">درباره مرکز پژوهشی فیزیک انرژی بالا</h1>
           <p class="section-desc" data-fa="مرکزی پیشرو در پژوهش‌های بنیادی فیزیک ذرات، نظریه میدان‌های کوانتومی، گرانش و کیهان‌شناسی در دانشگاه صنعتی شریف." data-en="A leading research center for fundamental particle physics, quantum fields, gravity, and cosmology at Sharif University of Technology.">
             مرکزی پیشرو در پژوهش‌های بنیادی فیزیک ذرات، نظریه میدان‌های کوانتومی، گرانش و کیهان‌شناسی در دانشگاه صنعتی شریف.
           </p>
         </div>
-        <div class="subpage-hero-img-wrapper">
-          <div class="subpage-hero-img-inner">
-            <img src="rchep-people.jpg" alt="اعضای مرکز پژوهشی فیزیک انرژی بالا">
-            <div class="subpage-hero-badge" data-fa="تأسیس ۱۴۰۱" data-en="Est. 2023">تأسیس ۱۴۰۱</div>
-          </div>
-        </div>
+        <figure class="page-portrait">
+          <img src="rchep-people.jpg" alt="عکس گروهی اعضای مرکز پژوهشی فیزیک انرژی بالا" width="1280" height="853">
+          <figcaption data-fa="مرکز در زمستان ۱۴۰۱ تأسیس شد" data-en="The center was founded in winter 2023">مرکز در زمستان ۱۴۰۱ تأسیس شد</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -90,7 +77,7 @@
         <h3 style="font-size: 1.35rem; color: var(--accent); margin-bottom: 16px;" data-fa="🏛️ تاریخچه و تأسیس مرکز" data-en="🏛️ History & Establishment">🏛️ تاریخچه و تأسیس مرکز</h3>
         
         <div style="display: flex; gap: 24px; align-items: flex-start; margin-bottom: 20px; flex-wrap: wrap;">
-          <div style="flex: 1; min-width: 280px;">
+          <div style="flex: 1; min-width: min(100%, 280px);">
             <p style="font-size: 1rem; line-height: 1.9; color: var(--text-main); margin-bottom: 16px;" data-fa="مرکز پژوهشی فیزیک انرژی بالا در زمستان سال ۱۴۰۱ خورشیدی و با هدف بهبود و ارتقاء نیازهای تحقیقاتی کشور در حوزه فیزیک انرژی‌های بنیادی در دانشگاه صنعتی شریف تأسیس شد و اساسنامه آن به تصویب رسید." data-en="The Research Center for High Energy Physics (RCHEP) was founded in the winter of 2023 at Sharif University of Technology with the goal of improving and advancing national research in fundamental high-energy physics, and its charter was officially approved.">
               مرکز پژوهشی فیزیک انرژی بالا در زمستان سال ۱۴۰۱ خورشیدی و با هدف بهبود و ارتقاء نیازهای تحقیقاتی کشور در حوزه فیزیک انرژی‌های بنیادی در دانشگاه صنعتی شریف تأسیس شد و اساسنامه آن به تصویب رسید.
             </p>
@@ -118,9 +105,7 @@
               <div style="color: var(--text-muted); font-size: 0.82rem;" data-fa="مصوب هیأت امنا و شورای دانشگاه صنعتی شریف" data-en="Approved by the Board of Trustees, Sharif University">مصوب هیأت امنا و شورای دانشگاه صنعتی شریف</div>
             </div>
           </div>
-          <a href="#" onclick="alert('نسخه الکترونیکی اساسنامه مصوب به‌زودی جهت دریافت بارگذاری خواهد شد.'); return false;" class="btn btn-outline" style="padding: 6px 14px; font-size: 0.82rem;" data-fa="دریافت نسخه چاپی (PDF)" data-en="Download Charter (PDF)">
-            دریافت نسخه چاپی (PDF)
-          </a>
+          <span class="document-status" data-fa="فایل اساسنامه هنوز برای دانلود در سایت قرار نگرفته است." data-en="The charter is not yet available to download.">فایل اساسنامه هنوز برای دانلود در سایت قرار نگرفته است.</span>
         </div>
       </div>
 
@@ -130,7 +115,7 @@
           <div style="width: 140px; height: 140px; border-radius: var(--radius-lg); overflow: hidden; border: 2px solid var(--border-highlight); flex-shrink: 0;">
             <img src="assets/images/people/rouhani.jpg" alt="شاهین روحانی" style="width: 100%; height: 100%; object-fit: cover;">
           </div>
-          <div style="flex: 1; min-width: 260px;">
+          <div style="flex: 1; min-width: min(100%, 260px);">
             <h3 style="font-size: 1.3rem; margin-bottom: 4px;" data-fa="پیام ریاست مرکز" data-en="Message from the Director">پیام ریاست مرکز</h3>
             <div style="color: var(--accent); font-weight: 600; font-size: 0.95rem; margin-bottom: 12px;" data-fa="شاهین روحانی | استاد دانشکده فیزیک و رئیس مرکز RCHEP" data-en="Shahin Rouhani | Professor of Physics & Director of RCHEP">شاهین روحانی | استاد دانشکده فیزیک و رئیس مرکز RCHEP</div>
             <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.8;" data-fa="هدف ما در این مرکز، ایجاد محیطی پویا و الهام‌بخش برای انجام پژوهش‌های بنیادین در مرزهای دانش فیزیک، تربیت نسل نوین پژوهشگران جوان، و گسترش تعاملات بین‌المللی با مراکز پیشرو جهان از جمله سرن (CERN) است. مرکز فیزیک انرژی بالا بستری برای پیوند نظریه و آزمایش در تبیین ژرف‌ترین پرسش‌های جهان هستی فراهم می‌آورد." data-en="Our mission at RCHEP is to foster a dynamic and inspiring environment for fundamental research at the frontiers of physics, educate the new generation of young scholars, and expand international collaborations with leading world centers including CERN. The Center for High Energy Physics provides a vital platform bridging theory and experiment to answer the deepest questions of our universe.">
@@ -143,7 +128,7 @@
       <!-- Goals and Vision -->
       <div class="card" style="padding: 36px;">
         <h3 style="font-size: 1.35rem; color: var(--accent); margin-bottom: 20px;" data-fa="🎯 اهداف و چشم‌اندازهای کلیدی مرکز" data-en="🎯 Key Goals & Strategic Vision">🎯 اهداف و چشم‌اندازهای کلیدی مرکز</h3>
-        <div class="cards-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
+        <div class="cards-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 20px;">
           <div style="background: var(--bg-main); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 20px;">
             <div style="font-size: 1.8rem; margin-bottom: 8px; color: var(--accent);"><i data-lucide="microscope" style="width: 2rem; height: 2rem;"></i></div>
             <h4 style="font-weight: 700; margin-bottom: 8px;" data-fa="حل مسائل پیشرو" data-en="Advancing Open Problems">حل مسائل پیشرو</h4>
@@ -232,6 +217,8 @@
   const root = document.documentElement;
   const themeButton = document.getElementById('theme-toggle');
   const languageButton = document.getElementById('lang-toggle');
+  const menuButton = document.getElementById('mobile-toggle');
+  const navigation = document.getElementById('primary-navigation');
 
   function readPreference(key, fallback) {
     try {
@@ -256,20 +243,69 @@
   }
 
   function applyTheme(theme) {
-    const safeTheme = theme === 'light' ? 'light' : 'dark';
+    const safeTheme = theme === 'dark' ? 'dark' : 'light';
     root.setAttribute('data-theme', safeTheme);
     if (themeButton) {
       themeButton.innerHTML = themeIcon(safeTheme);
-      themeButton.setAttribute('aria-label', safeTheme === 'dark'
-        ? 'تغییر نمایش به حالت روز' : 'تغییر نمایش به حالت شب');
     }
+    updateControlLabels();
     savePreference('theme', safeTheme);
   }
 
-  applyTheme(readPreference('theme', 'dark'));
+  function updateControlLabels() {
+    const english = root.lang === 'en';
+    const dark = root.dataset.theme === 'dark';
+    if (themeButton) {
+      const label = dark
+        ? (english ? 'Switch to light mode' : 'تغییر نمایش به حالت روشن')
+        : (english ? 'Switch to dark mode' : 'تغییر نمایش به حالت تیره');
+      themeButton.setAttribute('aria-label', label);
+    }
+
+    if (menuButton && navigation) {
+      const open = menuButton.getAttribute('aria-expanded') === 'true';
+      const label = open
+        ? (english ? 'Close menu' : 'بستن منو')
+        : (english ? 'Open menu' : 'باز کردن منو');
+      menuButton.setAttribute('aria-label', label);
+      navigation.setAttribute('aria-label', english ? 'Main navigation' : 'منوی اصلی');
+    }
+  }
+
+  applyTheme(readPreference('theme', 'light'));
   if (themeButton) {
     themeButton.addEventListener('click', function () {
       applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+  }
+
+  if (menuButton && navigation) {
+    root.classList.add('nav-ready');
+
+    function setMenu(open) {
+      navigation.classList.toggle('menu-visible', open);
+      menuButton.setAttribute('aria-expanded', String(open));
+      updateControlLabels();
+    }
+
+    menuButton.addEventListener('click', function (event) {
+      const open = menuButton.getAttribute('aria-expanded') === 'false';
+      setMenu(open);
+      if (open && event.detail === 0) navigation.querySelector('a')?.focus();
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && navigation.classList.contains('menu-visible')) {
+        setMenu(false);
+        menuButton.focus();
+      }
+    });
+
+    document.addEventListener('click', function (event) {
+      if (navigation.classList.contains('menu-visible') &&
+          !menuButton.contains(event.target) && !navigation.contains(event.target)) {
+        setMenu(false);
+      }
     });
   }
 
@@ -311,6 +347,7 @@
     if (languageButton) {
       languageButton.textContent = english ? 'فارسی' : 'English';
       languageButton.title = english ? 'تغییر زبان به فارسی' : 'Switch to English';
+      languageButton.lang = english ? 'fa' : 'en';
     }
 
     document.querySelectorAll('[data-fa]').forEach(function (element) {
@@ -318,13 +355,10 @@
       if (value !== null) element.textContent = value;
     });
 
-    const search = document.getElementById('pub-search');
-    if (search) {
-      search.placeholder = english
-        ? 'Search papers by title, author, or arXiv ID...'
-        : 'جستجو بر اساس عنوان مقاله، نام پژوهشگر یا شناسه arXiv...';
-    }
-
+    document.querySelectorAll('[data-fa-placeholder]').forEach(function (element) {
+      element.placeholder = english ? element.dataset.enPlaceholder : element.dataset.faPlaceholder;
+    });
+    updateControlLabels();
     updatePageLinks(english);
     savePreference('rchep_lang', lang);
     try {
@@ -346,7 +380,7 @@
   }
 }());
   </script>
-  <script defer src="assets/js/main.js?v=5"></script>
+  <script defer src="assets/js/main.js?v=6"></script>
   <script async id="lucide-script" src="assets/js/lucide.min.js?v=3"></script>
 </body>
 </html>

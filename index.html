@@ -5,214 +5,195 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title data-fa="مرکز پژوهشی فیزیک انرژی بالا | دانشگاه صنعتی شریف" data-en="Research Center for High Energy Physics | Sharif University of Technology">مرکز پژوهشی فیزیک انرژی بالا | دانشگاه صنعتی شریف</title>
   <meta name="description" content="Research Center for High Energy Physics (RCHEP) - Sharif University of Technology">
-  <link rel="stylesheet" href="assets/css/style.css?v=4">
-  <link rel="stylesheet" href="assets/css/posters.css?v=1">
-  <link rel="stylesheet" href="assets/css/newsletter.css?v=1">
+  <link rel="stylesheet" href="assets/css/style.css?v=5">
+  <link rel="stylesheet" href="assets/css/home.css?v=1">
+  <link rel="stylesheet" href="assets/css/posters.css?v=2">
+  <link rel="stylesheet" href="assets/css/newsletter.css?v=2">
   <link rel="preload" as="image" href="/assets/images/events/25-aban-fa-preview.jpg">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚛️</text></svg>">
 </head>
 <body>
-  <div class="cosmic-bg"></div>
-
   <!-- Header / Navigation -->
   <header class="navbar">
+    <a class="skip-link" href="#main-content" data-fa="رفتن به محتوای اصلی" data-en="Skip to main content">رفتن به محتوای اصلی</a>
     <div class="container nav-container">
       <a href="index.html" class="brand">
-        <div class="brand-logo">
-          <img src="assets/images/sharif-logo.png" alt="آرم دانشگاه صنعتی شریف" class="sharif-logo">
-        </div>
-        <div class="brand-text">
-          <h1 data-fa="مرکز پژوهشی فیزیک انرژی بالا" data-en="RCHEP">مرکز پژوهشی فیزیک انرژی بالا</h1>
+        <span class="brand-logo">
+          <img src="assets/images/sharif-logo.png" alt="" width="34" height="34">
+        </span>
+        <span class="brand-text">
+          <strong data-fa="مرکز فیزیک انرژی بالا" data-en="RCHEP">مرکز فیزیک انرژی بالا</strong>
           <span data-fa="دانشگاه صنعتی شریف" data-en="Sharif University of Technology">دانشگاه صنعتی شریف</span>
-        </div>
+        </span>
       </a>
 
-      <nav>
+      <nav id="primary-navigation" aria-label="منوی اصلی">
         <ul class="nav-links">
-          <li><a href="index.html" class="nav-link active" aria-current="page" data-fa="صفحه اصلی" data-en="Home">صفحه اصلی</a></li>
+          <li><a href="index.html" class="nav-link active" aria-current="page" data-fa="خانه" data-en="Home">خانه</a></li>
           <li><a href="about.html" class="nav-link" data-fa="درباره مرکز" data-en="About">درباره مرکز</a></li>
-          <li><a href="research.html" class="nav-link" data-fa="محورهای پژوهشی" data-en="Research">محورهای پژوهشی</a></li>
-          <li><a href="people.html" class="nav-link" data-fa="اعضای مرکز" data-en="People">اعضای مرکز</a></li>
-          <li><a href="events.html" class="nav-link" data-fa="رویدادها و سمینارها" data-en="Events">رویدادها و سمینارها</a></li>
+          <li><a href="research.html" class="nav-link" data-fa="پژوهش" data-en="Research">پژوهش</a></li>
+          <li><a href="people.html" class="nav-link" data-fa="اعضا" data-en="People">اعضا</a></li>
+          <li><a href="events.html" class="nav-link" data-fa="رویدادها" data-en="Events">رویدادها</a></li>
           <li><a href="publications.html" class="nav-link" data-fa="مقالات" data-en="Publications">مقالات</a></li>
-          <li><a href="sponsors.html" class="nav-link" data-fa="حامیان مرکز" data-en="Sponsors">حامیان مرکز</a></li>
+          <li><a href="sponsors.html" class="nav-link" data-fa="حامیان" data-en="Sponsors">حامیان</a></li>
           <li><a href="notices.html" class="nav-link" data-fa="اطلاعیه‌ها" data-en="Notices">اطلاعیه‌ها</a></li>
-          <li><a href="contact.html" class="nav-link" data-fa="ارتباط با ما" data-en="Contact">ارتباط با ما</a></li>
+          <li><a href="contact.html" class="nav-link" data-fa="تماس" data-en="Contact">تماس</a></li>
         </ul>
       </nav>
 
       <div class="nav-actions">
-        <button id="theme-toggle" class="btn-icon" aria-label="Toggle theme">
-          <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+        <button id="theme-toggle" class="btn-icon" type="button" aria-label="تغییر پوسته">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
           </svg>
         </button>
-        <button id="lang-toggle" class="lang-switch">English</button>
-        <button id="mobile-toggle" class="btn-icon mobile-toggle" aria-label="Open menu">
-          <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        <button id="lang-toggle" class="lang-switch" type="button" lang="en">English</button>
+        <button id="mobile-toggle" class="btn-icon mobile-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="باز کردن منو">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+            <path class="menu-open-icon" stroke-linecap="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/>
+            <path class="menu-close-icon" stroke-linecap="round" stroke-width="1.8" d="m6 6 12 12M18 6 6 18"/>
           </svg>
         </button>
       </div>
+
     </div>
   </header>
 
-  <main>
-    <!-- Institutional Branding Header (Sharif & Center Plaque) -->
-    <div class="container">
-      <div class="institutional-header">
-        <a href="https://sharif.edu" target="_blank" rel="noopener" class="institutional-logo-link" title="دانشگاه صنعتی شریف">
-          <img src="assets/images/sharif-logo.png" alt="آرم دانشگاه صنعتی شریف" class="inst-logo-sharif">
-        </a>
-        <div class="inst-title-box">
+  <main id="main-content" tabindex="-1">
+    <section class="home-hero">
+      <div class="container home-hero-layout">
+        <div class="home-intro">
+          <a class="home-affiliation" href="https://sharif.edu" data-fa="دانشگاه صنعتی شریف" data-en="Sharif University of Technology">دانشگاه صنعتی شریف</a>
           <h1 data-fa="مرکز پژوهشی فیزیک انرژی بالا" data-en="Research Center for High Energy Physics">مرکز پژوهشی فیزیک انرژی بالا</h1>
-          <span data-fa="دانشگاه صنعتی شریف — Research Center for High Energy Physics (RCHEP)" data-en="Sharif University of Technology">دانشگاه صنعتی شریف — RCHEP</span>
-        </div>
-        <div class="institutional-logo-link" title="نشان مرکز پژوهشی فیزیک انرژی بالا">
-          <img src="assets/images/rchep-sign.jpg" alt="تابلو و نماد مرکز پژوهشی فیزیک انرژی بالا" class="inst-plaque-rchep">
-        </div>
-      </div>
-    </div>
-
-    <!-- Hero Section -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <h2 class="hero-title">
-            <span data-fa="کاوش در مرزهای بنیادین" data-en="Exploring the Fundamental Frontiers of">کاوش در مرزهای بنیادین</span><br>
-            <span class="gradient-text" data-fa="ماده، فضا و زمان" data-en="Matter, Space & Time">ماده، فضا و زمان</span>
-          </h2>
-          <p class="hero-desc" data-fa="مرکز پژوهشی فیزیک انرژی بالا (RCHEP) در دانشگاه صنعتی شریف، پیشرو در پژوهش‌های نظری و تجربی فیزیک ذرات، نظریه میدان‌های کوانتومی، گرانش، ریسمان و کیهان‌شناسی در سطح بین‌المللی است." data-en="The Research Center for High Energy Physics (RCHEP) at Sharif University of Technology leads cutting-edge theoretical and experimental research in particle physics, quantum field theory, cosmology, string theory, and CERN collaborations.">
-            مرکز پژوهشی فیزیک انرژی بالا (RCHEP) در دانشگاه صنعتی شریف، پیشرو در پژوهش‌های نظری و تجربی فیزیک ذرات، نظریه میدان‌های کوانتومی، گرانش، ریسمان و کیهان‌شناسی در سطح بین‌المللی است.
-          </p>
-          <div class="hero-buttons">
-            <a href="research.html" class="btn btn-primary">
-              <span data-fa="آشنایی با گروه‌های پژوهشی" data-en="Explore Research Areas">آشنایی با گروه‌های پژوهشی</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M5 12h14M12 5l7 7-7 7"/>
-              </svg>
-            </a>
-            <a href="events.html" class="btn btn-outline" data-fa="سمینارهای هفتگی" data-en="Weekly Seminars">سمینارهای هفتگی</a>
-            <a href="notices.html#jafari-scholarship" class="btn btn-outline"
-               style="border-color: rgba(56, 189, 248, .55); color: var(--accent);"
-               title="کمک‌هزینه ماهانه ۱۵ میلیون تومان به مدت یک سال. مهلت درخواست: ۳۰ آذر ۱۴۰۵. آغاز حمایت: ۱ دی. اعلام نتیجه: ۱۰ دی."
-               data-fa="📢 کمک‌هزینه تحصیلی شادروان عبدالرحیم جعفری"
-               data-en="📢 Abdulrahim Jafari Memorial Scholarship">📢 کمک‌هزینه تحصیلی شادروان عبدالرحیم جعفری</a>
+          <p data-fa="پژوهش‌های نظری و تجربی در فیزیک ذرات، میدان‌های کوانتومی، گرانش، نظریه ریسمان و کیهان‌شناسی." data-en="Theoretical and experimental research in particle physics, quantum fields, gravity, string theory and cosmology.">پژوهش‌های نظری و تجربی در فیزیک ذرات، میدان‌های کوانتومی، گرانش، نظریه ریسمان و کیهان‌شناسی.</p>
+          <div class="home-actions">
+            <a href="events.html#hep-upcoming" class="btn home-primary" data-fa="سمینارهای هفتگی" data-en="Weekly seminars">سمینارهای هفتگی</a>
+            <a href="research.html" class="btn home-secondary" data-fa="محورهای پژوهشی" data-en="Research areas">محورهای پژوهشی</a>
           </div>
         </div>
-
-        <div class="hero-visual">
-          <div class="hero-image-wrapper">
-            <div class="hero-image-inner">
-              <img src="rchep-people.jpg" alt="اعضای مرکز پژوهشی فیزیک انرژی بالا دانشگاه صنعتی شریف (RCHEP)">
-              <div class="hero-image-caption">
-                <span class="hero-image-caption-text" data-fa="اعضا و پژوهشگران مرکز RCHEP" data-en="RCHEP Faculty & Researchers">
-                  👥 اعضا و پژوهشگران مرکز RCHEP
-                </span>
-                <span class="hero-image-badge" data-fa="دانشگاه صنعتی شریف" data-en="Sharif Univ.">دانشگاه صنعتی شریف</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Weekly Academic Events Calendar -->
-          <div class="weekly-calendar-card">
-            <div class="cal-header">
-              <div class="cal-title-wrap">
-                <span class="cal-pulse-dot"></span>
-                <strong data-fa="تقویم رویدادهای علمی هفته" data-en="Weekly Academic Calendar">تقویم رویدادهای علمی هفته</strong>
-              </div>
-              <span class="cal-badge-info" data-fa="هفته پیش‌رو • ۷ تا ۱۳ آذر ۱۴۰۵" data-en="Upcoming Week • Nov 28 – Dec 4, 2026">هفته پیش‌رو • ۷ تا ۱۳ آذر ۱۴۰۵</span>
-            </div>
-            <div class="cal-days-row">
-              <!-- Sat 7 Azar / Nov 28: Houshvareh session -->
-              <div class="cal-day-cell active-event">
-                <div class="cal-day-name" data-fa="شنبه" data-en="Sat">شنبه</div>
-                <div class="cal-shamsi-date" data-fa="۷" data-en="7">۷</div>
-                <div class="cal-greg-date">28 Nov</div>
-                <div class="cal-event-indicator active"></div>
-                <div class="cal-tooltip">
-                  <span class="cal-tip-badge badge-purple" data-fa="ساعت ۱۲:۳۰ — نشست هوشواره" data-en="12:30 — Houshvareh Session">ساعت ۱۲:۳۰ — نشست هوشواره</span>
-                  <div class="cal-tip-title" data-fa="نشست هوشواره در فیزیک" data-en="AI in Physics Session">نشست هوشواره در فیزیک</div>
-                  <div class="cal-tip-venue" data-fa="🏛️ اتاق سمینار فیزیک انرژی بالا" data-en="🏛️ High Energy Physics Seminar Room">🏛️ اتاق سمینار فیزیک انرژی بالا</div>
-                </div>
-              </div>
-              <!-- Sun 8 Azar / Nov 29 -->
-              <div class="cal-day-cell">
-                <div class="cal-day-name" data-fa="یکشنبه" data-en="Sun">یکشنبه</div>
-                <div class="cal-shamsi-date" data-fa="۸" data-en="8">۸</div>
-                <div class="cal-greg-date">29 Nov</div>
-                <div class="cal-event-indicator"></div>
-                <div class="cal-tooltip">
-                  <div class="cal-tip-title" data-fa="یکشنبه ۸ آذر" data-en="Sunday, Nov 29">یکشنبه ۸ آذر</div>
-                  <div class="cal-tip-desc" data-fa="رویداد عمومی در تقویم اعلام نشده است" data-en="No public event is listed">رویداد عمومی در تقویم اعلام نشده است</div>
-                </div>
-              </div>
-              <!-- Mon 9 Azar / Nov 30: HEP seminar -->
-              <div class="cal-day-cell active-event">
-                <div class="cal-day-name" data-fa="دوشنبه" data-en="Mon">دوشنبه</div>
-                <div class="cal-shamsi-date" data-fa="۹" data-en="9">۹</div>
-                <div class="cal-greg-date">30 Nov</div>
-                <div class="cal-event-indicator active"></div>
-                <div class="cal-tooltip">
-                  <span class="cal-tip-badge badge-blue" data-fa="ساعت ۱۳:۳۰ — سمینار فیزیک انرژی بالا" data-en="13:30 — High Energy Physics Seminar">ساعت ۱۳:۳۰ — سمینار فیزیک انرژی بالا</span>
-                  <div class="cal-tip-title" data-fa="سمینار هفتگی فیزیک انرژی بالا" data-en="Weekly High Energy Physics Seminar">سمینار هفتگی فیزیک انرژی بالا</div>
-                  <div class="cal-tip-speaker" data-fa="👤 احمد قدسی (دانشگاه فردوسی مشهد)" data-en="👤 Ahmad Qodsi (Ferdowsi University of Mashhad)">👤 احمد قدسی (دانشگاه فردوسی مشهد)</div>
-                  <div class="cal-tip-venue" data-fa="🏛️ اتاق سمینار RCHEP" data-en="🏛️ RCHEP Seminar Room">🏛️ اتاق سمینار RCHEP</div>
-                </div>
-              </div>
-              <!-- Tue 10 Azar / Dec 1 -->
-              <div class="cal-day-cell">
-                <div class="cal-day-name" data-fa="سه‌شنبه" data-en="Tue">سه‌شنبه</div>
-                <div class="cal-shamsi-date" data-fa="۱۰" data-en="10">۱۰</div>
-                <div class="cal-greg-date">1 Dec</div>
-                <div class="cal-event-indicator"></div>
-                <div class="cal-tooltip">
-                  <div class="cal-tip-title" data-fa="سه‌شنبه ۱۰ آذر" data-en="Tuesday, Dec 1">سه‌شنبه ۱۰ آذر</div>
-                  <div class="cal-tip-desc" data-fa="رویداد عمومی در تقویم اعلام نشده است" data-en="No public event is listed">رویداد عمومی در تقویم اعلام نشده است</div>
-                </div>
-              </div>
-              <!-- Wed 11 Azar / Dec 2 -->
-              <div class="cal-day-cell">
-                <div class="cal-day-name" data-fa="چهارشنبه" data-en="Wed">چهارشنبه</div>
-                <div class="cal-shamsi-date" data-fa="۱۱" data-en="11">۱۱</div>
-                <div class="cal-greg-date">2 Dec</div>
-                <div class="cal-event-indicator"></div>
-                <div class="cal-tooltip">
-                  <div class="cal-tip-title" data-fa="چهارشنبه ۱۱ آذر" data-en="Wednesday, Dec 2">چهارشنبه ۱۱ آذر</div>
-                  <div class="cal-tip-desc" data-fa="رویداد عمومی در تقویم اعلام نشده است" data-en="No public event is listed">رویداد عمومی در تقویم اعلام نشده است</div>
-                </div>
-              </div>
-              <!-- Thu 12 Azar / Dec 3 -->
-              <div class="cal-day-cell weekend">
-                <div class="cal-day-name" data-fa="پنجشنبه" data-en="Thu">پنجشنبه</div>
-                <div class="cal-shamsi-date" data-fa="۱۲" data-en="12">۱۲</div>
-                <div class="cal-greg-date">3 Dec</div>
-                <div class="cal-event-indicator"></div>
-                <div class="cal-tooltip">
-                  <div class="cal-tip-title" data-fa="پنجشنبه ۱۲ آذر" data-en="Thursday, Dec 3">پنجشنبه ۱۲ آذر</div>
-                  <div class="cal-tip-desc" data-fa="رویداد عمومی در تقویم اعلام نشده است" data-en="No public event is listed">رویداد عمومی در تقویم اعلام نشده است</div>
-                </div>
-              </div>
-              <!-- Fri 13 Azar / Dec 4 -->
-              <div class="cal-day-cell weekend">
-                <div class="cal-day-name" data-fa="جمعه" data-en="Fri">جمعه</div>
-                <div class="cal-shamsi-date" data-fa="۱۳" data-en="13">۱۳</div>
-                <div class="cal-greg-date">4 Dec</div>
-                <div class="cal-event-indicator"></div>
-                <div class="cal-tooltip">
-                  <div class="cal-tip-title" data-fa="جمعه ۱۳ آذر" data-en="Friday, Dec 4">جمعه ۱۳ آذر</div>
-                  <div class="cal-tip-desc" data-fa="تعطیل پایان هفته" data-en="Weekend">تعطیل پایان هفته</div>
-                </div>
-              </div>
-            </div>
-            <div style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border-color); display: flex; justify-content: space-between; align-items: center; font-size: 0.76rem; gap: 10px;">
-              <span style="color: var(--text-muted);" data-fa="📢 شنبه ۷ آذر: نشست هوشواره | دوشنبه ۹ آذر: سمینار احمد قدسی" data-en="📢 Sat Nov 28: Houshvareh session | Mon Nov 30: Ahmad Qodsi seminar">📢 شنبه ۷ آذر: نشست هوشواره | دوشنبه ۹ آذر: سمینار احمد قدسی</span>
-              <a href="events.html" style="color: var(--accent); font-weight: 600; text-decoration: none; white-space: nowrap;" data-fa="برنامه کامل ↗" data-en="Full schedule ↗">برنامه کامل ↗</a>
-            </div>
-          </div>
-        </div>
+        <figure class="home-photo">
+          <img src="rchep-people.jpg" alt="عکس گروهی اعضای مرکز پژوهشی فیزیک انرژی بالا در دانشگاه صنعتی شریف" width="1280" height="853" fetchpriority="high">
+          <figcaption>
+            <a href="people.html" data-fa="اعضا و پژوهشگران مرکز" data-en="Faculty and researchers">اعضا و پژوهشگران مرکز</a>
+          </figcaption>
+        </figure>
       </div>
     </section>
+
+    <div class="container home-updates">
+      <a class="home-notice" href="notices.html#jafari-scholarship">
+        <span data-fa="کمک‌هزینه تحصیلی شادروان عبدالرحیم جعفری" data-en="Abdulrahim Jafari Memorial Scholarship">کمک‌هزینه تحصیلی شادروان عبدالرحیم جعفری</span>
+        <span class="home-notice-date" data-fa="مهلت درخواست ۳۰ آذر ۱۴۰۵" data-en="Apply by December 21, 2026">مهلت درخواست ۳۰ آذر ۱۴۰۵</span>
+      </a>
+
+      <section class="weekly-calendar-card" aria-labelledby="weekly-calendar-title">
+        <header class="cal-header">
+          <div>
+            <h2 id="weekly-calendar-title" data-fa="تقویم علمی هفته" data-en="This week’s academic calendar">تقویم علمی هفته</h2>
+            <p data-fa="۷ تا ۱۳ آذر ۱۴۰۵" data-en="November 28 to December 4, 2026">۷ تا ۱۳ آذر ۱۴۰۵</p>
+          </div>
+          <a href="events.html" class="text-link" data-fa="همه رویدادها" data-en="All events">همه رویدادها</a>
+        </header>
+        <div class="cal-days-row">
+          <!-- Sat 7 Azar / Nov 28: Houshvareh session -->
+          <div class="cal-day-cell active-event">
+            <button class="cal-day-toggle" type="button" disabled aria-controls="calendar-day-details" aria-pressed="false">
+              <span class="cal-day-name" data-fa="شنبه" data-en="Sat">شنبه</span>
+              <span class="cal-shamsi-date" data-fa="۷" data-en="7">۷</span>
+              <span class="cal-greg-date">28 Nov</span>
+              <span class="cal-event-indicator active"></span>
+            </button>
+            <div class="cal-day-info" hidden>
+              <span class="cal-tip-badge badge-purple" data-fa="ساعت ۱۲:۳۰ — نشست هوشواره" data-en="12:30 — Houshvareh Session">ساعت ۱۲:۳۰ — نشست هوشواره</span>
+              <div class="cal-tip-title" data-fa="نشست هوشواره در فیزیک" data-en="AI in Physics Session">نشست هوشواره در فیزیک</div>
+              <div class="cal-tip-venue" data-fa="🏛️ اتاق سمینار فیزیک انرژی بالا" data-en="🏛️ High Energy Physics Seminar Room">🏛️ اتاق سمینار فیزیک انرژی بالا</div>
+            </div>
+          </div>
+          <!-- Sun 8 Azar / Nov 29 -->
+          <div class="cal-day-cell">
+            <button class="cal-day-toggle" type="button" disabled aria-controls="calendar-day-details" aria-pressed="false">
+              <span class="cal-day-name" data-fa="یکشنبه" data-en="Sun">یکشنبه</span>
+              <span class="cal-shamsi-date" data-fa="۸" data-en="8">۸</span>
+              <span class="cal-greg-date">29 Nov</span>
+              <span class="cal-event-indicator"></span>
+            </button>
+            <div class="cal-day-info" hidden>
+              <div class="cal-tip-title" data-fa="یکشنبه ۸ آذر" data-en="Sunday, Nov 29">یکشنبه ۸ آذر</div>
+              <div class="cal-tip-desc" data-fa="رویداد عمومی در تقویم اعلام نشده است" data-en="No public event is listed">رویداد عمومی در تقویم اعلام نشده است</div>
+            </div>
+          </div>
+          <!-- Mon 9 Azar / Nov 30: HEP seminar -->
+          <div class="cal-day-cell active-event">
+            <button class="cal-day-toggle" type="button" disabled aria-controls="calendar-day-details" aria-pressed="false">
+              <span class="cal-day-name" data-fa="دوشنبه" data-en="Mon">دوشنبه</span>
+              <span class="cal-shamsi-date" data-fa="۹" data-en="9">۹</span>
+              <span class="cal-greg-date">30 Nov</span>
+              <span class="cal-event-indicator active"></span>
+            </button>
+            <div class="cal-day-info" hidden>
+              <span class="cal-tip-badge badge-blue" data-fa="ساعت ۱۳:۳۰ — سمینار فیزیک انرژی بالا" data-en="13:30 — High Energy Physics Seminar">ساعت ۱۳:۳۰ — سمینار فیزیک انرژی بالا</span>
+              <div class="cal-tip-title" data-fa="سمینار هفتگی فیزیک انرژی بالا" data-en="Weekly High Energy Physics Seminar">سمینار هفتگی فیزیک انرژی بالا</div>
+              <div class="cal-tip-speaker" data-fa="👤 احمد قدسی (دانشگاه فردوسی مشهد)" data-en="👤 Ahmad Qodsi (Ferdowsi University of Mashhad)">👤 احمد قدسی (دانشگاه فردوسی مشهد)</div>
+              <div class="cal-tip-venue" data-fa="🏛️ اتاق سمینار RCHEP" data-en="🏛️ RCHEP Seminar Room">🏛️ اتاق سمینار RCHEP</div>
+            </div>
+          </div>
+          <!-- Tue 10 Azar / Dec 1 -->
+          <div class="cal-day-cell">
+            <button class="cal-day-toggle" type="button" disabled aria-controls="calendar-day-details" aria-pressed="false">
+              <span class="cal-day-name" data-fa="سه‌شنبه" data-en="Tue">سه‌شنبه</span>
+              <span class="cal-shamsi-date" data-fa="۱۰" data-en="10">۱۰</span>
+              <span class="cal-greg-date">1 Dec</span>
+              <span class="cal-event-indicator"></span>
+            </button>
+            <div class="cal-day-info" hidden>
+              <div class="cal-tip-title" data-fa="سه‌شنبه ۱۰ آذر" data-en="Tuesday, Dec 1">سه‌شنبه ۱۰ آذر</div>
+              <div class="cal-tip-desc" data-fa="رویداد عمومی در تقویم اعلام نشده است" data-en="No public event is listed">رویداد عمومی در تقویم اعلام نشده است</div>
+            </div>
+          </div>
+          <!-- Wed 11 Azar / Dec 2 -->
+          <div class="cal-day-cell">
+            <button class="cal-day-toggle" type="button" disabled aria-controls="calendar-day-details" aria-pressed="false">
+              <span class="cal-day-name" data-fa="چهارشنبه" data-en="Wed">چهارشنبه</span>
+              <span class="cal-shamsi-date" data-fa="۱۱" data-en="11">۱۱</span>
+              <span class="cal-greg-date">2 Dec</span>
+              <span class="cal-event-indicator"></span>
+            </button>
+            <div class="cal-day-info" hidden>
+              <div class="cal-tip-title" data-fa="چهارشنبه ۱۱ آذر" data-en="Wednesday, Dec 2">چهارشنبه ۱۱ آذر</div>
+              <div class="cal-tip-desc" data-fa="رویداد عمومی در تقویم اعلام نشده است" data-en="No public event is listed">رویداد عمومی در تقویم اعلام نشده است</div>
+            </div>
+          </div>
+          <!-- Thu 12 Azar / Dec 3 -->
+          <div class="cal-day-cell weekend">
+            <button class="cal-day-toggle" type="button" disabled aria-controls="calendar-day-details" aria-pressed="false">
+              <span class="cal-day-name" data-fa="پنجشنبه" data-en="Thu">پنجشنبه</span>
+              <span class="cal-shamsi-date" data-fa="۱۲" data-en="12">۱۲</span>
+              <span class="cal-greg-date">3 Dec</span>
+              <span class="cal-event-indicator"></span>
+            </button>
+            <div class="cal-day-info" hidden>
+              <div class="cal-tip-title" data-fa="پنجشنبه ۱۲ آذر" data-en="Thursday, Dec 3">پنجشنبه ۱۲ آذر</div>
+              <div class="cal-tip-desc" data-fa="رویداد عمومی در تقویم اعلام نشده است" data-en="No public event is listed">رویداد عمومی در تقویم اعلام نشده است</div>
+            </div>
+          </div>
+          <!-- Fri 13 Azar / Dec 4 -->
+          <div class="cal-day-cell weekend">
+            <button class="cal-day-toggle" type="button" disabled aria-controls="calendar-day-details" aria-pressed="false">
+              <span class="cal-day-name" data-fa="جمعه" data-en="Fri">جمعه</span>
+              <span class="cal-shamsi-date" data-fa="۱۳" data-en="13">۱۳</span>
+              <span class="cal-greg-date">4 Dec</span>
+              <span class="cal-event-indicator"></span>
+            </button>
+            <div class="cal-day-info" hidden>
+              <div class="cal-tip-title" data-fa="جمعه ۱۳ آذر" data-en="Friday, Dec 4">جمعه ۱۳ آذر</div>
+              <div class="cal-tip-desc" data-fa="تعطیل پایان هفته" data-en="Weekend">تعطیل پایان هفته</div>
+            </div>
+          </div>
+        </div>
+        <div id="calendar-day-details" class="calendar-day-details" aria-live="polite" hidden></div>
+        <p class="calendar-summary" data-fa="شنبه ۷ آذر، نشست هوشواره · دوشنبه ۹ آذر، سمینار احمد قدسی" data-en="Sat Nov 28, Houshvareh session · Mon Nov 30, Ahmad Qodsi seminar">شنبه ۷ آذر، نشست هوشواره · دوشنبه ۹ آذر، سمینار احمد قدسی</p>
+      </section>
+    </div>
 
     <!-- Stats Ribbon -->
     <div class="container">
@@ -281,10 +262,10 @@
     </section>
 
     <!-- Faculty Members Preview -->
-    <section class="section" style="background: rgba(17, 24, 39, 0.25);">
+    <section class="section section-tinted">
       <div class="container">
         <div class="section-header">
-          <span class="section-tag" data-fa="اعضای هیأت علمی" data-en="Faculty">اعضای هیأت علمی</span>
+
           <h3 class="section-title" data-fa="استادان همکار مرکز" data-en="Affiliated Faculty Members">استادان همکار مرکز</h3>
           <p class="section-desc" data-fa="اعضای هیأت علمی دانشکده فیزیک دانشگاه صنعتی شریف در مرکز پژوهشی فیزیک انرژی بالا." data-en="Faculty members from the Department of Physics at Sharif University of Technology.">
             اعضای هیأت علمی دانشکده فیزیک دانشگاه صنعتی شریف در مرکز پژوهشی فیزیک انرژی بالا.
@@ -351,10 +332,10 @@
     </section>
 
     <!-- Upcoming Seminars & Events -->
-    <section class="section" style="background: rgba(17, 24, 39, 0.4);">
+    <section class="section section-tinted">
       <div class="container">
         <div class="section-header">
-          <span class="section-tag" data-fa="جلسات علمی" data-en="Scientific Talks">جلسات علمی</span>
+
           <h3 class="section-title" data-fa="رویدادها و سمینارهای هفتگی" data-en="Seminars & Upcoming Events">رویدادها و سمینارهای هفتگی</h3>
           <p class="section-desc" data-fa="سمینارهای منظم تخصصی با حضور استادان، پژوهشگران پسادکتری و مهمانان بین‌المللی." data-en="Regular research seminars with faculty, postdocs, and international guest speakers.">
             سمینارهای منظم تخصصی با حضور استادان، پژوهشگران پسادکتری و مهمانان بین‌المللی.
@@ -478,7 +459,7 @@
     <section class="section">
       <div class="container">
         <div class="section-header">
-          <span class="section-tag" data-fa="دستاوردها" data-en="Research Output">دستاوردها</span>
+
           <h3 class="section-title" data-fa="گزیده آخرین مقالات پژوهشی" data-en="Recent Selected Publications">گزیده آخرین مقالات پژوهشی</h3>
         </div>
 
@@ -523,7 +504,7 @@
     <section class="section newsletter">
       <div class="container newsletter-container">
         <div class="section-header newsletter-header">
-          <span class="section-tag" data-fa="اطلاع‌رسانی سمینارها" data-en="Seminar Notifications">اطلاع‌رسانی سمینارها</span>
+
           <h3 class="section-title" data-fa="عضویت در حلقه مخاطبان سمینارهای مرکز" data-en="Subscribe to RCHEP Seminar Announcements">عضویت در حلقه مخاطبان سمینارهای مرکز</h3>
           <p class="section-desc" data-fa="با عضویت در این فهرست، اطلاعیه سمینارهای هفتگی و رویدادهای علمی مرکز بلافاصله پس از اعلام، به رایانامه شما فرستاده می‌شود." data-en="Receive weekly seminar announcements and academic events directly in your inbox.">
             با عضویت در این فهرست، اطلاعیه سمینارهای هفتگی و رویدادهای علمی مرکز بلافاصله پس از اعلام، به رایانامه شما فرستاده می‌شود.
@@ -554,7 +535,7 @@
     </section>
 
     <!-- Sponsors Strip -->
-    <section class="section" style="background: rgba(17, 24, 39, 0.3); border-top: 1px solid var(--border-color);">
+    <section class="section section-tinted">
       <div class="container">
         <div class="section-header" style="text-align: center; margin-bottom: 30px;">
           <h3 class="section-title" data-fa="حامیان مرکز پژوهشی فیزیک انرژی بالا" data-en="Center Benefactors & Sponsors">حامیان مرکز پژوهشی فیزیک انرژی بالا</h3>
@@ -650,6 +631,8 @@
   const root = document.documentElement;
   const themeButton = document.getElementById('theme-toggle');
   const languageButton = document.getElementById('lang-toggle');
+  const menuButton = document.getElementById('mobile-toggle');
+  const navigation = document.getElementById('primary-navigation');
 
   function readPreference(key, fallback) {
     try {
@@ -674,20 +657,69 @@
   }
 
   function applyTheme(theme) {
-    const safeTheme = theme === 'light' ? 'light' : 'dark';
+    const safeTheme = theme === 'dark' ? 'dark' : 'light';
     root.setAttribute('data-theme', safeTheme);
     if (themeButton) {
       themeButton.innerHTML = themeIcon(safeTheme);
-      themeButton.setAttribute('aria-label', safeTheme === 'dark'
-        ? 'تغییر نمایش به حالت روز' : 'تغییر نمایش به حالت شب');
     }
+    updateControlLabels();
     savePreference('theme', safeTheme);
   }
 
-  applyTheme(readPreference('theme', 'dark'));
+  function updateControlLabels() {
+    const english = root.lang === 'en';
+    const dark = root.dataset.theme === 'dark';
+    if (themeButton) {
+      const label = dark
+        ? (english ? 'Switch to light mode' : 'تغییر نمایش به حالت روشن')
+        : (english ? 'Switch to dark mode' : 'تغییر نمایش به حالت تیره');
+      themeButton.setAttribute('aria-label', label);
+    }
+
+    if (menuButton && navigation) {
+      const open = menuButton.getAttribute('aria-expanded') === 'true';
+      const label = open
+        ? (english ? 'Close menu' : 'بستن منو')
+        : (english ? 'Open menu' : 'باز کردن منو');
+      menuButton.setAttribute('aria-label', label);
+      navigation.setAttribute('aria-label', english ? 'Main navigation' : 'منوی اصلی');
+    }
+  }
+
+  applyTheme(readPreference('theme', 'light'));
   if (themeButton) {
     themeButton.addEventListener('click', function () {
       applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+  }
+
+  if (menuButton && navigation) {
+    root.classList.add('nav-ready');
+
+    function setMenu(open) {
+      navigation.classList.toggle('menu-visible', open);
+      menuButton.setAttribute('aria-expanded', String(open));
+      updateControlLabels();
+    }
+
+    menuButton.addEventListener('click', function (event) {
+      const open = menuButton.getAttribute('aria-expanded') === 'false';
+      setMenu(open);
+      if (open && event.detail === 0) navigation.querySelector('a')?.focus();
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && navigation.classList.contains('menu-visible')) {
+        setMenu(false);
+        menuButton.focus();
+      }
+    });
+
+    document.addEventListener('click', function (event) {
+      if (navigation.classList.contains('menu-visible') &&
+          !menuButton.contains(event.target) && !navigation.contains(event.target)) {
+        setMenu(false);
+      }
     });
   }
 
@@ -729,6 +761,7 @@
     if (languageButton) {
       languageButton.textContent = english ? 'فارسی' : 'English';
       languageButton.title = english ? 'تغییر زبان به فارسی' : 'Switch to English';
+      languageButton.lang = english ? 'fa' : 'en';
     }
 
     document.querySelectorAll('[data-fa]').forEach(function (element) {
@@ -736,13 +769,10 @@
       if (value !== null) element.textContent = value;
     });
 
-    const search = document.getElementById('pub-search');
-    if (search) {
-      search.placeholder = english
-        ? 'Search papers by title, author, or arXiv ID...'
-        : 'جستجو بر اساس عنوان مقاله، نام پژوهشگر یا شناسه arXiv...';
-    }
-
+    document.querySelectorAll('[data-fa-placeholder]').forEach(function (element) {
+      element.placeholder = english ? element.dataset.enPlaceholder : element.dataset.faPlaceholder;
+    });
+    updateControlLabels();
     updatePageLinks(english);
     savePreference('rchep_lang', lang);
     try {
@@ -764,8 +794,8 @@
   }
 }());
   </script>
-  <script defer src="assets/js/main.js?v=5"></script>
-  <script defer src="assets/js/posters.js?v=1"></script>
+  <script defer src="assets/js/main.js?v=6"></script>
+  <script defer src="assets/js/posters.js?v=2"></script>
   <script defer src="assets/js/newsletter.js?v=1"></script>
   <script async id="lucide-script" src="assets/js/lucide.min.js?v=3"></script>
 </body>

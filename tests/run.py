@@ -11,6 +11,7 @@ CHECKS = (
     ("tests/load_order_selftest.py",),
     ("tests/poster_guard_selftest.py",),
     ("tests/poster_preview_selftest.py",),
+    ("tests/event_archive_selftest.py",),
     ("tests/send_guard_selftest.py",),
     ("tests/send_guard_e2e_test.py",),
 )

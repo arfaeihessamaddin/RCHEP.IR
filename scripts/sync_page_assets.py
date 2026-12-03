@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTROLS_BLOCK = re.compile(r'<script id="rchep-critical-controls">\n.*?</script>', re.S)
-NAVIGATION_BLOCK = re.compile(r'<ul class="nav-links">\n.*?</ul>', re.S)
+HEADER_BLOCK = re.compile(r'<header class="navbar">\n.*?</header>', re.S)
 
 
 def replace_block(html, pattern, replacement, page, label):
@@ -25,6 +25,7 @@ def main():
     controls = (ROOT / "assets/js/critical-controls-inline.js").read_text(encoding="utf-8").rstrip()
     controls_block = f'<script id="rchep-critical-controls">\n{controls}\n  </script>'
     navigation = (ROOT / "templates/navigation.html").read_text(encoding="utf-8").strip()
+    header = (ROOT / "templates/header.html").read_text(encoding="utf-8").strip()
     updates = {}
 
     for page in sorted(ROOT.glob("*.html")):
@@ -37,7 +38,8 @@ def main():
         )
         try:
             updated = replace_block(html, CONTROLS_BLOCK, controls_block, page.name, "critical controls")
-            updated = replace_block(updated, NAVIGATION_BLOCK, current_navigation, page.name, "navigation")
+            current_header = header.replace("<!-- SITE_NAVIGATION -->", current_navigation)
+            updated = replace_block(updated, HEADER_BLOCK, current_header, page.name, "site header")
         except ValueError as error:
             parser.exit(1, f"{error}\n")
         if updated != html:

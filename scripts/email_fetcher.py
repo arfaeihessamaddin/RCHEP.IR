@@ -15,6 +15,7 @@ import tempfile
 from email.header import decode_header
 from datetime import datetime, timezone
 
+from event_cards import div_end
 from poster_assets import preview_path
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -576,24 +577,23 @@ def update_seminar_in_site(details, posters):
         print(f"Review required: event marker not found for {marker}")
         return False
 
-    next_marker = re.search(r"\n\s*<!--\s*\d{1,2}\s+[A-Za-zآ-ی]+\s+14\d{2}\s*-->", page[start + len(marker):])
-    if not next_marker:
-        print("Review required: following event marker was not found; page left unchanged.")
-        return False
-    end = start + len(marker) + next_marker.start()
-    if end < start:
+    after_marker = start + len(marker)
+    opening = re.match(r'\s*(?=<div class="event-item"[\s>])', page[after_marker:])
+    card_start = after_marker + opening.end() if opening else None
+    end = div_end(page, card_start) if card_start is not None else None
+    if end is None:
         print("Review required: could not isolate the dated event card.")
         return False
 
     block = page[start:end]
     escaped_title = html.escape(details["title"], quote=True)
-    title_pattern = re.compile(r'(<h5\b[^>]*>).*?</h5>', re.S)
+    title_pattern = re.compile(r'(<h([45])\b[^>]*>).*?</h\2>', re.S)
     if title_pattern.search(block):
         def _rewrite_title(match):
             opening = re.sub(r"\s+data-(?:fa|en)=\"[^\"]*\"", "", match.group(1))
             opening = re.sub(r">\s*$", "", opening)
             return (f'{opening} data-fa="{escaped_title}" data-en="{escaped_title}">'
-                    f'{escaped_title}</h5>')
+                    f'{escaped_title}</h{match[2]}>')
 
         block = title_pattern.sub(_rewrite_title, block, count=1)
 

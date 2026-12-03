@@ -122,6 +122,8 @@ def main() -> int:
         cdp.call('Page.enable')
         cdp.call('Network.enable')
         cdp.call('Network.setBlockedURLs', urls=['*assets/js/*'])
+        cdp.call('Emulation.setDeviceMetricsOverride', width=390, height=844,
+                 deviceScaleFactor=1, mobile=True)
 
         url = args.base.rstrip('/') + '/index.html?inspector=controls'
         cdp.call('Page.navigate', url=url)
@@ -167,8 +169,23 @@ def main() -> int:
           return {theme: document.documentElement.dataset.theme,
                   stored: localStorage.getItem('theme')};
         })()''')
-        if theme.get('theme') != 'light' or theme.get('stored') != 'light':
-            failures.append('زنش دکمهٔ نمایش، حالت روشن را فعال/ذخیره نکرد')
+        expected_theme = 'dark' if before.get('theme') == 'light' else 'light'
+        if theme.get('theme') != expected_theme or theme.get('stored') != expected_theme:
+            failures.append('زنش دکمهٔ نمایش، پوسته را تغییر نداد یا ذخیره نکرد')
+
+        menu = cdp.evaluate('''(() => {
+          const button = document.querySelector('#mobile-toggle');
+          const nav = document.querySelector('#primary-navigation');
+          if (!button || !nav) return false;
+          button.click();
+          const open = button.getAttribute('aria-expanded') === 'true' &&
+            getComputedStyle(nav).display !== 'none';
+          document.dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape'}));
+          return open && button.getAttribute('aria-expanded') === 'false' &&
+            getComputedStyle(nav).display === 'none' && document.activeElement === button;
+        })()''')
+        if not menu:
+            failures.append('منوی موبایل با زنش باز نشد یا با Escape بسته نشد')
 
         cdp.call('Page.reload', ignoreCache=True)
         cdp.wait_complete(args.timeout)
@@ -180,14 +197,14 @@ def main() -> int:
           themeStored: localStorage.getItem('theme'),
           langStored: localStorage.getItem('rchep_lang')
         })''')
-        if reloaded.get('theme') != 'light' or reloaded.get('lang') != 'en' or reloaded.get('dir') != 'ltr':
+        if reloaded.get('theme') != expected_theme or reloaded.get('lang') != 'en' or reloaded.get('dir') != 'ltr':
             failures.append('زبان/نمایش پس از بازخوانی صفحه ماندگار نماند')
 
         if failures:
             for failure in failures:
                 print(f'!! آزمون رفتاری: {failure}')
             return 1
-        print('رفتار زبان و شب/روز سالم است؛ حتی با قطع همهٔ JavaScriptهای بیرونی، و پس از بازخوانی')
+        print('زبان، پوسته و منوی موبایل با قطع JavaScript بیرونی کار می‌کنند؛ تنظیمات پس از بازخوانی ماندگارند')
         return 0
     except Exception as error:  # noqa: BLE001
         print(f'!! آزمون رفتاری اجرا نشد: {type(error).__name__}: {error}')

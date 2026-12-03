@@ -124,12 +124,13 @@ html.js-posters .poster-btn:hover::after {
   padding: 20px;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.25s ease, visibility 0.25s ease;
+  transition: opacity 250ms ease, visibility 0s linear 250ms;
 }
 
 .poster-modal.active {
   opacity: 1;
   visibility: visible;
+  transition-delay: 0s;
 }
 
 .poster-modal-content {

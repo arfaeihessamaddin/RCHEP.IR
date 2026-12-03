@@ -18,10 +18,14 @@
 
     const modalEl = document.createElement('div');
     modalEl.className = 'poster-modal';
+    modalEl.setAttribute('role', 'dialog');
+    modalEl.setAttribute('aria-modal', 'true');
+    modalEl.setAttribute('aria-labelledby', 'poster-modal-title');
+    modalEl.inert = true;
     modalEl.innerHTML = `
       <div class="poster-modal-content">
         <div class="poster-modal-header">
-          <span class="poster-modal-title"></span>
+          <span id="poster-modal-title" class="poster-modal-title"></span>
           <div class="poster-modal-actions">
             <a href="#" download class="poster-modal-btn download-link" data-fa="دریافت فایل پوستر ⬇" data-en="Download Poster ⬇">دریافت فایل پوستر ⬇</a>
             <button type="button" class="poster-modal-close" aria-label="بستن">✕</button>
@@ -54,8 +58,12 @@
     document.addEventListener('rchep:languagechange', updateLabels);
 
     function closeModal() {
+      modalEl.inert = true;
       modalEl.classList.remove('active');
       document.body.style.overflow = '';
+      activeButton?.focus();
+      activeButton = null;
+      previewEl.classList.remove('visible');
     }
 
     modalClose.addEventListener('click', closeModal);
@@ -63,8 +71,16 @@
       if (e.target === modalEl) closeModal();
     });
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modalEl.classList.contains('active')) {
+      if (!modalEl.classList.contains('active')) return;
+      if (e.key === 'Escape') {
         closeModal();
+      } else if (e.key === 'Tab') {
+        const first = e.shiftKey ? modalClose : modalDownload;
+        const last = e.shiftKey ? modalDownload : modalClose;
+        if (document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     });
 
@@ -84,6 +100,7 @@
     const previewFor = button => button.dataset.preview || previewPath(button.dataset.poster);
 
     buttons.forEach(btn => {
+      btn.setAttribute('aria-haspopup', 'dialog');
       const posterSrc = btn.dataset.poster;
       const previewSrc = previewFor(btn);
 
@@ -148,8 +165,10 @@
         };
         modalImg.src = previewSrc;
         modalDownload.setAttribute('href', posterSrc);
+        modalEl.inert = false;
         modalEl.classList.add('active');
         document.body.style.overflow = 'hidden';
+        modalClose.focus();
       });
     });
 
@@ -173,7 +192,7 @@
         if (!target) return;
 
         e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        target.scrollIntoView({ block: 'start' });
         history.pushState(null, '', targetId);
 
         const group = link.closest('.nav-program-tabs');

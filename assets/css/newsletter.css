@@ -1,5 +1,5 @@
 .newsletter {
-  background: linear-gradient(180deg, rgba(2, 132, 199, 0.05) 0%, rgba(15, 23, 42, 0.2) 100%);
+  background: var(--bg-tinted);
   border-block: 1px solid var(--border-color);
 }
 
@@ -20,8 +20,7 @@
   background: var(--bg-surface);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
-  padding: 28px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  padding: clamp(1rem, 4vw, 1.75rem);
 }
 
 .newsletter-form {
@@ -37,7 +36,8 @@
 }
 
 .newsletter-form input {
-  padding: 12px 16px;
+  min-height: 44px;
+  padding: 10px 12px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-color);
   background: var(--bg-card);
@@ -48,12 +48,12 @@
 
 .newsletter-form input[type="text"] {
   flex: 1;
-  min-width: 200px;
+  min-width: min(100%, 200px);
 }
 
 .newsletter-form input[type="email"] {
   flex: 1.5;
-  min-width: 240px;
+  min-width: min(100%, 240px);
 }
 
 .newsletter-subscribe {
@@ -71,7 +71,7 @@
   font-weight: bold;
   justify-content: center;
   border-color: rgba(239, 68, 68, 0.4);
-  color: #ef4444;
+  color: #a32735;
 }
 
 .newsletter-message {
@@ -98,7 +98,7 @@
 }
 
 .newsletter-message[data-action="unsubscribe"] .newsletter-mailto {
-  background-color: #ef4444;
+  background-color: #a32735;
   color: white;
 }
 
@@ -119,4 +119,9 @@
   margin: 15px 0 0;
   font-size: 0.8rem;
   color: var(--text-muted);
+}
+
+[data-theme="dark"] .newsletter-unsubscribe,
+[data-theme="dark"] .newsletter-unsubscribe:hover {
+  color: #ffafb7;
 }
