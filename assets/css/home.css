@@ -216,3 +216,140 @@
   .stat-item { padding: 8px; }
   .stat-item:nth-child(odd) { border-inline-start: 0; }
 }
+
+
+/* Restored homepage composition: original photo/calendar column and compact weekly calendar. */
+.home-hero { padding-block: clamp(2rem, 4vw, 3.5rem); }
+.home-hero-layout { align-items: center; }
+.home-intro { min-width: 0; }
+.home-visual-column {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  width: 100%;
+  max-width: 540px;
+  margin-inline: auto;
+}
+.home-photo img {
+  aspect-ratio: 16 / 10.5;
+  object-position: center 70%;
+}
+.home-photo figcaption {
+  color: #c9dce6;
+  font-size: .82rem;
+}
+.home-photo a { text-decoration: underline; text-underline-offset: .24em; }
+.weekly-calendar-card {
+  width: 100%;
+  max-width: 540px;
+  padding: 12px 14px;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 8px 22px rgb(0 0 0 / 18%);
+}
+.weekly-calendar-card .cal-header {
+  align-items: center;
+  gap: 6px 10px;
+  margin-block-end: 10px;
+}
+.weekly-calendar-card .cal-header h2 { font-size: .98rem; }
+.weekly-calendar-card .cal-header p { font-size: .76rem; }
+.weekly-calendar-card .cal-header .text-link { font-size: .78rem; white-space: nowrap; }
+.cal-badge-info {
+  color: var(--accent);
+  background: var(--primary-light);
+  border: 1px solid var(--border-highlight);
+  border-radius: var(--radius-full);
+  padding: 2px 7px;
+  font-size: .68rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.weekly-calendar-card .cal-days-row { gap: 4px; }
+.cal-day-cell {
+  position: relative;
+  min-width: 0;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--bg-main);
+  text-align: center;
+}
+.cal-day-toggle {
+  display: grid;
+  grid-template-rows: auto auto auto 4px;
+  justify-items: center;
+  align-content: center;
+  gap: 3px;
+  width: 100%;
+  min-height: 62px;
+  padding: 5px 1px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: var(--text-main);
+  font: inherit;
+  cursor: pointer;
+}
+.cal-day-name { font-size: clamp(.57rem, 1.1vw, .72rem); }
+.cal-shamsi-date { font-size: .9rem; font-weight: 800; }
+.cal-greg-date { font-size: clamp(.52rem, .95vw, .66rem); color: var(--text-dim); direction: ltr; white-space: nowrap; }
+.cal-event-indicator { width: 5px; height: 5px; border-radius: 50%; background: transparent; }
+.cal-day-cell.active-event { border-color: var(--border-highlight); background: var(--primary-light); }
+.cal-day-cell.active-event .cal-event-indicator.active { background: var(--accent); }
+.cal-day-cell.today { border-color: #10b981; box-shadow: inset 0 0 0 1px #10b981; }
+.cal-day-cell.today .cal-shamsi-date { color: #059669; }
+.cal-day-cell.weekend { opacity: .72; }
+.cal-day-info {
+  position: absolute;
+  z-index: 20;
+  inset-block-end: calc(100% + 8px);
+  inset-inline-start: 50%;
+  width: min(250px, calc(100vw - 36px));
+  padding: 10px 12px;
+  color: var(--text-main);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-highlight);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  text-align: start;
+  font-size: .78rem;
+  line-height: 1.6;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 5px);
+  transition: opacity .16s ease, transform .16s ease, visibility .16s ease;
+}
+.cal-day-cell:hover .cal-day-info,
+.cal-day-cell:focus-within .cal-day-info {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+.cal-tip-badge { display: inline-block; margin: 0 0 4px 4px; }
+.cal-tip-title { color: var(--text-main); font-weight: 700; margin-block: 3px; }
+.calendar-day-details,
+.calendar-summary {
+  min-height: 0;
+  margin-block-start: 9px;
+  padding-block-start: 8px;
+  border-block-start: 1px dashed var(--border-color);
+  color: var(--text-muted);
+  font-size: .76rem;
+  line-height: 1.6;
+}
+.home-notice-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding-block-start: 20px;
+}
+.home-notice { grid-column: 1; }
+@media (max-width: 740px) {
+  .home-visual-column { max-width: none; }
+  .weekly-calendar-card .cal-header { align-items: flex-start; }
+}
+@media (max-width: 600px) {
+  .home-notice-row { grid-template-columns: minmax(0, 1fr); padding-block-start: 14px; }
+  .home-notice { grid-column: 1; }
+  .weekly-calendar-card { padding: 10px 8px; }
+  .weekly-calendar-card .cal-header { gap: 5px; }
+  .cal-day-toggle { min-height: 58px; }
+}
