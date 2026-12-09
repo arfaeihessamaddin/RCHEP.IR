@@ -105,7 +105,7 @@ def homepage_recent_seminars(root, today=None):
         if marker not in card:
             raise ValueError(f"Seminar card {identifier} has no event-info container")
         homepage_cards.append(card.replace(marker, f"{marker}\n          {held_badge}", 1))
-    return "\\n\\n".join(homepage_cards)
+    return "\n\n".join(homepage_cards)
 
 
 def archive_card(card):
