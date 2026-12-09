@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from archive_manager import archive_hep_seminar  # noqa: E402
 from event_cards import div_end  # noqa: E402
-from seminar_sources import card_path, read_schedule, save_schedule, schedule_path, seminar_sections  # noqa: E402
+from seminar_sources import card_path, homepage_recent_seminars, read_schedule, save_schedule, schedule_path, seminar_sections  # noqa: E402
 from seminar_updates import update_seminar_in_site  # noqa: E402
 
 FIRST = '''<!-- 16 Azar 1405 -->
@@ -65,24 +65,28 @@ def main():
         assert second.read_text(encoding="utf-8") == SECOND
         assert "Updated seminar title" in seminar_sections(root)["seminars-archive"]
 
-        # Homepage cards are the three newest completed seminars, sorted by Jalali date.
+        # The homepage considers actual dates, including past talks not yet moved to archive.
         archive_ids = ["1405-09-02", "1405-08-25", "1405-09-09", "1405-08-18"]
-        titles = {
-            "1405-09-09": "Newest seminar",
-            "1405-09-02": "Middle seminar",
-            "1405-08-25": "Older seminar",
-            "1405-08-18": "Oldest seminar",
+        cards = {
+            "1405-09-16": ("16", "آذر ۱۴۰۵", "Recent but unarchived"),
+            "1405-09-09": ("09", "آذر ۱۴۰۵", "Newest archived"),
+            "1405-09-02": ("02", "آذر ۱۴۰۵", "Second newest"),
+            "1405-08-25": ("25", "آبان ۱۴۰۵", "Older"),
+            "1405-08-18": ("18", "آبان ۱۴۰۵", "Oldest"),
+            "1405-09-23": ("23", "آذر ۱۴۰۵", "Future seminar"),
         }
-        for identifier in archive_ids:
-            card = FIRST.replace("First seminar", titles[identifier])
+        for identifier, (day, month, title) in cards.items():
+            card = FIRST.replace('<div class="day">16</div>', f'<div class="day">{day}</div>')
+            card = card.replace("آذر ۱۴۰۵", month).replace("First seminar", title)
             card_path(root, identifier).write_text(card, encoding="utf-8")
         schedule = read_schedule(root)
         schedule["archive"] = archive_ids
+        schedule["upcoming"] = ["1405-09-16", "1405-09-23"]
         save_schedule(root, schedule)
-        homepage = seminar_sections(root)["homepage-recent-seminars"]
-        assert homepage.index("Newest seminar") < homepage.index("Middle seminar") < homepage.index("Older seminar")
-        assert "Oldest seminar" not in homepage
-        assert "Second seminar" not in homepage  # Upcoming talks do not displace completed talks.
+        homepage = homepage_recent_seminars(root, today=date(2026, 12, 9))
+        assert homepage.index("Recent but unarchived") < homepage.index("Newest archived") < homepage.index("Second newest")
+        assert "Older" not in homepage and "Oldest" not in homepage
+        assert "Future seminar" not in homepage
         assert homepage.count('class="event-item"') == 3
         assert r"\n" not in homepage
 
