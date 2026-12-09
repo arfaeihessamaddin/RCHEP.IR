@@ -82,9 +82,9 @@ def seminar_sections(root):
         marker = '<div class="event-info">'
         if marker not in card:
             raise ValueError(f"Seminar card {identifier} has no event-info container")
-        card = card.replace(marker, f"{marker}\\n          {held_badge}", 1)
+        card = card.replace(marker, f"{marker}\n          {held_badge}", 1)
         homepage_cards.append(card)
-    sections["homepage-recent-seminars"] = "\\n\\n".join(homepage_cards)
+    sections["homepage-recent-seminars"] = "\n\n".join(homepage_cards)
     return sections
 
 
