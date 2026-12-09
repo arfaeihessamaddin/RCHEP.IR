@@ -7,7 +7,7 @@
   <title data-fa="مرکز پژوهشی فیزیک انرژی بالا | دانشگاه صنعتی شریف" data-en="Research Center for High Energy Physics | Sharif University of Technology">مرکز پژوهشی فیزیک انرژی بالا | دانشگاه صنعتی شریف</title>
   <meta name="description" content="Research Center for High Energy Physics (RCHEP) - Sharif University of Technology">
   <link rel="stylesheet" href="assets/css/style.css?v=106690884194054">
-  <link rel="stylesheet" href="assets/css/home.css?v=41026935551634">
+  <link rel="stylesheet" href="assets/css/home.css?v=home-layout-1405-09-18">
   <link rel="stylesheet" href="assets/css/posters.css?v=21897692071810">
   <link rel="stylesheet" href="assets/css/newsletter.css?v=246058746116173">
   <link rel="preload" as="image" href="/assets/images/events/25-aban-fa-preview.jpg">
@@ -63,7 +63,7 @@
     <section class="home-hero">
       <div class="container home-hero-layout">
         <div class="home-intro">
-          <a class="home-affiliation" href="https://sharif.edu" data-fa="دانشگاه صنعتی شریف" data-en="Sharif University of Technology">دانشگاه صنعتی شریف</a>
+          <a class="home-affiliation" href="https://sharif.edu" target="_blank" rel="noopener" data-fa="دانشگاه صنعتی شریف" data-en="Sharif University of Technology">دانشگاه صنعتی شریف</a>
           <h1 data-fa="مرکز پژوهشی فیزیک انرژی بالا" data-en="Research Center for High Energy Physics">مرکز پژوهشی فیزیک انرژی بالا</h1>
           <p data-fa="پژوهش‌های نظری و تجربی در فیزیک ذرات، میدان‌های کوانتومی، گرانش، نظریه ریسمان و کیهان‌شناسی." data-en="Theoretical and experimental research in particle physics, quantum fields, gravity, string theory and cosmology.">پژوهش‌های نظری و تجربی در فیزیک ذرات، میدان‌های کوانتومی، گرانش، نظریه ریسمان و کیهان‌شناسی.</p>
           <div class="home-actions">
@@ -71,128 +71,84 @@
             <a href="research.html" class="btn home-secondary" data-fa="محورهای پژوهشی" data-en="Research areas">محورهای پژوهشی</a>
           </div>
         </div>
-        <figure class="home-photo">
-          <img src="rchep-people.jpg" alt="عکس گروهی اعضای مرکز پژوهشی فیزیک انرژی بالا در دانشگاه صنعتی شریف" width="1280" height="853" fetchpriority="high">
-          <figcaption>
-            <a href="people.html" data-fa="اعضا و پژوهشگران مرکز" data-en="Faculty and researchers">اعضا و پژوهشگران مرکز</a>
-          </figcaption>
-        </figure>
+        <div class="home-visual-column">
+          <figure class="home-photo">
+            <img src="rchep-people.jpg" alt="عکس گروهی اعضای مرکز پژوهشی فیزیک انرژی بالا در دانشگاه صنعتی شریف" width="1280" height="853" fetchpriority="high">
+            <figcaption><a href="people.html" data-fa="اعضا و پژوهشگران مرکز" data-en="Faculty and researchers">اعضا و پژوهشگران مرکز</a></figcaption>
+          </figure>
+    <section class="weekly-calendar-card" aria-labelledby="weekly-calendar-title">
+      <header class="cal-header">
+        <div>
+          <h2 id="weekly-calendar-title" data-fa="تقویم رویدادهای علمی هفته" data-en="Weekly Academic Calendar">تقویم رویدادهای علمی هفته</h2>
+          <p data-fa="۱۴ تا ۲۰ آذر ۱۴۰۵" data-en="December 5–11, 2026">۱۴ تا ۲۰ آذر ۱۴۰۵</p>
+        </div>
+        <span class="cal-badge-info" data-fa="همه زمان‌ها به وقت تهران" data-en="All times Tehran time (UTC+3:30)">همه زمان‌ها به وقت تهران</span>
+        <a href="events.html" class="text-link" data-fa="برنامه کامل" data-en="Full schedule">برنامه کامل</a>
+      </header>
+      <div class="cal-days-row">
+        <div class="cal-day-cell">
+          <button class="cal-day-toggle" type="button" aria-controls="calendar-day-details" aria-pressed="false">
+            <span class="cal-day-name" data-fa="شنبه" data-en="Sat">شنبه</span><span class="cal-shamsi-date" data-fa="۱۴" data-en="14">۱۴</span><span class="cal-greg-date">5 Dec</span><span class="cal-event-indicator"></span>
+          </button>
+          <div class="cal-day-info"><div class="cal-tip-title" data-fa="شنبه ۱۴ آذر" data-en="Saturday, December 5">شنبه ۱۴ آذر</div><div data-fa="رویدادی در تقویم عمومی ثبت نشده است." data-en="No public event is listed.">رویدادی در تقویم عمومی ثبت نشده است.</div></div>
+        </div>
+        <div class="cal-day-cell">
+          <button class="cal-day-toggle" type="button" aria-controls="calendar-day-details" aria-pressed="false">
+            <span class="cal-day-name" data-fa="یکشنبه" data-en="Sun">یکشنبه</span><span class="cal-shamsi-date" data-fa="۱۵" data-en="15">۱۵</span><span class="cal-greg-date">6 Dec</span><span class="cal-event-indicator"></span>
+          </button>
+          <div class="cal-day-info"><div class="cal-tip-title" data-fa="یکشنبه ۱۵ آذر" data-en="Sunday, December 6">یکشنبه ۱۵ آذر</div><div data-fa="رویدادی در تقویم عمومی ثبت نشده است." data-en="No public event is listed.">رویدادی در تقویم عمومی ثبت نشده است.</div></div>
+        </div>
+        <div class="cal-day-cell past-event">
+          <button class="cal-day-toggle" type="button" aria-controls="calendar-day-details" aria-pressed="false">
+            <span class="cal-day-name" data-fa="دوشنبه" data-en="Mon">دوشنبه</span><span class="cal-shamsi-date" data-fa="۱۶" data-en="16">۱۶</span><span class="cal-greg-date">7 Dec</span><span class="cal-event-indicator active"></span>
+          </button>
+          <div class="cal-day-info">
+            <span class="cal-tip-badge badge-green" data-fa="برگزار شد" data-en="Held">برگزار شد</span>
+            <span class="cal-tip-badge badge-blue" data-fa="ساعت ۱۳:۳۰ به وقت تهران" data-en="13:30 Tehran time">ساعت ۱۳:۳۰ به وقت تهران</span>
+            <div class="cal-tip-title" data-fa="Some lessons from a recent paper" data-en="Some lessons from a recent paper">Some lessons from a recent paper</div>
+            <div data-fa="👤 پوریا دادرس | پژوهشگر مرکز RCHEP" data-en="👤 Pouria Dadras | RCHEP Researcher">👤 پوریا دادرس | پژوهشگر مرکز RCHEP</div>
+            <div data-fa="🏛️ اتاق سمینار RCHEP" data-en="🏛️ RCHEP Seminar Room">🏛️ اتاق سمینار RCHEP</div>
+          </div>
+        </div>
+        <div class="cal-day-cell">
+          <button class="cal-day-toggle" type="button" aria-controls="calendar-day-details" aria-pressed="false">
+            <span class="cal-day-name" data-fa="سه‌شنبه" data-en="Tue">سه‌شنبه</span><span class="cal-shamsi-date" data-fa="۱۷" data-en="17">۱۷</span><span class="cal-greg-date">8 Dec</span><span class="cal-event-indicator"></span>
+          </button>
+          <div class="cal-day-info"><div class="cal-tip-title" data-fa="سه‌شنبه ۱۷ آذر" data-en="Tuesday, December 8">سه‌شنبه ۱۷ آذر</div><div data-fa="رویدادی در تقویم عمومی ثبت نشده است." data-en="No public event is listed.">رویدادی در تقویم عمومی ثبت نشده است.</div></div>
+        </div>
+        <div class="cal-day-cell today">
+          <button class="cal-day-toggle" type="button" aria-controls="calendar-day-details" aria-pressed="false">
+            <span class="cal-day-name" data-fa="چهارشنبه" data-en="Wed">چهارشنبه</span><span class="cal-shamsi-date" data-fa="۱۸" data-en="18">۱۸</span><span class="cal-greg-date">9 Dec</span><span class="cal-event-indicator"></span>
+          </button>
+          <div class="cal-day-info"><div class="cal-tip-title" data-fa="امروز، چهارشنبه ۱۸ آذر" data-en="Today, Wednesday, December 9">امروز، چهارشنبه ۱۸ آذر</div><div data-fa="رویدادی در تقویم عمومی ثبت نشده است." data-en="No public event is listed.">رویدادی در تقویم عمومی ثبت نشده است.</div></div>
+        </div>
+        <div class="cal-day-cell weekend">
+          <button class="cal-day-toggle" type="button" aria-controls="calendar-day-details" aria-pressed="false">
+            <span class="cal-day-name" data-fa="پنجشنبه" data-en="Thu">پنجشنبه</span><span class="cal-shamsi-date" data-fa="۱۹" data-en="19">۱۹</span><span class="cal-greg-date">10 Dec</span><span class="cal-event-indicator"></span>
+          </button>
+          <div class="cal-day-info"><div class="cal-tip-title" data-fa="پنجشنبه ۱۹ آذر" data-en="Thursday, December 10">پنجشنبه ۱۹ آذر</div><div data-fa="رویدادی در تقویم عمومی ثبت نشده است." data-en="No public event is listed.">رویدادی در تقویم عمومی ثبت نشده است.</div></div>
+        </div>
+        <div class="cal-day-cell weekend">
+          <button class="cal-day-toggle" type="button" aria-controls="calendar-day-details" aria-pressed="false">
+            <span class="cal-day-name" data-fa="جمعه" data-en="Fri">جمعه</span><span class="cal-shamsi-date" data-fa="۲۰" data-en="20">۲۰</span><span class="cal-greg-date">11 Dec</span><span class="cal-event-indicator"></span>
+          </button>
+          <div class="cal-day-info"><div class="cal-tip-title" data-fa="جمعه ۲۰ آذر" data-en="Friday, December 11">جمعه ۲۰ آذر</div><div data-fa="تعطیل پایان هفته" data-en="Weekend">تعطیل پایان هفته</div></div>
+        </div>
+      </div>
+      <div id="calendar-day-details" class="calendar-day-details" aria-live="polite" hidden></div>
+      <p class="calendar-summary" data-fa="دوشنبه ۱۶ آذر: سمینار پوریا دادرس، ساعت ۱۳:۳۰ به وقت تهران (برگزار شد)." data-en="Mon, December 7: Pouria Dadras seminar at 13:30 Tehran time (held).">دوشنبه ۱۶ آذر: سمینار پوریا دادرس، ساعت ۱۳:۳۰ به وقت تهران (برگزار شد).</p>
+    </section>
+        </div>
       </div>
     </section>
-    <div class="container home-updates">
+
+    <div class="container home-notice-row">
       <a class="home-notice" href="notices.html#jafari-scholarship">
         <span data-fa="کمک‌هزینه تحصیلی شادروان عبدالرحیم جعفری" data-en="Abdulrahim Jafari Memorial Scholarship">کمک‌هزینه تحصیلی شادروان عبدالرحیم جعفری</span>
         <span class="home-notice-date" data-fa="مهلت درخواست ۳۰ آذر ۱۴۰۵" data-en="Apply by December 21, 2026">مهلت درخواست ۳۰ آذر ۱۴۰۵</span>
       </a>
-
-      <section class="weekly-calendar-card" aria-labelledby="weekly-calendar-title">
-        <header class="cal-header">
-          <div>
-            <h2 id="weekly-calendar-title" data-fa="تقویم علمی هفته" data-en="This week’s academic calendar">تقویم علمی هفته</h2>
-            <p data-fa="۷ تا ۱۳ آذر ۱۴۰۵" data-en="November 28 to December 4, 2026">۷ تا ۱۳ آذر ۱۴۰۵</p>
-          </div>
-          <a href="events.html" class="text-link" data-fa="همه رویدادها" data-en="All events">همه رویدادها</a>
-        </header>
-        <div class="cal-days-row">
-          <!-- Sat 7 Azar / Nov 28: Houshvareh session -->
-          <div class="cal-day-cell active-event">
-            <button class="cal-day-toggle" type="button" disabled aria-controls="calendar-day-details" aria-pressed="false">
-              <span class="cal-day-name" data-fa="شنبه" data-en="Sat">شنبه</span>
-              <span class="cal-shamsi-date" data-fa="۷" data-en="7">۷</span>
-              <span class="cal-greg-date">28 Nov</span>
-              <span class="cal-event-indicator active"></span>
-            </button>
-            <div class="cal-day-info" hidden>
-              <span class="cal-tip-badge badge-purple" data-fa="ساعت ۱۲:۳۰ — نشست هوشواره" data-en="12:30 — Houshvareh Session">ساعت ۱۲:۳۰ — نشست هوشواره</span>
-              <div class="cal-tip-title" data-fa="نشست هوشواره در فیزیک" data-en="AI in Physics Session">نشست هوشواره در فیزیک</div>
-              <div class="cal-tip-venue" data-fa="🏛️ اتاق سمینار فیزیک انرژی بالا" data-en="🏛️ High Energy Physics Seminar Room">🏛️ اتاق سمینار فیزیک انرژی بالا</div>
-            </div>
-          </div>
-          <!-- Sun 8 Azar / Nov 29 -->
-          <div class="cal-day-cell">
-            <button class="cal-day-toggle" type="button" disabled aria-controls="calendar-day-details" aria-pressed="false">
-              <span class="cal-day-name" data-fa="یکشنبه" data-en="Sun">یکشنبه</span>
-              <span class="cal-shamsi-date" data-fa="۸" data-en="8">۸</span>
-              <span class="cal-greg-date">29 Nov</span>
-              <span class="cal-event-indicator"></span>
-            </button>
-            <div class="cal-day-info" hidden>
-              <div class="cal-tip-title" data-fa="یکشنبه ۸ آذر" data-en="Sunday, Nov 29">یکشنبه ۸ آذر</div>
-              <div class="cal-tip-desc" data-fa="رویداد عمومی در تقویم اعلام نشده است" data-en="No public event is listed">رویداد عمومی در تقویم اعلام نشده است</div>
-            </div>
-          </div>
-          <!-- Mon 9 Azar / Nov 30: HEP seminar -->
-          <div class="cal-day-cell active-event">
-            <button class="cal-day-toggle" type="button" disabled aria-controls="calendar-day-details" aria-pressed="false">
-              <span class="cal-day-name" data-fa="دوشنبه" data-en="Mon">دوشنبه</span>
-              <span class="cal-shamsi-date" data-fa="۹" data-en="9">۹</span>
-              <span class="cal-greg-date">30 Nov</span>
-              <span class="cal-event-indicator active"></span>
-            </button>
-            <div class="cal-day-info" hidden>
-              <span class="cal-tip-badge badge-blue" data-fa="ساعت ۱۳:۳۰ — سمینار فیزیک انرژی بالا" data-en="13:30 — High Energy Physics Seminar">ساعت ۱۳:۳۰ — سمینار فیزیک انرژی بالا</span>
-              <div class="cal-tip-title" data-fa="سمینار هفتگی فیزیک انرژی بالا" data-en="Weekly High Energy Physics Seminar">سمینار هفتگی فیزیک انرژی بالا</div>
-              <div class="cal-tip-speaker" data-fa="👤 احمد قدسی (دانشگاه فردوسی مشهد)" data-en="👤 Ahmad Qodsi (Ferdowsi University of Mashhad)">👤 احمد قدسی (دانشگاه فردوسی مشهد)</div>
-              <div class="cal-tip-venue" data-fa="🏛️ اتاق سمینار RCHEP" data-en="🏛️ RCHEP Seminar Room">🏛️ اتاق سمینار RCHEP</div>
-            </div>
-          </div>
-          <!-- Tue 10 Azar / Dec 1 -->
-          <div class="cal-day-cell">
-            <button class="cal-day-toggle" type="button" disabled aria-controls="calendar-day-details" aria-pressed="false">
-              <span class="cal-day-name" data-fa="سه‌شنبه" data-en="Tue">سه‌شنبه</span>
-              <span class="cal-shamsi-date" data-fa="۱۰" data-en="10">۱۰</span>
-              <span class="cal-greg-date">1 Dec</span>
-              <span class="cal-event-indicator"></span>
-            </button>
-            <div class="cal-day-info" hidden>
-              <div class="cal-tip-title" data-fa="سه‌شنبه ۱۰ آذر" data-en="Tuesday, Dec 1">سه‌شنبه ۱۰ آذر</div>
-              <div class="cal-tip-desc" data-fa="رویداد عمومی در تقویم اعلام نشده است" data-en="No public event is listed">رویداد عمومی در تقویم اعلام نشده است</div>
-            </div>
-          </div>
-          <!-- Wed 11 Azar / Dec 2 -->
-          <div class="cal-day-cell">
-            <button class="cal-day-toggle" type="button" disabled aria-controls="calendar-day-details" aria-pressed="false">
-              <span class="cal-day-name" data-fa="چهارشنبه" data-en="Wed">چهارشنبه</span>
-              <span class="cal-shamsi-date" data-fa="۱۱" data-en="11">۱۱</span>
-              <span class="cal-greg-date">2 Dec</span>
-              <span class="cal-event-indicator"></span>
-            </button>
-            <div class="cal-day-info" hidden>
-              <div class="cal-tip-title" data-fa="چهارشنبه ۱۱ آذر" data-en="Wednesday, Dec 2">چهارشنبه ۱۱ آذر</div>
-              <div class="cal-tip-desc" data-fa="رویداد عمومی در تقویم اعلام نشده است" data-en="No public event is listed">رویداد عمومی در تقویم اعلام نشده است</div>
-            </div>
-          </div>
-          <!-- Thu 12 Azar / Dec 3 -->
-          <div class="cal-day-cell weekend">
-            <button class="cal-day-toggle" type="button" disabled aria-controls="calendar-day-details" aria-pressed="false">
-              <span class="cal-day-name" data-fa="پنجشنبه" data-en="Thu">پنجشنبه</span>
-              <span class="cal-shamsi-date" data-fa="۱۲" data-en="12">۱۲</span>
-              <span class="cal-greg-date">3 Dec</span>
-              <span class="cal-event-indicator"></span>
-            </button>
-            <div class="cal-day-info" hidden>
-              <div class="cal-tip-title" data-fa="پنجشنبه ۱۲ آذر" data-en="Thursday, Dec 3">پنجشنبه ۱۲ آذر</div>
-              <div class="cal-tip-desc" data-fa="رویداد عمومی در تقویم اعلام نشده است" data-en="No public event is listed">رویداد عمومی در تقویم اعلام نشده است</div>
-            </div>
-          </div>
-          <!-- Fri 13 Azar / Dec 4 -->
-          <div class="cal-day-cell weekend">
-            <button class="cal-day-toggle" type="button" disabled aria-controls="calendar-day-details" aria-pressed="false">
-              <span class="cal-day-name" data-fa="جمعه" data-en="Fri">جمعه</span>
-              <span class="cal-shamsi-date" data-fa="۱۳" data-en="13">۱۳</span>
-              <span class="cal-greg-date">4 Dec</span>
-              <span class="cal-event-indicator"></span>
-            </button>
-            <div class="cal-day-info" hidden>
-              <div class="cal-tip-title" data-fa="جمعه ۱۳ آذر" data-en="Friday, Dec 4">جمعه ۱۳ آذر</div>
-              <div class="cal-tip-desc" data-fa="تعطیل پایان هفته" data-en="Weekend">تعطیل پایان هفته</div>
-            </div>
-          </div>
-        </div>
-        <div id="calendar-day-details" class="calendar-day-details" aria-live="polite" hidden></div>
-        <p class="calendar-summary" data-fa="شنبه ۷ آذر، نشست هوشواره · دوشنبه ۹ آذر، سمینار احمد قدسی" data-en="Sat Nov 28, Houshvareh session · Mon Nov 30, Ahmad Qodsi seminar">شنبه ۷ آذر، نشست هوشواره · دوشنبه ۹ آذر، سمینار احمد قدسی</p>
-      </section>
     </div>
+
     <!-- Stats Ribbon -->
     <div class="container">
       <div class="stats-bar">
@@ -573,7 +529,7 @@
             دانشگاه صنعتی شریف، دانشکده فیزیک، خیابان آزادی، تهران، ایران.
           </p>
           <p style="color: var(--text-muted); font-size: 0.88rem;">
-            ✉️ Email: <a href="mailto:rchep@physics.sharif.ir" style="color: var(--accent);">rchep@physics.sharif.ir</a>
+            ✉️ Email: <a href="mailto:rchep@physics.sharif.edu" style="color: var(--accent);">rchep@physics.sharif.edu</a>
           </p>
         </div>
 
