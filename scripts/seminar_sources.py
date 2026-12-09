@@ -69,6 +69,22 @@ def seminar_sections(root):
         if state == "archive":
             cards = [archive_card(card) for card in cards]
         sections[f"seminars-{state}"] = "\n\n".join(cards)
+    # The homepage always shows the three most recent completed HEP seminars.
+    # Jalali YYYY-MM-DD identifiers sort chronologically as fixed-width strings.
+    latest_completed = sorted(schedule["archive"], reverse=True)[:3]
+    homepage_cards = []
+    held_badge = (
+        '<span class="badge badge-green" style="font-size: 0.75rem; padding: 2px 8px;" '
+        'data-fa="برگزار شد" data-en="Held">برگزار شد</span>'
+    )
+    for identifier in latest_completed:
+        card = card_path(root, identifier).read_text(encoding="utf-8").strip()
+        marker = '<div class="event-info">'
+        if marker not in card:
+            raise ValueError(f"Seminar card {identifier} has no event-info container")
+        card = card.replace(marker, f"{marker}\\n          {held_badge}", 1)
+        homepage_cards.append(card)
+    sections["homepage-recent-seminars"] = "\\n\\n".join(homepage_cards)
     return sections
 
 

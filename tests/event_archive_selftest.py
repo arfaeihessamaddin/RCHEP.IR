@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from archive_manager import archive_hep_seminar  # noqa: E402
 from event_cards import div_end  # noqa: E402
-from seminar_sources import card_path, read_schedule, schedule_path, seminar_sections  # noqa: E402
+from seminar_sources import card_path, read_schedule, save_schedule, schedule_path, seminar_sections  # noqa: E402
 from seminar_updates import update_seminar_in_site  # noqa: E402
 
 FIRST = '''<!-- 16 Azar 1405 -->
@@ -65,7 +65,27 @@ def main():
         assert second.read_text(encoding="utf-8") == SECOND
         assert "Updated seminar title" in seminar_sections(root)["seminars-archive"]
 
-    print("Archive moves preserve source cards and email edits affect only the targeted card.")
+        # Homepage cards are the three newest completed seminars, sorted by Jalali date.
+        archive_ids = ["1405-09-02", "1405-08-25", "1405-09-09", "1405-08-18"]
+        titles = {
+            "1405-09-09": "Newest seminar",
+            "1405-09-02": "Middle seminar",
+            "1405-08-25": "Older seminar",
+            "1405-08-18": "Oldest seminar",
+        }
+        for identifier in archive_ids:
+            card = FIRST.replace("First seminar", titles[identifier])
+            card_path(root, identifier).write_text(card, encoding="utf-8")
+        schedule = read_schedule(root)
+        schedule["archive"] = archive_ids
+        save_schedule(root, schedule)
+        homepage = seminar_sections(root)["homepage-recent-seminars"]
+        assert homepage.index("Newest seminar") < homepage.index("Middle seminar") < homepage.index("Older seminar")
+        assert "Oldest seminar" not in homepage
+        assert "Second seminar" not in homepage  # Upcoming talks do not displace completed talks.
+        assert homepage.count('class="event-item"') == 3
+
+    print("Archive moves preserve source cards; homepage selects the latest three completed talks automatically.")
 
 
 if __name__ == "__main__":
