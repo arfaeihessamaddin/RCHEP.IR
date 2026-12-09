@@ -84,7 +84,7 @@ def main():
         assert "Oldest seminar" not in homepage
         assert "Second seminar" not in homepage  # Upcoming talks do not displace completed talks.
         assert homepage.count('class="event-item"') == 3
-        assert r"\\n" not in homepage
+        assert r"\n" not in homepage
 
     print("Archive moves preserve source cards; homepage selects the latest three completed talks automatically.")
 
