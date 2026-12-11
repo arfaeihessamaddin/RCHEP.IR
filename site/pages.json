@@ -67,5 +67,23 @@
     "title_en": "Sponsors | Research Center for High Energy Physics (RCHEP)",
     "description": "Sponsors, Benefactors and Partner Organizations of RCHEP Sharif",
     "features": []
+  },
+  "ali-tabatabaei-mehr": {
+    "title_fa": "دکتر علی طباطبایی‌مهر | اعضای مرکز پژوهشی فیزیک انرژی بالا",
+    "title_en": "Ali Tabatabaei Mehr | RCHEP",
+    "description": "Postdoctoral researcher at the Research Center for High Energy Physics, Sharif University of Technology. Research: Quark-Gluon Plasma.",
+    "features": []
+  },
+  "kashkat-rajaei": {
+    "title_fa": "دکتر کشکات رجایی | اعضای مرکز پژوهشی فیزیک انرژی بالا",
+    "title_en": "Dr. Kashkat Rajaei | RCHEP",
+    "description": "Postdoctoral researcher at the Research Center for High Energy Physics, Sharif University of Technology. Research: Neutrino Physics: Phenomenology and Theoretical Studies.",
+    "features": []
+  },
+  "pouya-bakhti": {
+    "title_fa": "دکتر پویا بختی | اعضای مرکز پژوهشی فیزیک انرژی بالا",
+    "title_en": "Pouya Bakhti | RCHEP",
+    "description": "Postdoctoral researcher at the Research Center for High Energy Physics, Sharif University of Technology. Research: Neutrino Physics: Theoretical Studies and Phenomenology.",
+    "features": []
   }
 }
