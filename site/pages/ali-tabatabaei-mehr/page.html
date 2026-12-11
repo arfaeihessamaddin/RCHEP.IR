@@ -1,7 +1,7 @@
 <style>
 .profile-wrap{max-width:900px;margin:0 auto;padding:28px 0 56px}
 .profile-top{display:grid;grid-template-columns:190px 1fr;gap:28px;align-items:center;margin-bottom:26px}
-.profile-photo{width:180px;height:220px;border:1px solid var(--border-color,var(--border));border-radius:14px;background:var(--bg-surface);display:flex;align-items:center;justify-content:center;color:var(--text-muted);text-align:center;padding:12px}
+.profile-photo{width:180px;height:220px;border:1px solid var(--border-color,var(--border));border-radius:14px;background:var(--bg-surface);overflow:hidden;padding:0}\n.profile-photo img{display:block;width:100%;height:100%;object-fit:cover}
 .profile-photo strong{display:block;font-size:2rem;margin-bottom:8px;color:var(--accent)}
 .profile-kicker{color:var(--accent);font-weight:700;margin-bottom:8px}
 .profile-name{font-size:clamp(1.6rem,4vw,2.2rem);margin:0 0 8px}
@@ -16,9 +16,7 @@
 </style>
 <section class="container profile-wrap">
   <div class="profile-top">
-    <div class="profile-photo" role="img" aria-label="تصویر دکتر علی طباطبایی‌مهر در انتظار بارگذاری">
-      <div><strong>ع ط م</strong><span data-fa="تصویر در انتظار بارگذاری" data-en="Portrait pending">تصویر در انتظار بارگذاری</span></div>
-    </div>
+    <div class="profile-photo"><img src="assets/images/people/ali-tabatabaei-mehr.jpg" alt="دکتر علی طباطبایی‌مهر" loading="eager"></div>
     <div>
       <div class="profile-kicker" data-fa="اعضای علمی مرکز · پژوهشگر پسادکتری" data-en="RCHEP Research Team · Postdoctoral Researcher">اعضای علمی مرکز · پژوهشگر پسادکتری</div>
       <h1 class="profile-name" data-fa="دکتر علی طباطبایی‌مهر" data-en="Ali Tabatabaei Mehr">دکتر علی طباطبایی‌مهر</h1>
