@@ -674,6 +674,15 @@
       "confirmed_at": "2026-11-28T16:19:56.049697+00:00",
       "source": "seminar-list:niloofar vardian <niloofarvardian@gmail.com>",
       "welcome_sent": true
+    },
+    {
+      "email": "ali_seraj@ipm.ir",
+      "name": "",
+      "token": "c688e715-96aa-40c9-a7a3-a333e3dfa207",
+      "status": "confirmed",
+      "created_at": "2026-12-12T00:44:36.013988+00:00",
+      "confirmed_at": "2026-12-12T00:44:36.013988+00:00",
+      "source": "seminar-list:niloofar vardian <niloofarvardian@gmail.com>"
     }
   ]
 }
