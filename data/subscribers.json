@@ -684,6 +684,14 @@
       "confirmed_at": "2026-12-12T00:44:36.013988+00:00",
       "source": "seminar-list:niloofar vardian <niloofarvardian@gmail.com>",
       "welcome_sent": true
+    },
+    {
+      "email": "mostafa.sayyah@mathgate.org",
+      "name": "Mostafa Sayyah",
+      "token": "4d614095-9b44-432b-9bbc-3b3c3a02117b",
+      "status": "pending",
+      "created_at": "2026-12-15T03:58:05.741586+00:00",
+      "confirmed_at": null
     }
   ]
 }
