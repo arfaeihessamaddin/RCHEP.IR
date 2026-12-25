@@ -84,6 +84,12 @@ def fetch_and_update():
                     continue
 
                 subject = decode_mime(message.get("Subject"))
+                # AI series has a separate calendar; do not route by date into a HEP card
+                # (two series can meet on the same day, and their poster names can collide).
+                if "ai seminar series" in normalize_text(subject).casefold() or "سمینارهای هوش مصنوعی" in normalize_text(subject):
+                    print("Review required: AI seminar series uses a separate calendar; no HEP card or poster changed.")
+                    continue
+
                 if not any(term in normalize_text(subject) for term in ("سمینار", "هوشواره", "seminar")):
                     continue
 
