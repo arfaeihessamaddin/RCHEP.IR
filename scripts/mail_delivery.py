@@ -7,9 +7,9 @@ from email.mime.image import MIMEImage
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 
-MAIL_HOST = os.environ.get("SHARIF_MAIL_HOST", "physics.sharif.ir")
-MAIL_PORT = int(os.environ.get("SHARIF_MAIL_PORT", "587"))
-MAIL_USER = os.environ.get("SHARIF_MAIL_USER", "rchep@physics.sharif.ir")
+MAIL_HOST = os.environ.get("SHARIF_MAIL_HOST") or "physics.sharif.edu"
+MAIL_PORT = int(os.environ.get("SHARIF_MAIL_PORT") or "587")
+MAIL_USER = os.environ.get("SHARIF_MAIL_USER") or "rchep@physics.sharif.edu"
 MAIL_PASSWORD = os.environ.get("SHARIF_MAIL_PASSWORD", "")
 
 
@@ -71,6 +71,9 @@ def send_smtp_email(to_email, subject, html_content, text_content=None, inline_i
     نشانهٔ رویداد) در بازهٔ خنک‌شدن پیش‌تر رفته باشد، ارسال رد و False
     برگردانده می‌شود. در صورت شکست SMTP ادعا آزاد می‌شود تا تلاش دوباره ممکن باشد.
     """
+    if os.environ.get("RCHEP_DRY_RUN") == "1":
+        print("[dry-run] SMTP transmission blocked.")
+        return False
     if not MAIL_PASSWORD:
         raise RuntimeError("SHARIF_MAIL_PASSWORD is not set.")
 

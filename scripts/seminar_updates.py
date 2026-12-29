@@ -77,23 +77,13 @@ def update_seminar_in_site(details, posters, root=ROOT):
         )
 
     # If event already has interactive poster-btn elements, do not insert duplicate plain links
-    if 'class="poster-btn"' in block and poster_links:
-        print("Interactive poster buttons already present, skipping duplicate links.")
-        return False
+    # Replace links below instead of returning early: a corrected title and poster
+    # must be allowed to update an existing card.
 
-    # پوسترِ برداشتهشده باید از کارت هم زدوده شود: اگر پوستری در دست نیست،
-    # دکمهٔ پوستر پیشین (مثلاً نشانی که بهاشتباه پوستر شمرده شده بود) پاک میشود.
-    if not poster_links and 'class="poster-btn"' in block:
-        cleaned = re.sub(r'\s*<div class="seminar-posters"[^>]*>.*?</div>', "", block, flags=re.S)
-        if cleaned == block:
-            print("Review required: stale poster buttons could not be removed from the event card.")
-            return False
-        print(f"Stale poster buttons removed from event card: {details['day']} {details['month']} {details['year']}")
-        block = cleaned
-
-    # Replace the poster links on repeat runs instead of duplicating them.
-    block = re.sub(r'\s*<div class="seminar-posters"[^>]*>.*?</div>', "", block, flags=re.S)
+    # A reminder without attachments is not a withdrawal of a valid existing poster.
+    # Only replace the poster block when new validated poster images are available.
     if poster_links:
+        block = re.sub(r'\s*<div class="seminar-posters"[^>]*>.*?</div>', "", block, flags=re.S)
         links_html = '<div class="seminar-posters" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;">' + \
                      "".join(poster_links) + '</div>'
         insertion = block.find("</div>", block.find('<div class="event-meta"'))

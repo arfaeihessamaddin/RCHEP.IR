@@ -11,6 +11,11 @@ on:
 permissions:
   contents: write
 
+# Serialize writers to main with seminar email synchronization.
+concurrency:
+  group: email-sync
+  cancel-in-progress: false
+
 jobs:
   archive:
     runs-on: ubuntu-latest

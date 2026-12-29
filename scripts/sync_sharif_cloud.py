@@ -252,7 +252,7 @@ def sync():
     build_subscribers_xlsx(output_xlsx, subscribers_list)
     print(f"Built subscribers table: {output_xlsx} ({len(subscribers_list)} subscribers)")
 
-    upload_to_sharif_cloud(output_xlsx)
+    return upload_to_sharif_cloud(output_xlsx)
 
 if __name__ == "__main__":
-    sync()
+    raise SystemExit(0 if sync() else 1)

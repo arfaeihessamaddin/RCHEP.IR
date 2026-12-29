@@ -17,6 +17,7 @@ from newsletter_welcome import send_welcome_email
 INTERNAL_ADDRESSES = {
     MAIL_USER.lower(),
     "rchep@physics.sharif.ir",
+    "rchep@physics.sharif.edu",
     "rchep@sharif.edu",
     "rchep.ir@gmail.com",
 }
@@ -60,8 +61,7 @@ def process_mailbox():
     Checks incoming emails in rchep@physics.sharif.ir for subscription requests or confirmations.
     """
     if not MAIL_PASSWORD:
-        print("Mail password missing; skipping inbox processing.")
-        return
+        raise RuntimeError("Official mailbox password is not configured.")
 
     subscribers = load_json(storage.SUBSCRIBERS_FILE, {"list": []})
     # \u0645\u0647\u0627\u062c\u0631\u062a \u06cc\u06a9\u200c\u0628\u0627\u0631\u0647: \u0647\u0631 \u0639\u0636\u0648 \u062a\u0623\u06cc\u06cc\u062f\u0634\u062f\u0647\u0654 \u06a9\u0646\u0648\u0646\u06cc \u0627\u06cc\u0645\u06cc\u0644 \u062e\u0648\u0634\u200c\u0622\u0645\u062f\u0634 \u0631\u0627 \u06af\u0631\u0641\u062a\u0647 \u0627\u0633\u062a.
@@ -79,14 +79,20 @@ def process_mailbox():
 
     with imaplib.IMAP4_SSL(MAIL_HOST, 993, timeout=15) as mail:
         mail.login(MAIL_USER, MAIL_PASSWORD)
-        mail.select("INBOX")
+        status, _ = mail.select("INBOX")
+        if status != "OK":
+            raise RuntimeError("Official mailbox select failed")
 
         # Check both UNSEEN and recent messages to avoid missing messages already marked read
         status, data = mail.search(None, "UNSEEN")
+        if status != "OK":
+            raise RuntimeError("Official mailbox unread search failed")
         unread_ids = data[0].split() if (status == "OK" and data[0]) else []
 
         # Also grab the latest 20 messages in case an email client or webmail marked it read
         status_all, data_all = mail.search(None, "ALL")
+        if status_all != "OK":
+            raise RuntimeError("Official mailbox recent search failed")
         all_ids = data_all[0].split()[-25:] if (status_all == "OK" and data_all[0]) else []
 
         # Combine preserving order and uniqueness

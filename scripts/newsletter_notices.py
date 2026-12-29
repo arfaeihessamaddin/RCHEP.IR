@@ -187,6 +187,8 @@ def broadcast_seminar(seminar_details, poster_filename=None):
     if not sent:
         return False
 
+    if os.environ.get("RCHEP_DRY_RUN") == "1":
+        return True
     if seminar_id:
         sent_data.setdefault("broadcasted", []).append(seminar_id)
         save_json(storage.SENT_SEMINARS_FILE, sent_data)
@@ -221,6 +223,11 @@ def send_queued_notices():
         if force_this and notice.get("sent_at"):
             print(f"Resend requested for {notice_label}; previous send marker is ignored.")
         details = notice.get("details", {})
+        if os.environ.get("RCHEP_REQUIRE_FUTURE") == "1":
+            from email_fetcher import notice_is_future
+            if not notice_is_future(details):
+                print("Skipped elapsed or undated queued notice.")
+                continue
         kinds = notice.get("kind") or "meeting"
         label = notice.get("key") or details.get("title", "")
         print(f"Queued notice: {label}")

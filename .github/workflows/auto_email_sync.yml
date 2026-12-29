@@ -105,31 +105,80 @@ jobs:
       #   ۲. آزمون سرتاسری روی کد واقعی: یک ایمیل خوش‌آمد در هفت پیمایش پیاپی،
       #      بازفرست اطلاعیه مسدود، شکست SMTP جبران، یک‌رونوشت‌سازی پیش از ارسال
       - name: Guardrail tests (no network, fail before any send)
+        id: guardrails
         run: python3 tests/run.py
 
-      - name: Run Email Fetcher and Newsletter Processor
-        if: ${{ inputs.welcome_once != '1' }}
+      # Read/website phase never sends mail or edits subscriber state.
+      - name: Stage public seminar updates (independent mailbox reads)
+        id: stage
+        if: ${{ inputs.welcome_once != '1' && inputs.probe_inbox != '1' }}
+        continue-on-error: true
         env:
-          RCHEP_FORCE_SEND: ${{ inputs.force_send }}
+          RCHEP_DRY_RUN: '1'
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          SHARIF_MAIL_HOST: ${{ secrets.SHARIF_MAIL_HOST }}
+          SHARIF_MAIL_USER: ${{ secrets.SHARIF_MAIL_USER }}
+          SHARIF_MAIL_PASSWORD: ${{ secrets.SHARIF_MAIL_PASSWORD }}
+        run: |
+          python scripts/email_fetcher.py stage "$RUNNER_TEMP/rchep-seminar-stage.json"
+          python scripts/make_poster_previews.py
+          python scripts/build_site.py
+          python scripts/build_site.py --check
+
+      # Publish website changes before any SMTP interaction.
+      - name: Commit verified website updates
+        id: publish
+        if: ${{ steps.stage.outcome == 'success' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add site/seminars assets/images/events index.html events.html
+          if ! git diff --cached --quiet; then
+            git commit -m "Update website from verified seminar announcements"
+            git push origin main
+          fi
+
+      # Process subscriptions independently. If Sharif is unavailable, keep the
+      # website updates but withhold newsletter delivery (unsubscribes may be pending).
+      - name: Process official mailbox subscriptions
+        id: subscriptions
+        if: ${{ !cancelled() && steps.guardrails.outcome == 'success' && inputs.welcome_once != '1' && inputs.probe_inbox != '1' }}
+        continue-on-error: true
+        env:
+          RCHEP_GUARD_STRICT: '1'
           SHARIF_MAIL_HOST: ${{ secrets.SHARIF_MAIL_HOST }}
           SHARIF_MAIL_PORT: ${{ secrets.SHARIF_MAIL_PORT }}
           SHARIF_MAIL_USER: ${{ secrets.SHARIF_MAIL_USER }}
           SHARIF_MAIL_PASSWORD: ${{ secrets.SHARIF_MAIL_PASSWORD }}
+        run: python scripts/newsletter_manager.py process
+
+      - name: Send current notices only after subscriptions and website verification
+        id: delivery
+        if: ${{ steps.publish.outcome == 'success' && steps.subscriptions.outcome == 'success' }}
+        continue-on-error: true
+        env:
+          RCHEP_GUARD_STRICT: '1'
+          RCHEP_REQUIRE_FUTURE: '1'
+          RCHEP_FORCE_SEND: ${{ inputs.force_send }}
+          RCHEP_RESEND_DATES: ${{ inputs.resend_dates }}
+          SHARIF_MAIL_HOST: ${{ secrets.SHARIF_MAIL_HOST }}
+          SHARIF_MAIL_PORT: ${{ secrets.SHARIF_MAIL_PORT }}
+          SHARIF_MAIL_USER: ${{ secrets.SHARIF_MAIL_USER }}
+          SHARIF_MAIL_PASSWORD: ${{ secrets.SHARIF_MAIL_PASSWORD }}
+        run: |
+          python scripts/email_fetcher.py send-staged "$RUNNER_TEMP/rchep-seminar-stage.json"
+          python scripts/newsletter_manager.py send-notices
+
+      - name: Back up subscriber table separately
+        id: cloud
+        if: ${{ !cancelled() && steps.guardrails.outcome == 'success' && inputs.welcome_once != '1' && inputs.probe_inbox != '1' }}
+        continue-on-error: true
+        env:
           SHARIF_WEBDAV_URL: ${{ secrets.SHARIF_WEBDAV_URL }}
           SHARIF_WEBDAV_USER: ${{ secrets.SHARIF_WEBDAV_USER }}
           SHARIF_WEBDAV_PASSWORD: ${{ secrets.SHARIF_WEBDAV_PASSWORD }}
-          RCHEP_RESEND_DATES: ${{ inputs.resend_dates }}
-        run: |
-          chmod +x scripts/email_fetcher.py scripts/newsletter_manager.py scripts/sync_sharif_cloud.py
-          python scripts/newsletter_manager.py process
-          python scripts/email_fetcher.py
-          # پس از افزودن پوستر تازه، نسخهٔ سبکش ساخته میشود تا نگهبان پیشنمایش
-          # در اجرای بعدی نیفتد و خرامش پوستر کند نشود.
-          python3 scripts/make_poster_previews.py
-          python scripts/newsletter_manager.py send-notices
-          python scripts/sync_sharif_cloud.py
+        run: python scripts/sync_sharif_cloud.py
 
       # اجرای یکبارهٔ ایمیل خوشآمد — تنها با فرمان دستی (welcome_once=1)، فقط به
       # نشانیهای welcome_to و با حاکمیت WELCOME_NEVER؛ در این اجرا هیچ اطلاعیهٔ
@@ -157,14 +206,33 @@ jobs:
           SHARIF_MAIL_PASSWORD: ${{ secrets.SHARIF_MAIL_PASSWORD }}
         run: python scripts/mail_probe.py
 
-      - name: Commit and push changes
+      - name: Persist newsletter state even if delivery or backup fails
+        if: ${{ !cancelled() && steps.guardrails.outcome == 'success' && inputs.probe_inbox != '1' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           if [ -n "$(git status --porcelain)" ]; then
-            git add .
-            git commit -m "Auto-update seminar details from email announcement [skip ci]"
+            git add data/subscribers.json data/processed_emails.json data/send_log.jsonl data/sent_seminars.json data/notice_queue.json data/subscribers.xlsx
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "Persist newsletter processing state [skip ci]"
             git push origin main
           else
             echo "No new updates from emails."
           fi
+
+      - name: Report degraded services after persisting successful changes
+        if: ${{ !cancelled() && steps.guardrails.outcome == 'success' && inputs.welcome_once != '1' && inputs.probe_inbox != '1' }}
+        env:
+          STAGE: ${{ steps.stage.outcome }}
+          PUBLISH: ${{ steps.publish.outcome }}
+          SUBSCRIPTIONS: ${{ steps.subscriptions.outcome }}
+          DELIVERY: ${{ steps.delivery.outcome }}
+          CLOUD: ${{ steps.cloud.outcome }}
+        run: |
+          printf 'Website stage: %s\nWebsite publish: %s\nSubscriptions: %s\nDelivery: %s\nCloud backup: %s\n' "$STAGE" "$PUBLISH" "$SUBSCRIPTIONS" "$DELIVERY" "$CLOUD"
+          degraded=0
+          python scripts/email_fetcher.py check-health "$RUNNER_TEMP/rchep-seminar-stage.json" || degraded=1
+          for status in "$STAGE" "$PUBLISH" "$SUBSCRIPTIONS" "$DELIVERY" "$CLOUD"; do
+            if [ "$status" != "success" ]; then degraded=1; fi
+          done
+          exit "$degraded"
