@@ -157,6 +157,17 @@ def collect_announcements(now=None):
     return {day: item for day, item in candidates.items() if day not in blocked_dates}, health
 
 
+def card_agrees(markup, details):
+    if not all(html.escape(details[field], quote=True) in markup for field in ("title", "speaker")):
+        return False
+    expected = {"online": "Online only", "hybrid": "Hybrid", "in_person": "In person only"}.get(details.get("meeting_mode"))
+    if expected and expected not in markup:
+        return False
+    if details.get("virtual_url") and details["virtual_url"] not in markup:
+        return False
+    return True
+
+
 def stage_website_updates(stage_path, now=None):
     now = now or datetime.now(TEHRAN)
     candidates, health = collect_announcements(now)
@@ -170,7 +181,7 @@ def stage_website_updates(stage_path, now=None):
         update_seminar_in_site(details, posters)
         # Do not queue a newsletter unless the website card now agrees.
         markup = source.read_text(encoding="utf-8")
-        if not all(html.escape(details[field], quote=True) in markup for field in ("title", "speaker")):
+        if not card_agrees(markup, details):
             print("Review required: card and announcement differ; not queued.")
             continue
         if notice_is_future(details, now):
@@ -198,8 +209,7 @@ def send_staged_notices(stage_path, now=None):
             continue
         # Recheck the committed card immediately before sending.
         source, _ = card_for_date(ROOT, details)
-        if source is None or not all(html.escape(details[field], quote=True) in source.read_text(encoding="utf-8")
-                                     for field in ("title", "speaker")):
+        if source is None or not card_agrees(source.read_text(encoding="utf-8"), details):
             print("Review required: current card differs from staged announcement.")
             continue
         newsletter_manager.add_confirmed_contacts(candidate["contacts"], source="approved-seminar-list")

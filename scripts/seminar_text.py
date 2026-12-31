@@ -134,6 +134,26 @@ def plausible_title(text):
     return True
 
 
+
+# The official RCHEP virtual room; do not publish arbitrary URLs from emails.
+VIRTUAL_ROOM = "https://vc.sharif.edu/ch/rchep"
+
+
+def explicit_meeting_mode(body, subject=""):
+    """Recognize announced format, not merely the presence of a virtual link."""
+    text = re.sub(r"\s+", " ", normalize_text(subject + "\n" + body)).casefold()
+    # Hybrid must take precedence over an isolated reference to virtual attendance.
+    if re.search(r"هیبرید|ترکیبی|حضوری\s*(?:و|/|\+)\s*(?:مجازی|برخط|آنلاین)|\bhybrid\b", text):
+        mode = "hybrid"
+    elif re.search(r"(?:صرفا|صرفاً|فقط)\s*(?:به صورت\s*)?(?:مجازی|برخط|آنلاین)|(?:به\s*صورت|بصورت)\s*(?:کاملا\s*)?(?:مجازی|برخط|آنلاین)\s*(?:برگزار|خواهد شد)|\bonline only\b|\bvirtual only\b", text):
+        mode = "online"
+    elif re.search(r"(?:صرفا|صرفاً|فقط)\s*(?:به صورت\s*)?حضوری|\bin.person only\b", text):
+        mode = "in_person"
+    else:
+        return "", ""
+    return mode, VIRTUAL_ROOM if re.search(re.escape(VIRTUAL_ROOM) + r"(?=$|[\s<>.,؛،)\]])", text) and mode != "in_person" else ""
+
+
 def parse_seminar_text(body, subject):
     raw_lines = [line.strip() for line in body.splitlines() if line.strip()]
     lines = [normalize_text(line).strip("*• \t") for line in raw_lines]
@@ -269,6 +289,15 @@ def parse_seminar_text(body, subject):
             if time_val:
                 details["time"] = time_val
             break
+
+    mode, virtual_url = explicit_meeting_mode(body, subject)
+    if mode:
+        details["meeting_mode"] = mode
+        location_labels = {"online": "صرفاً مجازی", "hybrid": "حضوری و مجازی", "in_person": "صرفاً حضوری"}
+        details["location"] = location_labels[mode]
+        if virtual_url:
+            details["virtual_url"] = virtual_url
+            details["location"] += " — " + virtual_url
 
     for key in ("title", "speaker", "affiliation", "abstract", "location"):
         if details.get(key):

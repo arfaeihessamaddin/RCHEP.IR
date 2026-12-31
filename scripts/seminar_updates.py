@@ -6,7 +6,7 @@ import re
 from event_cards import div_end
 from poster_assets import preview_path
 from seminar_sources import ROOT, card_for_date, write_source
-from seminar_text import sanitize_field
+from seminar_text import sanitize_field, VIRTUAL_ROOM
 
 
 def update_seminar_in_site(details, posters, root=ROOT):
@@ -42,11 +42,44 @@ def update_seminar_in_site(details, posters, root=ROOT):
         speaker_pattern = re.compile(r'(<span\b[^>]*data-fa=")[^"]*(".*?data-en=")[^"]*(".*?>).*?(</span>)', re.S)
         if speaker_pattern.search(block):
             block = speaker_pattern.sub(
-                lambda m: m.group(1) + "👤 " + html.escape(details["speaker"], quote=True) +
+                lambda m: m.group(0) if m.group(0).startswith(m.group(1) + "👤 " + html.escape(details["speaker"], quote=True) + '"') else m.group(1) + "👤 " + html.escape(details["speaker"], quote=True) +
                           m.group(2) + "👤 " + html.escape(details["speaker"], quote=True) +
                           m.group(3) + "👤 " + html.escape(details["speaker"]) + m.group(4),
                 block, count=1
             )
+
+
+    # Keep unannounced formats unchanged. For an explicit change, update the
+    # time/location row and the room link in the same isolated card.
+    mode = details.get("meeting_mode")
+    if mode in ("online", "hybrid", "in_person"):
+        fa_mode, en_mode = {
+            "online": ("صرفاً مجازی", "Online only"),
+            "hybrid": ("حضوری و مجازی", "Hybrid"),
+            "in_person": ("صرفاً حضوری", "In person only"),
+        }[mode]
+        location_pattern = re.compile(r'<span\b[^>]*data-fa="🕒[^"]*"[^>]*>.*?</span>(?:\s*<a\b[^>]*class="seminar-room-link"[^>]*>.*?</a>)?', re.S)
+        # HEP weekly meeting is on Monday; keep the displayed time unless the
+        # announcement provides a well-formed time.
+        time = str(details.get("time", "")).translate(str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩", "01234567890123456789"))
+        time_match = re.search(r"(?<!\d)(\d{1,2}):(\d{2})(?!\d)", time)
+        if time_match and int(time_match[1]) < 24 and int(time_match[2]) < 60:
+            en_time = f"{int(time_match[1]):02d}:{time_match[2]}"
+        else:
+            en_time = "13:30"
+        fa_time = en_time.translate(str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹"))
+        fa = f"🕒 دوشنبه {fa_time} | {fa_mode}"
+        en = f"🕒 Monday {en_time} | {en_mode}"
+        replacement = f'<span data-fa="{fa}" data-en="{en}">{fa}</span>'
+        if mode != "in_person" and (details.get("virtual_url") == VIRTUAL_ROOM or VIRTUAL_ROOM in block):
+            replacement += ('\n      <a class="seminar-room-link" href="' + VIRTUAL_ROOM +
+                            '" target="_blank" rel="noopener" data-fa="ورود به جلسهٔ مجازی" '
+                            'data-en="Join online session">ورود به جلسهٔ مجازی</a>')
+        if location_pattern.search(block):
+            block = location_pattern.sub(lambda _: replacement, block, count=1)
+        else:
+            print("Review required: explicit meeting mode could not be applied to card.")
+            return False
 
     poster_links = []
     labels = {

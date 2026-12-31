@@ -15,6 +15,7 @@ CHECKS = (
     ("tests/send_guard_selftest.py",),
     ("tests/send_guard_e2e_test.py",),
     ("tests/email_sync_isolation_selftest.py",),
+    ("tests/seminar_mode_selftest.py",),
 )
 
 
